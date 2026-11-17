@@ -1,6 +1,6 @@
 /* Tijdlijn: de kaarten langs een logaritmische tijdas. Dit is ook de tijdregelaar voor de kaart en de aarde:
    wat hier in beeld is (T.venster) bepaalt wat de andere weergaven tonen. */
-import { T, zet, op, actief, U, jaarVan, NU, $, esc, md, beeldPad, fmtJaar, fmtGeleden, fmtMoment, fmtBev, paneelVak, paneelOpen, kopOnder, raakt } from './kern.js';
+import { T, zet, op, actief, U, jaarVan, NU, $, esc, md, beeldPad, fmtJaar, fmtGeleden, fmtMoment, fmtBev, paneelVak, paneelOpen, kopOnder, raakt, gidsKop } from './kern.js';
 
 const KAART_H = 60, RIJ = 76, EERSTE = 36, RUIM = 6;      // kaartmaten voor de indeling; RUIM = lucht rond wat er al staat
 const klein = u => u.replace(/\/\d+px-/, '/120px-');       // kleine versie van een Wikipedia-beeld
@@ -13,6 +13,8 @@ export function maakTijdlijn(D) {
   let U0 = UMIN - 0.95, U1 = UMAX + 0.45;                  // grenzen van het beeld; schalen mee met de schermbreedte
   const v = { o: U0, s: 1 };                               // o = schaalpositie linkerrand, s = pixels per eenheid
   let W = 0, H = 0, asY = 0, sMin = 1, sMax = 1, vuil = true, anim = null, heroSleutel = null, vensterSleutel = '', gesleept = false;
+  let gidsU = 0, gidsVan = null, nogEens = false;
+  const gidsje = $('#gidsje');
   let gi = 0, tikHtml = '', asGezet = -1, eraGezet = '', vorigeGekozen = null, sterT = 0;
   try { gi = Math.max(0, D.grafieken.findIndex(g => g.id === localStorage.getItem('grafiek'))); } catch (e) { }
   // Wat er over de tijdlijn heen staat (kop, titel, teller, hint, verhaal): kaartjes ontwijken die vakken.
@@ -144,10 +146,10 @@ export function maakTijdlijn(D) {
     const R = T.reis, sleutel = R ? 'reis:' + R.id : overzicht() ? 'alles' : vak.titel;
     if (sleutel !== heroSleutel) {
       heroSleutel = sleutel;
-      hero.innerHTML = R ? `<div class="h-oog" style="color:${esc(R.kleur)}">Op reis met ${esc(R.naam)}, ${esc(R.rol)}</div><h1>${esc(R.icoon)} ${esc(R.reis)}</h1><p>${esc(R.belofte)}</p>`
+      hero.innerHTML = R ? `<div class="h-oog" style="color:${esc(R.kleur)}">Op reis met ${esc(R.naam)}, ${esc(R.rol)}</div><h1>${esc(R.reis)}</h1><p>${esc(R.belofte)}</p>`
         : sleutel === 'alles'
         ? `<div class="h-oog">${esc(D.site.ondertitel)}</div><h1>${esc(D.site.titel)}</h1>${md(D.site.intro)}` + (D.gidsen.length ? `<div class="h-gidsen"><span>Of reis mee met een gids</span>${D.gidsen.map(g =>
-            `<button data-gids="${esc(g.id)}" style="--k:${esc(g.kleur)}" title="${esc(g.naam)}, ${esc(g.rol)}: ${esc(g.reis)}"><i>${esc(g.icoon)}</i>${esc(g.naam)}</button>`).join('')}</div>` : '')
+            `<button data-gids="${esc(g.id)}" style="--k:${esc(g.kleur)}" title="${esc(g.naam)}, ${esc(g.rol)}: ${esc(g.reis)}">${gidsKop(g)}${esc(g.naam)}</button>`).join('')}</div>` : '')
         : `<div class="h-oog">${esc(vak.vanTxt)} – ${esc(vak.totTxt)} · ${vak.kaarten.length} kaarten</div><h1>${esc(vak.icoon)} ${esc(vak.titel)}</h1>${md(vak.intro, D.zoek)}`;
       hero.style.animation = 'none'; void hero.offsetWidth; hero.style.animation = '';
       hindVuil = true;
@@ -194,6 +196,17 @@ export function maakTijdlijn(D) {
 
     // levensduur van de gekozen kaart
     const duur = $('#duur'), g = T.gekozen;
+
+    // de gids staat bij de halte, en loopt over de as naar de volgende
+    if (R && g && R.set.has(g)) {
+      const doel = U(g.jaar);
+      if (gidsVan !== R) { gidsVan = R; gidsU = doel; gidsje.innerHTML = gidsKop(R); gidsje.style.setProperty('--k', R.kleur); gidsje.hidden = false; }
+      gidsU += (doel - gidsU) * 0.12;
+      if (Math.abs(doel - gidsU) * v.s < 0.5) gidsU = doel; else nogEens = true;
+      gidsje.style.transform = `translate3d(${((gidsU - v.o) * v.s).toFixed(1)}px,0,0)`;
+      gidsje.classList.toggle('loopt', gidsU !== doel);
+    } else if (gidsVan) { gidsVan = null; gidsje.hidden = true; }
+
     if (g && g.eind) { const x0 = X(g.jaar); duur.style.cssText = `display:block;transform:translateX(${x0}px);width:${Math.max(2, X(g.eind) - x0)}px;--k:${g.era.kleur}`; }
     else duur.style.display = 'none';
 
@@ -322,7 +335,7 @@ export function maakTijdlijn(D) {
     }
     if (W !== stage.clientWidth || H !== stage.clientHeight) meet();
     const beweegt = vuil;
-    if (vuil && W) { teken(); vuil = false; }
+    if (vuil && W) { nogEens = false; teken(); vuil = nogEens; }
     if (W && (beweegt || t - sterT > 66)) { sterT = t; tekenSterren(t); }      // in rust volstaat het fonkelen op 15 beeldjes per seconde
     requestAnimationFrame(frame);
   }

@@ -138,7 +138,8 @@ export async function laad() {
       });
       if (haltes.length < 2) return null;
       return { id: pad.replace(/^.*\//, '').replace(/\.md$/, ''), naam: g.meta.naam || 'Gids', rol: g.meta.rol || '', icoon: g.meta.icoon || '🧭', kleur: g.meta.kleur || '#f2c14e',
-        reis: g.meta.reis || '', belofte: g.meta.belofte || '', welkom: delen[0].trim(), slot, haltes, set: new Set(haltes.map(h => h.kaart)) };
+        reis: g.meta.reis || '', belofte: g.meta.belofte || '', wie: g.meta.wie || '', motto: g.meta.motto || '',
+        portret: 'content/' + (g.meta.portret || pad.replace(/\.md$/, '.svg')), welkom: delen[0].trim(), slot, haltes, set: new Set(haltes.map(h => h.kaart)) };
     } catch (e) { console.warn('Gids overgeslagen: ' + e.message); return null; }
   }))).filter(Boolean);
 

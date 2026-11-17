@@ -137,3 +137,7 @@ export function md(src, zoek) {
   }).join('');
 }
 export const kaal = t => String(t || '').replace(/\[\[(?:[^\]|]+\|)?([^\]]+)\]\]/g, '$1').replace(/[*_>]/g, '').replace(/\s+/g, ' ').trim();
+
+/* ---------- gidsen ---------- */
+// het portret van een gids: de tekening, met het teken eronder voor als het beeld ontbreekt
+export const gidsKop = g => `<i class="g-p" style="--k:${esc(g.kleur)}">${esc(g.icoon)}<img src="${esc(g.portret)}" alt="" onerror="this.remove()"></i>`;

@@ -172,6 +172,10 @@ Eén gedeelde toestand, meerdere weergaven. Geen weergave praat rechtstreeks met
 
 **Niets over elkaar.** Een kaartje op de tijdlijn of een speld op de kaart krijgt alleen een plek waar niets anders staat: de kop, de titel, de grafiekwaarde, de hint, de kaartlagen, het verhaal, een ander kaartje. Past het nergens, dan blijft het moment een stip. De weergaven meten die vakken bij veranderingen (schermgrootte, stand, andere titel, verhaal open of dicht) en onthouden ze; `paneelVak()` en `kopOnder()` in `kern.js` geven de ruimte van het verhaal en de kop. De aarde houdt met `--lagen-h` ruimte vrij voor de kaartlagen.
 
+## Stijl
+
+Hoe de site eruitziet en klinkt staat in [STIJL.md](STIJL.md): de bouwstenen (kleur, letter, vorm, beweging) bovenaan `style.css`, de onderdelen, de tekenstijl van de portretten en de schrijfstijl. Wie iets toevoegt, gebruikt die bouwstenen.
+
 ## Controleren en testen
 
 - `python3 tools/controleer.py` loopt alle kaarten na op kapotte `[[links]]`, dubbele titels, onbekende tags en onleesbare jaartallen. Draai het na elke bewerking van de inhoud.

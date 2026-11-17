@@ -1,7 +1,7 @@
 /* Paneel: het verhaal van de gekozen kaart, plus zoeken, de menu's in de kop, de gidsen en de toetsen.
    Een gids neemt je mee op een korte reis: je ziet dan alleen de haltes van die reis (T.reis) en de gids vertelt.
    Kiest een kaart door T.gekozen te zetten; de weergaven reageren daar zelf op. */
-import { T, zet, op, actief, $, esc, plat, slug, md, beeldPad } from './kern.js';
+import { T, zet, op, actief, $, esc, plat, slug, md, beeldPad, gidsKop } from './kern.js';
 
 const REISDUUR = 7000;
 
@@ -28,12 +28,13 @@ export function maakPaneel(D, tijdlijn) {
     paneel.innerHTML = `
       <button class="p-sluit" data-a="stopgids" aria-label="Stop de reis">×</button>
       <div class="p-scroll g-voor">
-        <div class="g-groot">${esc(R.icoon)}</div>
+        <div class="g-groot">${gidsKop(R)}</div>
         <div class="p-era">${esc(R.naam)}, ${esc(R.rol)} ${leesKnop()}</div>
         <h2>${esc(slot ? 'Tot slot' : R.reis)}</h2>
+        ${!slot && R.wie ? `<p class="g-wie">${esc(R.wie)}</p>` : ''}
         <div class="g-tekst">${md(tekst)}</div>
         ${slot ? `<button class="g-knop" data-a="andere">Kies nog een reis</button><button class="g-knop stil" data-a="opnieuw">Deze reis opnieuw</button><button class="g-knop stil" data-a="stopgids">Zelf verder kijken</button>`
-          : `<button class="g-knop" data-a="begin">Begin de reis →</button><p class="g-klein">${R.haltes.length} haltes · verder met → of de knop onderin · stoppen kan altijd</p>`}
+          : `<button class="g-knop" data-a="begin">Begin de reis →</button>${R.motto ? `<p class="g-motto">${esc(R.motto)}</p>` : ''}<p class="g-klein">${R.haltes.length} haltes · verder met → of de knop onderin · stoppen kan altijd</p>`}
       </div>`;
     paneel.classList.add('open'); document.body.classList.add('metpaneel');
     history.replaceState(null, '', location.pathname);
@@ -75,7 +76,7 @@ export function maakPaneel(D, tijdlijn) {
     paneel.innerHTML = `
       <button class="p-sluit" data-a="sluit" aria-label="Sluiten">×</button>
       <div class="p-scroll">
-        ${halte ? `<div class="g-kop"><i>${esc(R.icoon)}</i><span><b>${esc(R.naam)}</b><small>${esc(R.reis)}</small></span>${leesKnop()}</div>` : `<div class="p-era">${esc(k.era.icoon)} ${esc(k.era.titel)}</div>`}
+        ${halte ? `<div class="g-kop">${gidsKop(R)}<span><b>${esc(R.naam)}</b><small>${esc(R.reis)}</small></span>${leesKnop()}</div>` : `<div class="p-era">${esc(k.era.icoon)} ${esc(k.era.titel)}</div>`}
         ${k.beeld ? `<img class="p-beeld" src="${esc(beeldPad(k.beeld))}" alt="" onerror="this.outerHTML='<div class=&quot;p-icoon&quot;>${esc(k.icoon)}</div>'">` : `<div class="p-icoon">${esc(k.icoon)}</div>`}
         <h2>${esc(k.titel)}</h2>
         <div class="p-meta"><b>${esc(k.wanneer)}</b>${k.plaats ? ' · ' + esc(k.plaats) : ''}</div>
@@ -145,11 +146,11 @@ export function maakPaneel(D, tijdlijn) {
   });
   // het menu Gidsen: de personages, en onderaan de rondgang langs de hoogtepunten zonder gids
   $('#gidsen').innerHTML = `<button class="g-stop" data-a="stopgids" hidden>✕ Stop deze reis</button>` + D.gidsen.map(g =>
-    `<button class="g-item" data-gids="${esc(g.id)}" style="--k:${esc(g.kleur)}"><i>${esc(g.icoon)}</i><span><b>${esc(g.naam)}</b>, ${esc(g.rol)}<small>${esc(g.reis)} · ${g.haltes.length} haltes</small></span></button>`).join('') +
+    `<button class="g-item" data-gids="${esc(g.id)}" style="--k:${esc(g.kleur)}">${gidsKop(g)}<span><b>${esc(g.naam)}</b>, ${esc(g.rol)}<small>${esc(g.reis)} · ${g.haltes.length} haltes</small></span></button>`).join('') +
     `<h6>Zonder gids</h6><button id="reis" title="Speelt alle ankerpunten vanzelf af">▶ Hoogtepunten vanzelf</button>`;
   $('#gidsen').addEventListener('click', e => { if (e.target.closest('[data-a="stopgids"]')) { stopGids(); sluitMenus(); } });
   function werkMenusBij() {
-    const mg = $('#mGids'); mg.classList.toggle('gezet', !!T.reis); mg.lastChild.textContent = T.reis ? `${T.reis.icoon} ${T.reis.naam}` : 'Gidsen';
+    const mg = $('#mGids'); mg.classList.toggle('gezet', !!T.reis); mg.lastChild.innerHTML = T.reis ? `${gidsKop(T.reis)}${esc(T.reis.naam)}` : 'Gidsen';
     $('#gidsen .g-stop').hidden = !T.reis;
     $('#gidsen').querySelectorAll('[data-gids]').forEach(b => b.classList.toggle('actief', !!T.reis && T.reis.id === b.dataset.gids));
     themasEl.querySelectorAll('button').forEach(b => b.classList.toggle('actief', b.dataset.t ? T.tags.has(b.dataset.t) : !T.tags.size));
