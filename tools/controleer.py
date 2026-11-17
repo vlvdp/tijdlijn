@@ -5,7 +5,7 @@ Gebruik: python3 tools/controleer.py     (stopt met foutcode 1 als er iets mis i
 import collections, glob, re, sys
 
 index = open('content/index.md', encoding='utf-8').read()
-tags_bekend = set(re.findall(r'^- ([a-zé]+): ', index, re.M))
+tags_bekend = set(re.findall(r'^- ([a-zé-]+): ', index, re.M))
 bestanden = ['content/' + b for b in re.findall(r'\(([^)]+\.md)\)', index)]
 titels, links, fouten, n_tags = collections.Counter(), [], [], collections.Counter()
 for f in bestanden:

@@ -78,6 +78,7 @@
       era.events.push({
         titel, jaar, eind, wanneer: m.wanneer, plaats: m.plaats || '', icoon: m.icoon || '•',
         anker: /^(ja|true|x)$/i.test(m.anker || ''), beeld: m.beeld || '',
+        punten: m.punten || '', kleur: m.kleur || '', kaartTitel: m.kaart || '',
         bol: m.bol ? m.bol.split(',').map(x => parseFloat(x.replace('−', '-'))) : null,
         tags: (m.tags || m.thema || '').toLowerCase().split(',').map(t => t.trim()).filter(Boolean), bron: m.bron || '',
         tekst: regels.join('\n').trim(), era
@@ -129,7 +130,7 @@
     let groep = '';
     idx.body.split('\n').forEach(l => {
       const g = l.match(/^### +(.+)$/); if (g) groep = g[1].trim();
-      const m = l.match(/^- *([a-zé]+) *: *(\S+) +(.+)$/i);
+      const m = l.match(/^- *([a-zé-]+) *: *(\S+) +(.+)$/i);
       if (m) themas.push({ id: m[1].toLowerCase(), icoon: m[2], naam: m[3].trim(), groep });
     });
     // grafieken: tabellen "wanneer | waarde"
@@ -158,9 +159,26 @@
         .filter(c => c.length >= 4 && !isNaN(getal(c[0])) && !isNaN(getal(c[1])))
         .map(c => ({ van: getal(c[0]), tot: getal(c[1]), titel: c[2], tekst: c[3] }));
       const zee = grafieken.find(g => g.id === 'zeespiegel');
+      let plaatsen = [], routes = [];
+      if (w.meta.plaatsen) try {
+        plaatsen = (await haal(w.meta.plaatsen)).split('\n').map(l => l.split('|').map(c => c.trim()).filter(Boolean))
+          .filter(c => c.length >= 7 && !isNaN(parseFloat(c[1])))
+          .map(c => ({ naam: c[0], lat: +c[1], lon: +c[2], van: parseWanneer(c[3]), tot: parseWanneer(c[4]), gewicht: +c[5] || 3, soort: c[6] }))
+          .filter(p => !isNaN(p.van) && !isNaN(p.tot) && !isNaN(p.lat) && !isNaN(p.lon));
+      } catch (e) { console.warn('Plaatsen overgeslagen: ' + e.message); }
+      if (w.meta.routes) try {
+        routes = parseEra(await haal(w.meta.routes), 'routes').events.filter(e => e.punten).map(e => ({
+          naam: e.titel, jaar: e.jaar, eind: e.eind, kleur: e.kleur || '#ffffff', kaart: e.kaartTitel,
+          punten: e.punten.split(';').map(p => p.split(',').map(Number)).filter(p => p.length === 2 && !p.some(isNaN)) }));
+      } catch (e) { console.warn('Routes overgeslagen: ' + e.message); }
+      const kaal = t => String(t || '').replace(/\[\[(?:[^\]|]+\|)?([^\]]+)\]\]/g, '$1').replace(/[*_>]/g, '').replace(/\s+/g, ' ').trim();
       Wereldbol.start({ rijen, tijdperken: eras.filter(e => !isNaN(e.van) && !isNaN(e.tot)).sort((a, b) => a.van - b.van)
-        .map(e => ({ titel: e.titel, kleur: e.kleur, van: e.van, tot: e.tot })),
-        kaarten: () => lijst, opKlik: i => { stopReis(); kies(alle[i]); }, zeespiegel: zee ? zee.punten : null, lagen: (w.meta.lagen || '').split(',').map(x => x.trim()).filter(Boolean) });
+        .map(e => ({ titel: e.titel, kleur: e.kleur, van: e.van, tot: e.tot, intro: kaal(e.intro) })),
+        plaatsen, routes, kaarten: () => lijst, opKlik: i => { stopReis(); kies(alle[i]); },
+        opSluit: m => {                                                  // tijdlijn volgt het moment waar de kaart op stond
+          const j = Math.min(NU, NU - m * 1e6), era = eras.find(e => j >= e.van && j < e.tot) || eras[eras.length - 1];
+          vlieg(U(j), Math.max(v.s, eraS(era)));
+        }, zeespiegel: zee ? zee.punten : null, lagen: (w.meta.lagen || '').split(',').map(x => x.trim()).filter(Boolean) });
     }
   } catch (e) {
     stage.innerHTML = `<div class="fout"><div><h2>Inhoud niet gevonden</h2>
@@ -176,6 +194,27 @@
     ev.era.events.push(ev);
   });
   alle = eras.flatMap(e => e.events).sort((a, b) => a.jaar - b.jaar);
+  // werelddeel afleiden uit de coördinaten; wordt een tag als index.md hem onder Tags noemt
+  const regioVan = (lat, lon) => {
+    if (lat < -60) return '';
+    if ((lat < -8 && lon > 110) || (lon > 155 && lat < 25) || (lon < -120 && lat < 25) || (lon < -100 && lat < 0)) return 'oceanie';
+    if (lon < -30) return lat < 24.5 ? 'latijns-amerika' : 'noord-amerika';
+    if (lon >= -20 && lon <= 52) {
+      const noord = lon < -1 ? 35.9 : lon < 11.5 ? 37.4 : 35.0;
+      if ((lon < 32.5 && lat < noord) || lat < 12 || (lat < 18 && lon >= 32.5 && lon < 43)) return 'afrika';
+    }
+    if (lat > 35 && lon > -25 && lon < 60 && !(lon > 26 && lat < 41.2) && !(lon > 45 && lat < 50)) return 'europa';
+    if (lon >= 26 && lon < 61 && lat >= 12 && lat < 42) return 'midden-oosten';
+    if (lon >= 61 && lon < 92.5 && lat < 36 && !(lat > 28.5 && lon > 80)) return 'zuid-azie';
+    if (lon >= 92.5 && lon <= 141 && lat >= -11 && lat < (lon > 105 ? 21.5 : 28)) return 'zuidoost-azie';
+    if (lon >= 73 && lon <= 146 && lat >= 18 && lat < 54) return 'oost-azie';
+    return 'centraal-azie';
+  };
+  alle.forEach(e => {
+    if (!e.bol || e.bol.length !== 2 || e.bol.some(isNaN)) return;
+    const r = regioVan(e.bol[0], e.bol[1]);
+    if (r && themas.some(t => t.id === r) && !e.tags.includes(r)) e.tags.push(r);
+  });
   // afbeeldingen van Wikipedia (content/beelden.json, gemaakt door tools/beelden.py); een eigen `beeld:` gaat voor
   try {
     const r = await fetch('content/beelden.json', { cache: 'no-store' });
@@ -199,8 +238,9 @@
 
   /* ================= Beeld (view) ================= */
 
-  const U0 = U(Math.min(eras[0].van, alle[0].jaar)) - 0.95;
-  const U1 = U(NU) + 0.45;
+  const UMIN = U(Math.min(eras[0].van, alle[0].jaar)), UMAX = U(NU);
+  const B0 = UMIN - 0.5, B1 = UMAX + 0.3;                // vaste schaal van de minikaart
+  let U0 = UMIN - 0.95, U1 = UMAX + 0.45;                 // grenzen van het beeld; schalen mee met de schermbreedte
   const v = { o: U0, s: 1 };                         // o = schaalpositie linkerrand, s = pixels per eenheid
   let W = 0, H = 0, asY = 0, sMin = 1, sMax = 1, vuil = true, anim = null;
   let gekozen = null, reisT = null, heroSleutel = null, lijst = alle;
@@ -266,8 +306,8 @@
 
     const m = Object.assign(document.createElement('div'), { className: 'm-era', textContent: era.titel });
     m.style.setProperty('--k', era.kleur);
-    m.style.left = (U(era.van) - U0) / (U1 - U0) * 100 + '%';
-    m.style.width = (U(era.tot) - U(era.van)) / (U1 - U0) * 100 + '%';
+    m.style.left = (U(era.van) - B0) / (B1 - B0) * 100 + '%';
+    m.style.width = (U(era.tot) - U(era.van)) / (B1 - B0) * 100 + '%';
     $('#miniEras').append(m);
   });
   alle.forEach(ev => {
@@ -342,11 +382,11 @@
     const nOnder = Math.max(1, Math.floor((H - asY - 44 - EERSTE - KAART_H) / RIJ) + 1);
     const banen = {};
     if (!indeel.volgorde) indeel.volgorde = [...alle].sort((a, b) => (b.anker - a.anker) || (a.pers - b.pers) || (a.jaar - b.jaar));
-    const volgorde = indeel.volgorde;
+    const volgorde = indeel.volgorde, rustig = overzicht() && !aan.size;   // in het overzicht alleen ankerpunten als kaart
     for (const ev of volgorde) {
       const x = X(ev.jaar), half = (ev.anker ? 200 : 172) / 2 + 7;
       ev.x = x; ev.baan = null;
-      if (!actief(ev) || x < -500 || x > W + 500) continue;
+      if (!actief(ev) || x < -500 || x > W + 500 || (rustig && !ev.anker)) continue;
       const eerstOnder = ev.idx % 2 === 1;
       for (let k = 0; k < Math.max(nBoven, nOnder) && !ev.baan; k++) {
         for (const onder of [eerstOnder, !eerstOnder]) {
@@ -453,8 +493,9 @@
     }
 
     const mv = $('#miniVenster'), mw = $('#mini').clientWidth - 24;
-    mv.style.left = 12 + (v.o - U0) / (U1 - U0) * mw + 'px';
-    mv.style.width = (W / v.s) / (U1 - U0) * mw + 'px';
+    const ml = Math.max(0, (v.o - B0) / (B1 - B0)), mr = Math.min(1, (v.o + W / v.s - B0) / (B1 - B0));
+    mv.style.left = 12 + ml * mw + 'px';
+    mv.style.width = Math.max(0, mr - ml) * mw + 'px';
   }
 
   /* ================= Sterrenhemel ================= */
@@ -481,7 +522,8 @@
     const pasend = W === 0 || overzicht();
     W = stage.clientWidth; H = stage.clientHeight;
     asY = Math.round(H * (W < 700 ? 0.46 : 0.56));
-    sMin = W / (U1 - U0); sMax = sMin * 400;
+    const rand = Math.min(120, W * 0.21);                  // ruimte links en rechts in pixels, zodat randkaarten passen
+    sMin = (W - 2 * rand) / (UMAX - UMIN); U0 = UMIN - rand / sMin; U1 = UMAX + rand / sMin; sMax = sMin * 400;
     if (pasend) { v.s = sMin; v.o = U0; }
     klem();
     const dpr = devicePixelRatio || 1;
@@ -544,7 +586,7 @@
         <button data-a="volgende" ${volgende ? '' : 'disabled'}>${volgende ? esc(volgende.titel) : ''} →</button>
       </div>`;
     paneel.classList.add('open'); document.body.classList.add('metpaneel');
-    if (ev.bol && ev.bol.length === 2 && !ev.bol.some(isNaN) && window.Wereldbol) Wereldbol.kijkNaar(ev.bol[0], ev.bol[1]);
+    if (window.Wereldbol) (ev.bol && ev.bol.length === 2 && !ev.bol.some(isNaN)) ? Wereldbol.kijkNaar(ev.bol[0], ev.bol[1]) : Wereldbol.kijkNaar(null);
     vlieg(U(ev.jaar), Math.max(v.s, eraS(ev.era)));
     $('#hint').classList.add('weg');
     history.replaceState(null, '', '#' + slug(ev.titel));
@@ -553,6 +595,7 @@
     stopReis();
     history.replaceState(null, '', location.pathname);
     paneel.classList.remove('open'); document.body.classList.remove('metpaneel');
+    if (window.Wereldbol) Wereldbol.kijkNaar(null);
     if (gekozen) gekozen.el.classList.remove('gekozen');
     gekozen = null;
   }
@@ -648,7 +691,7 @@
   let miniSleep = false;
   const miniNaar = e => {
     const r = mini.getBoundingClientRect();
-    const u = U0 + Math.min(1, Math.max(0, (e.clientX - r.left - 12) / (r.width - 24))) * (U1 - U0);
+    const u = B0 + Math.min(1, Math.max(0, (e.clientX - r.left - 12) / (r.width - 24))) * (B1 - B0);
     if (overzicht()) {
       const j = jaarVan(u), era = eras.find(x => j >= x.van && j < x.tot);
       if (era) naarEra(era);

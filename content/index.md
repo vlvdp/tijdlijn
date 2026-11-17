@@ -42,6 +42,12 @@ Bestanden zonder eigen tijdvak: elke kaart valt vanzelf in het tijdperk waarin h
 - [Dieren](themas/dieren.md)
 - [Talen](themas/talen.md)
 - [De veranderende aarde](themas/aarde.md)
+- [Afrika](regio/afrika.md)
+- [De Amerika's](regio/amerikas.md)
+- [Oceanië en Zuidoost-Azië](regio/oceanie-zuidoost-azie.md)
+- [Oost-Azië](regio/oost-azie.md)
+- [Zuid-Azië, het Midden-Oosten en Centraal-Azië](regio/zuid-azie-midden-oosten.md)
+- [Vrouwen die geschiedenis maakten](regio/vrouwen.md)
 
 ## Tags
 
@@ -77,3 +83,15 @@ Bestanden zonder eigen tijdvak: elke kaart valt vanzelf in het tijdperk waarin h
 - ontdekkers: ⛵ Ontdekkingsreizigers
 - kunstenaars: 🖌️ Kunstenaars en schrijvers
 - hervormers: ✊ Rebellen en hervormers
+
+### Werelddelen
+- europa: 🏰 Europa
+- midden-oosten: 🕌 Midden-Oosten
+- afrika: 🌍 Afrika
+- zuid-azie: 🪷 Zuid-Azië
+- zuidoost-azie: 🛕 Zuidoost-Azië
+- oost-azie: 🏯 Oost-Azië
+- centraal-azie: 🐎 Centraal-Azië en Siberië
+- noord-amerika: 🦬 Noord-Amerika
+- latijns-amerika: 🌋 Latijns-Amerika
+- oceanie: 🌊 Oceanië

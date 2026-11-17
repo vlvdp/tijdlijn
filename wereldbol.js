@@ -22,6 +22,10 @@ window.Wereldbol = (function () {
   let plat = true, stijl = 'pixel', fLon = 20, fLat = 25, fK = 0, fDoel = null;
   let kv, kctx, kData = null, kaartBron = null, opKlik = null, speldSleutel = '', speldTijd = '', speldLijst = [];
   try { stijl = localStorage.getItem('kaartstijl') || 'pixel'; } catch (e) { }
+  let merk = null, mcv, mctx, mData = null;            // minikaartje in de hoek + plek van de gekozen kaart
+  let water = null, plaatsen = [], routes = [], rijkLabels = null, tijdperken = [], opSluit = null, tijdGewijzigd = false, tcv, tctx;
+  const toon = { spelden: true, namen: true, water: true, routes: true };
+  try { Object.assign(toon, JSON.parse(localStorage.getItem('kaarttoon') || '{}')); } catch (e) { }
   const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
   const GB = [15, 56, 15, 48, 98, 48, 139, 172, 15, 155, 188, 15];   // de vier groentinten van de Game Boy
 
@@ -65,7 +69,7 @@ window.Wereldbol = (function () {
         const r = await fetch(`content/wereld/${id}/index.json`, { cache: 'no-store' });
         if (!r.ok) continue;
         const L = await r.json();
-        L.id = id; L.vector = L.stappen.length > 0 && L.stappen[0].van !== undefined;
+        L.id = id; L.vector = L.soort !== 'vlakken' && L.stappen.length > 0 && L.stappen[0].van !== undefined;
         lagen.push(L);
       } catch (e) { /* laag ontbreekt: overslaan */ }
     }
@@ -80,6 +84,33 @@ window.Wereldbol = (function () {
       return null;
     }
     return v;
+  }
+  async function laadWater() {
+    try {
+      const j = await (await fetch('content/wereld/water.json')).json();
+      const om = l => Float32Array.from(l);
+      water = { rivieren: j.rivieren.map(om), meren: j.meren.map(om), namen: j.namen || [] };
+    } catch (e) { /* geen water: dan zonder */ }
+  }
+  const tint = n => { let h = 0; for (const c of n) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h % 360; };
+  const GEENRIJK = /hunter|gatherer|cultur|nomad|peoples?\b|tribes?\b|farmers|herders|foragers|pastoral/i;   // leefwijzen, geen staten
+  async function rijkenRaster(url, L) {                // staten als gekleurde vlakken + labelpunten
+    const staten = await (await fetch(url)).json();
+    const c = document.createElement('canvas'); c.width = TW; c.height = TH;
+    const x = c.getContext('2d', { willReadFrequently: true });
+    const labels = [];
+    for (const st of staten) {
+      const vaag = GEENRIJK.test(st.n), h = tint(st.o || st.n);
+      x.beginPath();
+      for (const r of st.p) {
+        for (let i = 0; i < r.length; i += 2) { const px = (r[i] + 180) / 360 * TW, py = (90 - r[i + 1]) / 180 * TH; if (i) x.lineTo(px, py); else x.moveTo(px, py); }
+        x.closePath();
+      }
+      x.fillStyle = `hsla(${h},${vaag ? 15 : 60}%,${vaag ? 50 : 56}%,${vaag ? 0.22 : 0.74})`; x.fill();
+      if (!vaag) { x.strokeStyle = `hsla(${h},60%,26%,0.95)`; x.lineWidth = 1; x.stroke(); }
+      if (!vaag && st.c && st.a > 3) labels.push({ n: (L.namen && L.namen[st.n]) || st.n, lon: st.c[0], lat: st.c[1], a: st.a * Math.cos(st.c[1] * D), h });
+    }
+    return { data: x.getImageData(0, 0, TW, TH).data, labels: labels.sort((a, b) => b.a - a.a) };
   }
   async function wegenLijnen(url) {                   // -> lijnen als [lon(rad), sin(lat), cos(lat), ...]
     const lijnen = await (await fetch(url)).json();
@@ -151,11 +182,19 @@ window.Wereldbol = (function () {
   const fmtJaar = j => j < 0 ? `${Math.round(-j).toLocaleString('nl-NL')} v.Chr.` : String(Math.round(j));
 
   function kiesOverlay(jaar) {
-    status = ''; echtIjs = false; wegen = null;
+    status = ''; echtIjs = false; wegen = null; rijkLabels = null;
     let L = lagen.find(l => l.id === laag), alleenIjs = false;
     if (!L) {                                           // geen laag gekozen: toon wel het landijs uit de begroeiingsdata
       L = lagen.find(l => l.id === 'begroeiing'); alleenIjs = true;
       if (!L) return null;
+    }
+    if (L.soort === 'vlakken') {
+      let st = null; for (const x of L.stappen) if (x.jaar <= jaar) st = x;
+      if (!st) { status = `Deze laag begint in ${fmtJaar(L.stappen[0].jaar)}.`; return null; }
+      const url = `content/wereld/${L.id}/${st.bestand}`;
+      const r = uitCache(url, () => rijkenRaster(url, L));
+      rijkLabels = r ? r.labels : null; status = 'Grenzen rond ' + fmtJaar(st.jaar);
+      return r ? { a: r.data, b: null, f: 0, deel: 1, sleutel: url } : null;
     }
     if (L.vector) {
       const s = L.stappen.find(s => jaar >= s.van && jaar <= s.tot);
@@ -349,7 +388,7 @@ window.Wereldbol = (function () {
           const dz = (BAYER[(y & 3) * 4 + (x & 3)] - 7.5) * 0.9;
           r = Math.round((r + dz) / 36) * 36; g = Math.round((g + dz) / 36) * 36; b = Math.round((b + dz) / 36) * 36;
         } else if (stijl === 'gameboy') {
-          const l = 0.3 * r + 0.59 * g + 0.11 * b + (BAYER[(y & 3) * 4 + (x & 3)] - 7.5) * 4.5;
+          const l = 0.3 * r + 0.59 * g + 0.11 * b + (BAYER[(y & 3) * 4 + (x & 3)] - 7.5) * 1.8;
           const i = (l < 62 ? 0 : l < 112 ? 1 : l < 168 ? 2 : 3) * 3;
           r = GB[i]; g = GB[i + 1]; b = GB[i + 2];
         }
@@ -370,13 +409,112 @@ window.Wereldbol = (function () {
       }
       kctx.strokeStyle = stijl === 'gameboy' ? '#0f380f' : wegKleur; kctx.lineWidth = 1; kctx.stroke();
     }
+    const kMin0 = Math.max(W / 360, H / 172);
+    if (toon.water && water) {
+      const gb = stijl === 'gameboy';
+      const sx = lon => (W / 2 + (((lon - fLon) % 360 + 540) % 360 - 180) * fK) / P, sy = lat => (H / 2 - (lat - fLat) * fK) / P;
+      kctx.beginPath();
+      for (const m of water.meren) {
+        const x0 = sx(m[0]);
+        if (x0 < -w || x0 > 2 * w) continue;
+        for (let i = 0; i < m.length; i += 2) { const x = x0 + (m[i] - m[0]) * fK / P, y = sy(m[i + 1]); if (i) kctx.lineTo(x, y); else kctx.moveTo(x, y); }
+        kctx.closePath();
+      }
+      kctx.fillStyle = gb ? '#0f380f' : '#27639c'; kctx.fill();
+      if (fK >= kMin0 * 1.25) {
+        kctx.beginPath();
+        for (const r of water.rivieren) {
+          const x0 = sx(r[0]);
+          if (x0 < -w || x0 > 2 * w) continue;
+          for (let i = 0; i < r.length; i += 2) { const x = x0 + (r[i] - r[0]) * fK / P, y = sy(r[i + 1]); if (i) kctx.lineTo(x, y); else kctx.moveTo(x, y); }
+        }
+        kctx.strokeStyle = gb ? '#306230' : '#3d86c6'; kctx.lineWidth = 1; kctx.stroke();
+      }
+    }
+    tekenTekst(W, H, kMin0);
     spelden(W, H);
+  }
+
+  // namen, rijken en routes: scherp getekend boven de pixelkaart
+  function tekenTekst(W, H, kMin0) {
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    if (tcv.width !== Math.round(W * dpr) || tcv.height !== Math.round(H * dpr)) { tcv.width = Math.round(W * dpr); tcv.height = Math.round(H * dpr); }
+    const c = tctx; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
+    const jaar = NU - ma * 1e6, bezet = [], gb = stijl === 'gameboy';
+    const px = (lat, lon) => [W / 2 + (((lon - fLon) % 360 + 540) % 360 - 180) * fK, H / 2 - (lat - fLat) * fK];
+    const vrij = (x, y, b, h) => { for (const r of bezet) if (x < r[0] + r[2] && x + b > r[0] && y < r[1] + r[3] && y + h > r[1]) return false; bezet.push([x, y, b, h]); return true; };
+    c.lineJoin = 'round'; c.textBaseline = 'middle';
+    const schrijf = (t, x, y, opt) => {                                  // geeft false als er geen plek is
+      c.font = `${opt.cursief ? 'italic ' : ''}${opt.vet ? '700' : '500'} ${opt.maat}px ui-monospace, "SF Mono", Menlo, monospace`;
+      if (opt.spatie) c.letterSpacing = opt.spatie + 'px'; else c.letterSpacing = '0px';
+      const b = c.measureText(t).width, links = opt.midden ? x - b / 2 : x;
+      if (links + b < 0 || links > W || y < 0 || y > H) return false;
+      if (!vrij(links - 3, y - opt.maat / 2 - 2, b + 6, opt.maat + 4)) return false;
+      c.lineWidth = 3; c.strokeStyle = gb ? '#0f380f' : 'rgba(8,10,20,.85)'; c.strokeText(t, links, y);
+      c.fillStyle = gb ? '#9bbc0f' : opt.kleur; c.fillText(t, links, y);
+      return true;
+    };
+    if (laag !== 'rijken') for (const k of el.querySelectorAll('.speld')) if (k.style.display !== 'none') {  // spelden houden hun plek vrij (niet bij de kleine blokjes van de rijkenlaag)
+      const m = /translate\((-?\d+)px, ?(-?\d+)px\)/.exec(k.style.transform); if (m) bezet.push(laag === 'rijken' ? [+m[1] - 6, +m[2] - 6, 12, 12] : [+m[1] - 15, +m[2] - 15, 30, 30]);
+    }
+    // routes
+    if (toon.routes) {
+      const marge = Math.max(12, (NU - jaar) * 0.1);
+      for (const r of routes) {
+        if (jaar < r.jaar - marge || jaar > (r.eind || r.jaar) + marge || r.punten.length < 2) continue;
+        let [x, y] = px(r.punten[0][0], r.punten[0][1]); const pts = [[x, y]];
+        for (let i = 1; i < r.punten.length; i++) {
+          const dl = ((r.punten[i][1] - r.punten[i - 1][1]) % 360 + 540) % 360 - 180;
+          x += dl * fK; y = H / 2 - (r.punten[i][0] - fLat) * fK; pts.push([x, y]);
+        }
+        if (!pts.some(q => q[0] > -50 && q[0] < W + 50 && q[1] > -50 && q[1] < H + 50)) continue;
+        c.beginPath(); pts.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]));
+        c.setLineDash([7, 5]); c.lineWidth = 4; c.strokeStyle = 'rgba(8,10,20,.6)'; c.stroke();
+        c.lineWidth = 2; c.strokeStyle = gb ? '#9bbc0f' : r.kleur; c.stroke(); c.setLineDash([]);
+        const a = pts[pts.length - 2], b = pts[pts.length - 1], hoek = Math.atan2(b[1] - a[1], b[0] - a[0]);   // pijlpunt
+        c.beginPath(); c.moveTo(b[0], b[1]); c.lineTo(b[0] - 11 * Math.cos(hoek - 0.4), b[1] - 11 * Math.sin(hoek - 0.4));
+        c.lineTo(b[0] - 11 * Math.cos(hoek + 0.4), b[1] - 11 * Math.sin(hoek + 0.4)); c.closePath(); c.fillStyle = gb ? '#9bbc0f' : r.kleur; c.fill();
+        const zicht = pts.filter(q => q[0] > 30 && q[0] < W - 30 && q[1] > 20 && q[1] < H - 20), m = zicht[zicht.length >> 1];
+        if (m) schrijf(r.naam, m[0] + 8, m[1] - 10, { maat: 11, vet: true, kleur: r.kleur });
+      }
+    }
+    // rijken
+    if (rijkLabels) for (const l of rijkLabels) {
+      const opp = l.a * fK * fK;
+      if (opp < 5200) break;
+      const [x, y] = px(l.lat, l.lon), opt = { maat: Math.max(10, Math.min(19, 8 + Math.sqrt(opp) / 30)), vet: true, midden: true, spatie: 1, kleur: `hsl(${l.h},80%,90%)` };
+      const ruimte = Math.min(70, Math.sqrt(opp) / 3);                    // hoe ver de naam van het labelpunt mag schuiven
+      for (const [dx, dy] of [[0, 0], [0, -0.4], [0, 0.4], [0.6, 0], [-0.6, 0], [0, -0.8], [0, 0.8], [0.9, -0.5], [-0.9, 0.5]])
+        if (schrijf(l.n.toUpperCase(), x + dx * ruimte, y + dy * ruimte, opt)) break;
+    }
+    // plaatsen, streken en wateren
+    if (toon.namen && jaar > -3200) {
+      for (const p of plaatsen) {
+        if (jaar < p.van || jaar > p.tot) continue;
+        if (p.gewicht === 2 && fK < kMin0 * 1.5 || p.gewicht === 3 && fK < kMin0 * 3) continue;
+        const [x, y] = px(p.lat, p.lon);
+        if (x < -40 || x > W + 40 || y < -10 || y > H + 10) continue;
+        if (p.soort === 'stad') {
+          if (schrijf(p.naam, x + 6, y, { maat: p.gewicht === 1 ? 11.5 : 10.5, vet: p.gewicht === 1, kleur: '#fff' })) {
+            c.fillStyle = gb ? '#9bbc0f' : '#fff'; c.fillRect(x - 2.5, y - 2.5, 5, 5); c.strokeStyle = 'rgba(8,10,20,.9)'; c.lineWidth = 1; c.strokeRect(x - 3, y - 3, 6, 6);
+          }
+        } else schrijf(p.naam, x, y, { maat: p.gewicht === 1 ? 12 : 11, cursief: true, midden: true, spatie: 2, kleur: p.soort === 'water' ? '#9fd0f5' : '#e9dcae' });
+      }
+      if (toon.water && water && fK >= kMin0 * 2.2) for (const n of water.namen) {
+        const [x, y] = px(n.p[1], n.p[0]);
+        schrijf(n.n, x, y, { maat: 10, cursief: true, midden: true, kleur: '#9fd0f5' });
+      }
+    }
+    c.letterSpacing = '0px';
   }
 
   // spelden: de kaarten die bij dit moment horen, op hun plek
   function spelden(W, H) {
     const doos = el.querySelector('.b-spelden');
     if (!kaartBron) return;
+    doos.style.display = toon.spelden ? '' : 'none';
+    doos.classList.toggle('klein', laag === 'rijken');               // bij de rijkenlaag kleine blokjes, zodat de namen leesbaar blijven
+    if (!toon.spelden) return;
     const lijst = kaartBron(), u = uVan(ma), jaar = NU - ma * 1e6;
     const tijd = Math.round(u * 300) + '|' + lijst.length;
     if (tijd !== speldTijd) {
@@ -390,7 +528,7 @@ window.Wereldbol = (function () {
       if (sleutel !== speldSleutel) {
         speldSleutel = sleutel;
         doos.innerHTML = speldLijst.map(e => `<button class="speld${e.anker ? ' anker' : ''}" data-i="${e.idx}" style="--k:${e.era.kleur}"
-          title="${String(e.titel).replace(/"/g, '&quot;')} · ${String(e.wanneer).replace(/"/g, '&quot;')}">${e.icoon}</button>`).join('');
+          data-n="${String(e.titel).replace(/"/g, '&quot;')} · ${String(e.wanneer).replace(/"/g, '&quot;')}">${e.icoon}</button>`).join('');
       }
     }
     const bezet = new Set(), knoppen = doos.children;
@@ -407,6 +545,30 @@ window.Wereldbol = (function () {
     }
   }
 
+  // klein pixelkaartje in de hoek van de tijdlijn, met een knipperend blokje op de plek van de gekozen kaart
+  function tekenMini(t) {
+    const W = mcv.clientWidth, H = mcv.clientHeight; if (!W || !H) return;
+    const P = 3, w = Math.ceil(W / P), h = Math.ceil(H / P);
+    if (mcv.width !== w || mcv.height !== h || !mData) { mcv.width = w; mcv.height = h; mData = mctx.createImageData(w, h); }
+    bouwTex();
+    const d = mData.data, tx = tex, midden = 15;                         // 15°O in het midden: de Oude Wereld ongedeeld
+    let o = 0;
+    for (let y = 0; y < h; y++) {
+      const rb = Math.min(TH - 1, Math.max(0, ((y + 0.5) / h * 0.94 * TH) | 0)) * TW;   // onderste 6% (Antarctica) weglaten
+      for (let x = 0; x < w; x++, o += 4) {
+        let c = (midden - 180 + (x + 0.5) / w * 360 + 180) / 360 * TW; c -= TW * Math.floor(c / TW);
+        const q = (rb + (c | 0)) * 4;
+        d[o] = Math.round(tx[q] / 40) * 40; d[o + 1] = Math.round(tx[q + 1] / 40) * 40; d[o + 2] = Math.round(tx[q + 2] / 40) * 40; d[o + 3] = 255;
+      }
+    }
+    mctx.putImageData(mData, 0, 0);
+    if (merk && Math.floor(t / 450) % 2 === 0) {
+      const x = ((((merk.lon - midden) % 360 + 540) % 360) / 360) * w, y = (90 - merk.lat) / 180 / 0.94 * h;
+      mctx.fillStyle = '#fff'; mctx.fillRect(Math.round(x) - 2, Math.round(y) - 2, 4, 4);
+      mctx.fillStyle = '#ff3b6b'; mctx.fillRect(Math.round(x) - 1, Math.round(y) - 1, 2, 2);
+    }
+  }
+
   /* ---------- tekst en bediening ---------- */
   const fmt = m => {
     if (m >= 1000) return `${(m / 1000).toLocaleString('nl-NL', { maximumFractionDigits: 1 })} miljard jaar geleden`;
@@ -417,10 +579,15 @@ window.Wereldbol = (function () {
   };
   let laatsteTekst = '';
   function tekst() {
-    const rij = rijen.find(r => ma <= r.van && ma >= r.tot) || rijen[rijen.length - 1] || { titel: '', tekst: '' };
+    let rij = rijen.find(r => ma <= r.van && ma >= r.tot) || rijen[rijen.length - 1] || { titel: '', tekst: '' };
+    if (ma < 0.0117 && tijdperken.length) {                             // sinds de ijstijd: het tijdvak van de tijdlijn
+      const j = NU - ma * 1e6, tp = tijdperken.find(e => j >= e.van && j < e.tot) || tijdperken[tijdperken.length - 1];
+      rij = { titel: tp.titel, tekst: tp.intro || '' };
+    }
+    if (groot && plat && ma > 6) status = 'Zo ver terug lagen de continenten anders; daarom zie je hier de bol.';
     const L = lagen.find(l => l.id === laag);
     const zee = ma <= 6 ? Math.round(zeeNiveau(ma)) : null;
-    const sleutel = rij.titel + fmt(ma) + laag + status + zee;
+    const sleutel = rij.titel + fmt(ma) + laag + status + zee + groot;
     if (sleutel === laatsteTekst) return;
     laatsteTekst = sleutel;
     el.querySelector('.b-titel').textContent = rij.titel;
@@ -436,7 +603,8 @@ window.Wereldbol = (function () {
       .concat(lagen.map(l => `<button data-l="${l.id}">${l.titel}</button>`)).join('') : '';
     [...k.children].forEach(b => b.classList.toggle('aan', b.dataset.l === laag));
     const L = lagen.find(l => l.id === laag), leg = el.querySelector('.b-legenda');
-    leg.innerHTML = !L ? '' : (L.legenda || L.stappen.map(s => ({ kleur: s.kleur, label: s.titel })))
+    leg.innerHTML = !L ? '' : L.soort === 'vlakken' ? '<span>Elke kleur is een rijk of staat; grijze vlakken zijn leefgebieden zonder staat.</span>'
+      : (L.legenda || L.stappen.map(s => ({ kleur: s.kleur, label: s.titel })))
       .map(x => `<span><i style="background:${x.kleur}"></i>${x.label}</span>`).join('');
     el.querySelector('.b-bron').textContent = L ? `${L.toelichting || ''} Bron: ${L.bron || ''}`
       : 'Kustlijnen: GPlates (Merdith e.a. 2021). Hoogte en diepte: ETOPO5 (NOAA). IJskappen en zeespiegel vóór 140.000 jaar geleden schematisch.';
@@ -458,7 +626,8 @@ window.Wereldbol = (function () {
     groot = g;
     el.classList.toggle('groot', g);
     zoom = 1;
-    if (!g) stopSpeel();
+    if (!g) { stopSpeel(); if (opSluit && tijdGewijzigd) opSluit(ma); }
+    tijdGewijzigd = false;
     requestAnimationFrame(pasMaat);
   }
   function stopSpeel() { speel = false; if (el) el.querySelector('.b-speel').textContent = '▶'; }
@@ -485,7 +654,10 @@ window.Wereldbol = (function () {
     ma = Math.abs(a - b) < 0.002 ? doelMa : Math.exp(a + (b - a) * Math.min(1, dt / 220)) - 1e-6;
     const toonPlat = groot && plat && ma <= 6 && !!relief;
     if (el.classList.contains('plat') !== toonPlat) { el.classList.toggle('plat', toonPlat); el.querySelector('.b-wissel').textContent = toonPlat ? '🌐' : '🗺️'; }
+    const toonMini = !groot && ma <= 6 && !!relief;
+    if (el.classList.contains('mini') !== toonMini) el.classList.toggle('mini', toonMini);
     if (toonPlat) { tekenPlat(); tekst(); }
+    else if (toonMini) { tekenMini(t); tekst(); }
     else {
       if (maat !== cv.clientWidth) pasMaat();
       if (maat > 0) { teken(); tekst(); }
@@ -512,13 +684,15 @@ window.Wereldbol = (function () {
           <button class="b-sluit" title="Sluiten (Esc)">×</button>
         </div>
         <canvas title="Sleep om te draaien · klik voor de grote wereldbol"></canvas>
-        <div class="b-plat"><canvas class="b-kaart"></canvas><div class="b-spelden"></div></div>
+        <canvas class="b-mini" title="Klik voor de wereldkaart"></canvas>
+        <div class="b-plat"><canvas class="b-kaart"></canvas><canvas class="b-tekstlaag"></canvas><div class="b-spelden"></div></div>
         <div class="b-zij">
           <div class="b-kop"><b class="b-titel"></b><span class="b-tijd"></span></div>
           <p class="b-tekst"></p>
           <div class="b-status"></div>
           <div class="b-lagen"></div>
           <div class="b-legenda"></div>
+          <div class="b-toon"><button data-t="spelden">Kaarten</button><button data-t="namen">Namen</button><button data-t="water">Rivieren</button><button data-t="routes">Routes</button></div>
           <small class="b-bron"></small>
         </div>
         <div class="b-balk">
@@ -538,6 +712,18 @@ window.Wereldbol = (function () {
 
     kaartBron = opties.kaarten || null; opKlik = opties.opKlik || null;
     kv = el.querySelector('.b-kaart'); kctx = kv.getContext('2d');
+    tcv = el.querySelector('.b-tekstlaag'); tctx = tcv.getContext('2d');
+    mcv = el.querySelector('.b-mini'); mctx = mcv.getContext('2d');
+    mcv.addEventListener('click', () => { if (merk) { fLon = merk.lon; fLat = merk.lat; } zetGroot(true); });
+    plaatsen = (opties.plaatsen || []).slice().sort((a, b) => a.gewicht - b.gewicht);
+    routes = opties.routes || []; tijdperken = opties.tijdperken || []; opSluit = opties.opSluit || null;
+    const toonKnoppen = () => el.querySelectorAll('.b-toon button').forEach(b => b.classList.toggle('aan', !!toon[b.dataset.t]));
+    el.querySelector('.b-toon').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      toon[b.dataset.t] = !toon[b.dataset.t]; toonKnoppen();
+      try { localStorage.setItem('kaarttoon', JSON.stringify(toon)); } catch (e) { }
+    });
+    toonKnoppen();
     const vlak = el.querySelector('.b-plat');
     const platZoom = (f, px, py) => {                                    // zoom rond een punt op het scherm
       const W = kv.clientWidth, H = kv.clientHeight, x = px === undefined ? W / 2 : px, y = py === undefined ? H / 2 : py;
@@ -599,19 +785,19 @@ window.Wereldbol = (function () {
     el.querySelector('.b-lagen').addEventListener('click', e => { const b = e.target.closest('button'); if (b) zetLaag(b.dataset.l); });
     const tl = el.querySelector('.b-tijdlijn');
     let tlSleep = false;
-    const tlNaar = e => { const r = tl.getBoundingClientRect(); stopSpeel(); doelMa = maVan(Math.min(1, Math.max(0, (e.clientX - r.left) / r.width))); if (doelMa < 2e-6) doelMa = 0; };
+    const tlNaar = e => { const r = tl.getBoundingClientRect(); stopSpeel(); tijdGewijzigd = true; doelMa = maVan(Math.min(1, Math.max(0, (e.clientX - r.left) / r.width))); if (doelMa < 2e-6) doelMa = 0; };
     tl.addEventListener('pointerdown', e => { tlSleep = true; tl.setPointerCapture(e.pointerId); tlNaar(e); });
     tl.addEventListener('pointermove', e => { if (tlSleep) tlNaar(e); });
     tl.addEventListener('pointerup', () => tlSleep = false);
     el.querySelector('.b-speel').onclick = () => {
       if (speel) return stopSpeel();
       if (fracVan(doelMa) > 0.985) ma = doelMa = Math.min(540, maVan(0));   // aan het eind: begin opnieuw bij de oudste kaart
-      speel = true; el.querySelector('.b-speel').textContent = '❚❚';
+      speel = true; tijdGewijzigd = true; el.querySelector('.b-speel').textContent = '❚❚';
     };
     addEventListener('keydown', e => { if (e.key === 'Escape' && groot && !document.body.classList.contains('metpaneel')) zetGroot(false); });
     addEventListener('resize', pasMaat);
     pasMaat(); tekenKiezer();
-    laadKust(); laadRelief(); laadLagen(opties.lagen || []);
+    laadKust(); laadRelief(); laadLagen(opties.lagen || []); laadWater();
     requestAnimationFrame(lus);
   }
 
@@ -626,6 +812,8 @@ window.Wereldbol = (function () {
   // draai naar een plek (graden; noord en oost positief) en blijf daar even staan
   function kijkNaar(lat, lon) {
     if (!el) return;
+    if (lat === null || lat === undefined) { merk = null; return; }
+    merk = { lat, lon };
     if (groot) { fDoel = { lat, lon }; return; }
     doelLon = lon; doelLat = Math.max(-55, Math.min(55, lat * 0.75)); rustTot = performance.now() + 20000;
   }

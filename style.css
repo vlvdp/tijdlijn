@@ -238,11 +238,28 @@ button { font: inherit; color: inherit; }
   background: rgba(22, 25, 42, .97); border: 1px solid var(--lijn); box-shadow: 0 30px 90px rgba(0, 0, 0, .7);
 }
 #bol .b-zij { display: contents; }
-#bol .b-knoppen, #bol .b-balk, #bol .b-plat { display: none; }
+#bol .b-knoppen, #bol .b-balk, #bol .b-plat, #bol canvas.b-mini { display: none; }
+#bol.mini:not(.groot) .b-doos { width: 196px; }
+#bol.mini:not(.groot) .b-doos > canvas:first-of-type { display: none; }
+#bol.mini:not(.groot) canvas.b-mini {
+  display: block; width: 196px; height: 104px; margin-bottom: 6px; cursor: pointer; image-rendering: pixelated;
+  border: 2px solid rgba(255, 255, 255, .22); box-shadow: 3px 3px 0 rgba(0, 0, 0, .45);
+}
 #bol.groot.plat .b-plat { display: block; position: relative; width: 100%; height: 100%; min-height: 0; border-radius: 14px; overflow: hidden; cursor: grab; touch-action: none; background: #0c2444; }
 #bol.groot.plat .b-doos > canvas { display: none; }
 #bol.groot canvas.b-kaart { display: block; width: 100%; height: 100%; border-radius: 0; }
+#bol canvas.b-tekstlaag { position: absolute; inset: 0; width: 100% !important; height: 100% !important; pointer-events: none; border-radius: 0; display: block; }
 #bol .b-spelden { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+#bol .speld:hover::after {
+  content: attr(data-n); position: absolute; left: calc(100% + 6px); top: 50%; transform: translateY(-50%); white-space: nowrap; z-index: 5;
+  font: 600 11px var(--sans); color: var(--tekst); background: #161929; border: 1px solid var(--k); padding: 3px 7px; pointer-events: none;
+}
+#bol .b-toon { display: none; }
+#bol.groot.plat .b-toon { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin: 2px 0 10px; }
+#bol .b-toon button { padding: 3px 9px; border-radius: 4px; border: 1px solid var(--lijn); background: none; color: rgba(236, 234, 244, .45); font-size: 11px; cursor: pointer; }
+#bol .b-toon button.aan { color: var(--tekst); border-color: rgba(255, 255, 255, .4); }
+#bol .b-toon button::before { content: "○ "; }
+#bol .b-toon button.aan::before { content: "● "; }
 #bol .speld {
   position: absolute; left: -13px; top: -13px; width: 26px; height: 26px; padding: 0; pointer-events: auto; cursor: pointer;
   display: grid; place-items: center; font-size: 14px; line-height: 1;
@@ -250,12 +267,13 @@ button { font: inherit; color: inherit; }
 }
 #bol .speld.anker { width: 32px; height: 32px; left: -16px; top: -16px; font-size: 18px; border-width: 3px; z-index: 1; }
 #bol .speld:hover { background: var(--k); z-index: 2; }
+#bol .b-spelden.klein .speld, #bol .b-spelden.klein .speld.anker { width: 10px; height: 10px; left: -5px; top: -5px; font-size: 0; border-width: 2px; background: var(--k); }
 #bol.groot .b-doos {
   position: relative; width: calc(100vw - 32px); height: calc(100dvh - 32px); max-height: none; padding: 20px 28px 18px;
   display: grid; grid-template-columns: 1fr 350px; grid-template-rows: 1fr auto; column-gap: 36px; row-gap: 14px; align-items: center;
 }
 #bol.groot canvas { border-radius: 18px; --d: min(calc(100dvh - 152px), calc(100vw - 470px)); width: var(--d); height: var(--d); justify-self: center; }
-#bol.groot .b-zij { display: flex; flex-direction: column; align-items: center; max-height: 100%; overflow-y: auto; }
+#bol.groot .b-zij { display: flex; flex-direction: column; align-items: center; max-height: 100%; overflow-y: auto; padding-top: 44px; }
 #bol.groot .b-knoppen { display: flex; gap: 6px; position: absolute; right: 16px; top: 14px; z-index: 2; }
 #bol .b-knoppen button, #bol .b-speel {
   width: 34px; height: 34px; flex: none; border-radius: 50%; border: 0; cursor: pointer;
@@ -369,6 +387,9 @@ button { font: inherit; color: inherit; }
   #bol:not(.groot) { right: 8px; top: 46px; }
   #bol:not(.groot) .b-doos, #bol:not(.groot) canvas { width: 84px; }
   #bol:not(.groot) canvas { height: 84px; }
+  #bol.mini:not(.groot) .b-doos, #bol.mini:not(.groot) canvas.b-mini { width: 120px; }
+  #bol.mini:not(.groot) canvas.b-mini { height: 64px; }
+  #hero { padding-right: 126px; }
   #bol:not(.groot) .b-tijd { display: none; }
   #hero { padding-right: 90px; }
   #hero { left: 16px; right: 16px; top: 52px; }

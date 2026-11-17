@@ -1,6 +1,8 @@
 ---
 titel: De wereldbol door de tijd
-lagen: begroeiing, temperatuur, neerslag, landgebruik, bevolking, wegen
+lagen: rijken, begroeiing, temperatuur, neerslag, landgebruik, bevolking, wegen
+plaatsen: wereld/plaatsen.md
+routes: wereld/routes.md
 ---
 
 Teksten bij de wereldbol. `van` en `tot` in miljoenen jaren geleden (van oud naar jong).

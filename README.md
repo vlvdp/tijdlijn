@@ -4,7 +4,7 @@ Interactieve tijdlijn van de wereldgeschiedenis. Inhoud en instrument staan los 
 
 | Wat | Waar |
 |---|---|
-| Inhoud (tekst, jaartallen, iconen, kleuren, tags, cijfers) | `content/*.md` |
+| Inhoud (tekst, jaartallen, iconen, kleuren, tags, cijfers) | `content/` (tijdperken, `personen/`, `themas/`, `regio/`, `wereld/`) |
 | Instrument (tekenen, zoomen, zoeken, animatie) | `index.html`, `style.css`, `app.js`, `wereldbol.js` |
 
 ## Starten
@@ -74,9 +74,10 @@ Een kaart met de tag `personen` is een persoonskaart: ronde afbeelding, gestippe
 
 `tools/beelden.py` zoekt bij elke kaart de Wikipedia-pagina met dezelfde titel en bewaart de afbeelding en de link in `content/beelden.json`. Een treffer telt alleen als de inleiding van de pagina een jaartal uit `wanneer` bevat, zodat een naamgenoot niet meetelt. De afbeelding staat rond op de kaart en groot in het verhaal, met een link naar Wikipedia. Een eigen `- beeld:` in de Markdown gaat altijd voor. De afbeeldingen worden rechtstreeks van Wikimedia geladen; zonder internet zie je de emoji.
 
-### Controleren
+### Controleren en testen
 
-`python3 tools/controleer.py` loopt alle kaarten na op kapotte `[[links]]`, dubbele titels, onbekende tags en onleesbare jaartallen. Draai het na elke bewerking.
+- `python3 tools/controleer.py` loopt alle kaarten na op kapotte `[[links]]`, dubbele titels, onbekende tags en onleesbare jaartallen. Draai het na elke bewerking van de inhoud.
+- `node tools/rooktest.mjs` bestuurt een onzichtbare Chrome en loopt 31 handelingen na: kaart openen, pijltjes, zoeken, filteren, slepen, zoomen, de wereldkaart met spelden, lagen en tijdbalk, en de telefoonweergave. De site moet draaien (`./start.sh`). Draai het na elke wijziging aan het instrument.
 
 ### Wiki-links
 
@@ -92,11 +93,24 @@ Bovenaan het bestand: `titel`, `eenheid`, en naar wens `schaal: log`, `decimalen
 
 ### De wereldkaart
 
-De knop **Kaart** bovenin (of een klik op de bol) opent de grote weergave. Voor de laatste zes miljoen jaar is dat een platte kaart in pixelstijl waarop je sleept en zoomt. De kaarten die bij het gekozen moment horen staan er als spelden op; een klik opent hetzelfde verhaal als op de tijdlijn, en het themafilter geldt ook hier. De tijdbalk onderin heeft dezelfde tijdvakken als de tijdlijn.
+De knop **Kaart** bovenin (of een klik op het kaartje rechtsboven) opent de grote weergave. Voor de laatste zes miljoen jaar is dat een platte kaart in pixelstijl waarop je sleept en zoomt. De tijdbalk onderin heeft dezelfde tijdvakken als de tijdlijn; sluit je de kaart, dan springt de tijdlijn naar het moment waar de kaart op stond.
 
-- Knoppen rechtsboven: stijl (pixel, Game Boy in vier groentinten, of glad), wisselen tussen kaart en bol, zoomen, volledig scherm, sluiten.
-- Een kaart komt op de wereldkaart als hij een regel `- bol: 41.9, 12.5` heeft (breedte, lengte in graden; zuid en west negatief). Zonder die regel staat hij alleen op de tijdlijn.
+Wat er op de kaart staat, en waar het vandaan komt:
+
+| Onderdeel | Bestand | Bron |
+|---|---|---|
+| Kaarten als spelden | de `- bol: 41.9, 12.5`-regel van elke kaart | uit het hoofd, stadsniveau |
+| Plaatsnamen, streken en zeeën door de tijd | `content/wereld/plaatsen.md` | uit het hoofd |
+| Routes en tochten | `content/wereld/routes.md` | uit het hoofd |
+| Rivieren en meren | `content/wereld/water.json` | Natural Earth 1:50m |
+| Rijken en staten (kaartlaag) | `content/wereld/rijken/` | historical-basemaps (A. Ourednik), licentie GPL-3.0 |
+
+- Een kaart komt op de wereldkaart als hij een regel `- bol: 41.9, 12.5` heeft (breedte, lengte in graden; zuid en west negatief). Zonder die regel staat hij alleen op de tijdlijn. Uit dezelfde regel wordt het werelddeel afgeleid waarop je in het menu *Thema's* kunt filteren.
+- `plaatsen.md` is een tabel `naam | breedte | lengte | van | tot | gewicht | soort`. Een naam is alleen zichtbaar tussen `van` en `tot` (Byzantion, dan Constantinopel, dan Istanbul). Gewicht 1 is altijd zichtbaar, 2 en 3 pas bij inzoomen.
+- `routes.md` heeft per route een `## Naam`, `- wanneer:`, `- kleur:` en `- punten:` (tussenstops als `breedte,lengte; breedte,lengte; ...`).
+- Knoppen rechtsboven: stijl (pixel, Game Boy in vier groentinten, of glad), wisselen tussen kaart en bol, zoomen, volledig scherm, sluiten. Onder de lagen zet je kaarten, namen, rivieren en routes los aan en uit.
 - Vóór zes miljoen jaar geleden lagen de continenten elders en schakelt de weergave vanzelf over op de bol.
+- De rijkenlaag is grof: de bron noemt zichzelf werk in uitvoering, en vóór ongeveer 1650 zijn alle grenzen een benadering. De GPL-licentie van die data geldt voor de bestanden in `content/wereld/rijken/`; houd daar rekening mee als je het project verspreidt.
 
 ### De wereldbol
 
