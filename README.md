@@ -136,6 +136,7 @@ Eén gedeelde toestand, meerdere weergaven. Geen weergave praat rechtstreeks met
 | `js/aarde.js` | De aarde door de tijd |
 | `js/paneel.js` | Verhaal, zoeken, menu's, Reis, toetsen |
 | `js/app.js` | Start alles op en regelt de standen en kaartlagen |
+| `js/intro.js` | De oerknal-intro bij het openen (overslaan: klik of toets; uit: `?intro=0`) |
 | `lib/` | MapLibre GL (BSD-licentie) |
 
 ## Controleren en testen

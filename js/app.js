@@ -9,13 +9,16 @@ import { maakTijdlijn } from './tijdlijn.js';
 import { maakPaneel } from './paneel.js';
 import { maakKaart } from './kaart.js';
 import { maakAarde } from './aarde.js';
+import { speelIntro } from './intro.js';
 
 const LAGEN = { kaart: ['rijken', 'landgebruik', 'bevolking', 'wegen'], aarde: ['begroeiing', 'temperatuur', 'neerslag'], tijdlijn: [] };
 
 (async () => {
+  const intro = speelIntro();                               // speelt terwijl de inhoud laadt
   let D;
   try { D = await laad(); }
   catch (e) {
+    intro.klaar();
     $('#stage').innerHTML = `<div class="fout"><div><h2>Inhoud niet gevonden</h2><p>De tijdlijn leest Markdown via een lokale server. Start die met <code>./start.sh</code><br>
       en open <code>http://localhost:8765</code>.</p><p style="opacity:.5">${esc(e.message)}</p></div></div>`;
     return;
@@ -74,5 +77,6 @@ const LAGEN = { kaart: ['rijken', 'landgebruik', 'bevolking', 'wegen'], aarde: [
   zet({ stand }, 'app');
   const h = decodeURIComponent(location.hash.slice(1)), start = D.kaarten.find(k => slug(k.titel) === h);
   if (start) zet({ gekozen: start }, 'app');
-  window.tijdlijnApp = { T, D, zet, kaart };                // voor de rooktest en voor wie in de console wil kijken
+  intro.klaar();
+  window.tijdlijnApp = { T, D, zet, kaart, tijdlijn };                // voor de rooktest en voor wie in de console wil kijken
 })();

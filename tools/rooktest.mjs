@@ -73,7 +73,7 @@ const foto = async naam => {
 const scherm = (w, h, mobiel = false) => stuur('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: mobiel ? 2 : 1, mobile: mobiel });
 const laad = async (hash = '') => {
   await stuur('Page.navigate', { url: 'about:blank' }); await wacht(100);
-  await stuur('Page.navigate', { url: URL0 + hash });
+  await stuur('Page.navigate', { url: URL0 + '?intro=0' + hash });
   for (let i = 0; i < 100; i++) { await wacht(150); if (await js(`document.querySelectorAll('.ev').length > 0 && document.querySelector('#stage').classList.contains('klaar')`).catch(() => false)) break; }
   await wacht(900);
 };
@@ -116,7 +116,7 @@ try {
   await test('slepen verschuift de tijd', async () => { const a = await js(`document.querySelector('#ticks').textContent`); await sleep(700, 300, 250, 300); await wacht(400); const b = await js(`document.querySelector('#ticks').textContent`); eis(a !== b, 'schaal veranderde niet'); });
   await test('menu Tijdvakken springt naar een tijdperk', async () => { await naarVak(5); const h = await hero(); eis(/Middeleeuwen/.test(h), 'kop is ' + h); return h; });
   await test('themafilter verbergt andere kaarten, werelddelen staan erbij', async () => {
-    const zicht = `[...document.querySelectorAll('.ev')].filter(e => e.style.display !== 'none').length`, a = await js(zicht);
+    const zicht = `(() => { const t = tijdlijnApp.tijdlijn.tel(); return t.kaartjes + t.stippen; })()`, a = await js(zicht);
     await klikOp('#mTags'); await wacht(300);
     eis(await js(`document.querySelectorAll('#themas button[data-t="afrika"], #themas button[data-t="oost-azie"]').length`) === 2, 'werelddelen ontbreken');
     await klikOp('#themas button[data-t="muziek"]'); await wacht(500); const b = await js(zicht); eis(b < a, `zichtbaar ${a} → ${b}`);
@@ -154,7 +154,7 @@ try {
   await test('kaart bepaalt de tijdlijn: wat buiten beeld ligt wordt gedimd', async () => {
     eis(await js(`document.querySelectorAll('.ev.buiten').length`) === 0, 'al gedimd bij de hele wereld');
     await js(`void tijdlijnApp.kaart.map.jumpTo({ center: [105, 34], zoom: 3.6 })`); await wacht(1200);
-    const r = await js(`[document.querySelectorAll('.ev.buiten').length, [...document.querySelectorAll('.ev:not(.buiten)')].filter(e => e.style.display !== 'none').length]`);
+    const r = await js(`(() => { const t = tijdlijnApp.tijdlijn.tel(); return [document.querySelectorAll('.ev.buiten').length, t.kaartjes + t.stippen - t.gedimd]; })()`);
     eis(r[0] > 20 && r[1] > 0, `gedimd ${r[0]}, in beeld ${r[1]}`); await foto('kaart-china'); return `${r[0]} gedimd, ${r[1]} in het gebied`;
   });
   await test('kaart slepen en zoomen werkt', async () => {

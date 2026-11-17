@@ -36,6 +36,13 @@ export function maakKaart(D) {
   let map = null, klaar = false, vorige = {}, markers = [], markSleutel = '', status = '', wacht = null, popup = null;
   const cache = new Map();
 
+  // MapLibre is bijna 1 MB: pas ophalen als de kaart voor het eerst opengaat
+  let bibliotheek = null;
+  const haalBibliotheek = () => bibliotheek || (bibliotheek = new Promise((ok, fout) => {
+    if (window.maplibregl) return ok();
+    document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'lib/maplibre-gl.css' }));
+    document.head.append(Object.assign(document.createElement('script'), { src: 'lib/maplibre-gl.js', onload: ok, onerror: () => { bibliotheek = null; fout(new Error('lib/maplibre-gl.js')); } }));
+  }));
   function begin() {
     map = new maplibregl.Map({ container: el, style: THEMA, center: [20, 28], zoom: 1.3, minZoom: 0.6, maxZoom: 17, dragRotate: false, pitchWithRotate: false, attributionControl: { compact: true } });
     map.touchZoomRotate.disableRotation(); map.keyboard.disable();
@@ -278,7 +285,7 @@ export function maakKaart(D) {
 
   op((w, bron) => {
     if (T.stand !== 'kaart') return;
-    if (!map) { if (window.maplibregl) begin(); return; }
+    if (!map) { haalBibliotheek().then(() => { if (!map) begin(); }).catch(e => console.warn('Kaart: bibliotheek niet geladen', e)); return; }
     if ('stand' in w) requestAnimationFrame(() => { map.resize(); meldGebied(); if (T.gekozen) kijkNaar(T.gekozen); });
     if ('nu' in w && klaar) ondergrond();
     if ('gekozen' in w) { if (popup) popup.remove(); if (bron !== 'kaart' || (T.gekozen && (T.gekozen.route || T.gekozen.gebied.length))) kijkNaar(T.gekozen); }

@@ -13,7 +13,7 @@
 import { NU, plat, splitFront, parseWanneer, parseKaarten } from './kern.js';
 
 async function haal(p) {
-  const r = await fetch('content/' + p, { cache: 'no-store' });
+  const r = await fetch('content/' + p, { cache: 'no-cache' });
   if (!r.ok) throw new Error(`${p}: ${r.status}`);
   return (await r.text()).replace(/\r\n/g, '\n');
 }
@@ -54,17 +54,16 @@ export async function laad() {
   });
 
   // grafieken: tabellen "wanneer | waarde"
-  const grafieken = [];
-  for (const naam of (idx.meta.grafieken || '').split(',').map(x => x.trim()).filter(Boolean)) {
+  const grafieken = (await Promise.all((idx.meta.grafieken || '').split(',').map(x => x.trim()).filter(Boolean).map(async naam => {
     try {
       const g = splitFront(await haal(naam));
       const punten = tabel(g.body).map(c => ({ jaar: parseWanneer(c[0]), n: getal(c[1]) })).filter(p => !isNaN(p.jaar) && !isNaN(p.n)).sort((a, b) => a.jaar - b.jaar);
-      if (punten.length > 1) grafieken.push({
+      return punten.length > 1 ? {
         id: naam.replace(/\.md$/, ''), titel: g.meta.titel || naam, eenheid: g.meta.eenheid || '', soort: g.meta.soort || '',
         log: g.meta.schaal === 'log', dec: +(g.meta.decimalen || 0), nul: g.meta.basis !== 'min' && punten.every(p => p.n >= 0), punten
-      });
-    } catch (e) { console.warn('Grafiek overgeslagen: ' + e.message); }
-  }
+      } : null;
+    } catch (e) { console.warn('Grafiek overgeslagen: ' + e.message); return null; }
+  }))).filter(Boolean);
 
   // kaartbestanden: met van/tot is het een tijdvak, zonder is het een losse bak die over de tijdvakken wordt verdeeld
   const bestanden = [...idx.body.matchAll(/\(([^)]+\.md)\)/g)].map(m => m[1]);
@@ -94,7 +93,7 @@ export async function laad() {
       }
     }
     lagen = (await Promise.all((w.meta.lagen || '').split(',').map(x => x.trim()).filter(Boolean).map(async id => {
-      try { const r = await fetch(`content/wereld/${id}/index.json`, { cache: 'no-store' }); if (!r.ok) return null; const L = await r.json(); L.id = id; return L; } catch (e) { return null; }
+      try { const r = await fetch(`content/wereld/${id}/index.json`, { cache: 'no-cache' }); if (!r.ok) return null; const L = await r.json(); L.id = id; return L; } catch (e) { return null; }
     }))).filter(Boolean);
   } catch (e) { console.warn('Wereld overgeslagen: ' + e.message); }
 
@@ -109,7 +108,7 @@ export async function laad() {
   // werelddeel, beelden, verbindingen
   kaarten.forEach(k => { if (k.bol) { const r = werelddeel(k.bol[0], k.bol[1]); if (r && themas.some(t => t.id === r) && !k.tags.includes(r)) k.tags.push(r); } });
   try {
-    const r = await fetch('content/beelden.json', { cache: 'no-store' }), beelden = r.ok ? await r.json() : {};
+    const r = await fetch('content/beelden.json', { cache: 'no-cache' }), beelden = r.ok ? await r.json() : {};
     kaarten.forEach(k => { if (k.geenBeeld) return; const b = beelden[k.titel]; if (b) { k.wiki = b.wiki; if (!k.beeld) k.beeld = b.beeld; } });
   } catch (e) { /* geen beelden: emoji volstaan */ }
   const opTitel = new Map();

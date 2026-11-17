@@ -13,7 +13,7 @@ export function maakTijdlijn(D) {
   let U0 = UMIN - 0.95, U1 = UMAX + 0.45;                  // grenzen van het beeld; schalen mee met de schermbreedte
   const v = { o: U0, s: 1 };                               // o = schaalpositie linkerrand, s = pixels per eenheid
   let W = 0, H = 0, asY = 0, sMin = 1, sMax = 1, vuil = true, anim = null, heroSleutel = null, vensterSleutel = '', gesleept = false;
-  let gi = 0;
+  let gi = 0, tikHtml = '', asGezet = -1, eraGezet = '', vorigeGekozen = null, sterT = 0;
   try { gi = Math.max(0, D.grafieken.findIndex(g => g.id === localStorage.getItem('grafiek'))); } catch (e) { }
 
   const X = jaar => (U(jaar) - v.o) * v.s;
@@ -50,12 +50,22 @@ export function maakTijdlijn(D) {
     k.el.className = 'ev stip' + (k.anker ? ' anker' : '') + (k.pers ? ' persoon' : '');
     k.el.style.setProperty('--k', k.era.kleur);
     k.el.style.setProperty('--d', (k.idx / alle.length * 1.1).toFixed(2) + 's');
-    k.el.innerHTML = `<i class="steel"></i><i class="punt" title="${esc(k.titel)} — ${esc(k.wanneer)}"></i>
-      <button class="kaart"><span class="ico">${esc(k.icoon)}${k.beeld ? `<img loading="lazy" alt="" src="${esc(klein(beeldPad(k.beeld)))}" onerror="this.remove()">` : ''}</span>
-      <span class="txt"><b>${esc(k.titel)}</b><small>${esc(k.wanneer)}</small></span></button>`;
+    k.el.innerHTML = `<i class="punt" title="${esc(k.titel)} — ${esc(k.wanneer)}"></i>`;
+    k.el.style.display = 'none';
+    k.t = { zicht: false, x: '', baan: '', buur: false, buiten: false, steel: null, kaart: null };   // wat er nu in de pagina staat
+    k.stip = false;                                        // getekend als stip op het tekenvlak
     k.el.addEventListener('click', () => { if (!gesleept) zet({ gekozen: k }, 'tijdlijn'); });
     evsEl.append(k.el);
   });
+  // Het kaartje zelf (met zijn plaatje) komt pas in de pagina als het voor het eerst getoond wordt:
+  // de meeste momenten zijn alleen een stip, en zo blijft de pagina licht.
+  function vulKaart(k) {
+    const steel = Object.assign(document.createElement('i'), { className: 'steel' });
+    const b = Object.assign(document.createElement('button'), { className: 'kaart' });
+    b.innerHTML = `<span class="ico">${esc(k.icoon)}${k.beeld ? `<img alt="" decoding="async" src="${esc(klein(beeldPad(k.beeld)))}" onerror="this.remove()">` : ''}</span>
+      <span class="txt"><b>${esc(k.titel)}</b><small>${esc(k.wanneer)}</small></span>`;
+    k.el.prepend(steel); k.el.append(b); k.t.steel = steel; k.t.kaart = b;
+  }
   const volgorde = [...alle].sort((a, b) => (b.anker - a.anker) || (a.pers - b.pers) || (a.jaar - b.jaar));   // wie het eerst een plek krijgt
 
   /* ---------- tekenen ---------- */
@@ -70,7 +80,7 @@ export function maakTijdlijn(D) {
     const kal = stap => { const a = Math.max(ja, -10000); if ((jb - a) / stap > 600) return; for (let j = Math.ceil(a / stap) * stap; j <= jb; j += stap) probeer(j, fmtJaar(j)); };
     probeer(NU, 'nu'); diep(1); kal(1000); diep(5); diep(2);
     [500, 100, 50, 10, 5, 1].forEach(kal);
-    ticksEl.innerHTML = html;
+    if (html !== tikHtml) { tikHtml = html; ticksEl.innerHTML = html; }
   }
 
   const inGebied = k => { const g = T.gebied; if (!g || !k.bol) return true; const lon = k.bol[1]; return k.bol[0] >= g[1] && k.bol[0] <= g[3] && (g[0] <= g[2] ? lon >= g[0] && lon <= g[2] : lon >= g[0] || lon <= g[2]); };
@@ -100,7 +110,7 @@ export function maakTijdlijn(D) {
   }
 
   function teken() {
-    stage.style.setProperty('--as', asY + 'px');
+    if (asY !== asGezet) { asGezet = asY; stage.style.setProperty('--as', asY + 'px'); }
     for (const t of tijdvakken) {
       const x0 = X(t.van), w = X(t.tot) - x0 - 2;
       t.el.style.transform = `translateX(${x0}px)`; t.el.style.width = Math.max(0, w) + 'px';
@@ -110,21 +120,31 @@ export function maakTijdlijn(D) {
     }
     indeel();
     const buren = T.gekozen ? new Set(D.buren(T.gekozen)) : null;
+    // Alleen momenten met een kaartje staan als onderdeel in de pagina; de rest is een stip op één tekenvlak.
+    // En alleen aanraken wat veranderd is: de pagina hoeft dan per beeldje bijna niets opnieuw uit te rekenen.
     for (const k of alle) {
-      const zicht = actief(k) && k.x > -300 && k.x < W + 300;
-      k.el.style.display = zicht ? '' : 'none';
-      if (k.el.classList.contains('buiten') !== k.buiten) k.el.classList.toggle('buiten', k.buiten);
+      const t = k.t, el = k.el, inBeeld = actief(k) && k.x > -300 && k.x < W + 300, zicht = inBeeld && !!k.baan;
+      k.stip = inBeeld && !k.baan;
+      if (zicht !== t.zicht) { t.zicht = zicht; el.style.display = zicht ? '' : 'none'; }
+      if (k.buiten !== t.buiten) { t.buiten = k.buiten; el.classList.toggle('buiten', k.buiten); }
+      const buur = !!buren && buren.has(k);
+      if (buur !== t.buur) { t.buur = buur; el.classList.toggle('buur', buur); }
       if (!zicht) continue;
-      k.el.style.transform = `translate3d(${k.x.toFixed(1)}px,0,0)`;
-      k.el.classList.toggle('stip', !k.baan);
-      k.el.classList.toggle('buur', !!buren && buren.has(k));
-      if (k.baan) {
-        const d = EERSTE + k.baan.k * RIJ;
-        k.el.classList.toggle('onder', k.baan.onder);
-        k.el.style.setProperty('--len', d + 'px');
-        k.el.style.setProperty('--y', (k.baan.onder ? d : -(d + KAART_H)) + 'px');
+      const x = k.x.toFixed(1);
+      if (x !== t.x) { t.x = x; el.style.transform = `translate3d(${x}px,0,0)`; }
+      const baan = k.baan ? (k.baan.onder ? 'o' : 'b') + k.baan.k : '';
+      if (baan !== t.baan) {
+        t.baan = baan; el.classList.toggle('stip', !k.baan);
+        if (k.baan) {
+          if (!t.kaart) vulKaart(k);
+          const d = EERSTE + k.baan.k * RIJ;
+          el.classList.toggle('onder', k.baan.onder);
+          t.steel.style.transform = k.baan.onder ? `scaleY(${d})` : `translateY(${-d}px) scaleY(${d})`;
+          t.kaart.style.transform = `translate(-50%,${k.baan.onder ? d : -(d + KAART_H)}px)`;
+        }
       }
     }
+    tekenStippen(buren);
     tikken();
 
     // welk tijdvak staat in het midden?
@@ -138,7 +158,7 @@ export function maakTijdlijn(D) {
         : `<div class="h-oog">${esc(vak.vanTxt)} – ${esc(vak.totTxt)} · ${vak.kaarten.length} kaarten</div><h1>${esc(vak.icoon)} ${esc(vak.titel)}</h1>${md(vak.intro, D.zoek)}`;
       hero.style.animation = 'none'; void hero.offsetWidth; hero.style.animation = '';
     }
-    document.documentElement.style.setProperty('--era', vak.kleur);
+    if (vak.kleur !== eraGezet) { eraGezet = vak.kleur; document.documentElement.style.setProperty('--era', vak.kleur); }
 
     // levensduur van de gekozen kaart
     const duur = $('#duur'), g = T.gekozen;
@@ -202,6 +222,36 @@ export function maakTijdlijn(D) {
   }
   const fmtWaarde = (G, n) => G.soort === 'bevolking' ? fmtBev(n) : `${n.toLocaleString('nl-NL', { maximumFractionDigits: G.dec }).replace('-', '−')} ${G.eenheid}`;
 
+  /* ---------- stippen: de momenten zonder kaartje ---------- */
+  const sv = $('#stippen'), sx = sv.getContext('2d'), BG = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#0b0d1a';
+  let zweef = null;                                        // de stip onder de muis
+  function tekenStippen(buren) {
+    const dpr = devicePixelRatio || 1;
+    sx.setTransform(dpr, 0, 0, dpr, 0, 0); sx.clearRect(0, 0, W, 40);
+    for (const ronde of [0, 1]) for (const k of alle) {     // eerst de randen in de achtergrondkleur, dan de stippen zelf
+      if (!k.stip || k.x < -12 || k.x > W + 12) continue;
+      const r = (k.anker ? 7 : 5) * (k === zweef ? 1.4 : 1);
+      sx.globalAlpha = k.buiten ? 0.22 : 1;
+      sx.beginPath(); sx.arc(k.x, 20, ronde ? r : r + 3, 0, 6.2832);
+      sx.fillStyle = ronde ? k.era.kleur : BG; sx.fill();
+      if (ronde && buren && buren.has(k)) { sx.beginPath(); sx.arc(k.x, 20, r + 4, 0, 6.2832); sx.strokeStyle = 'rgba(255,255,255,.7)'; sx.lineWidth = 2; sx.stroke(); }
+    }
+    sx.globalAlpha = 1;
+  }
+  function stipBij(e, marge) {
+    const r = stage.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    if (Math.abs(y - asY) > marge + 4 || e.target.closest('.kaart, .punt, #teller, .boog-raak')) return null;
+    let beste = null, afstand = marge + 1;
+    for (const k of alle) if (k.stip) { const d = Math.abs(k.x - x) - (k.anker ? 7 : 5); if (d < afstand) { afstand = d; beste = k; } }
+    return beste;
+  }
+  stage.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || wijzers.size) return;
+    const k = stipBij(e, 3);
+    if (k !== zweef) { zweef = k; sv.parentNode.style.cursor = k ? 'pointer' : ''; stage.title = k ? `${k.titel} — ${k.wanneer}` : ''; vuil = true; }
+  });
+  stage.addEventListener('click', e => { if (gesleept) return; const k = stipBij(e, e.pointerType === 'mouse' ? 3 : 12); if (k) zet({ gekozen: k }, 'tijdlijn'); });
+
   /* ---------- sterrenhemel ---------- */
   const cv = $('#sterren'), ctx = cv.getContext('2d');
   const sterren = Array.from({ length: 240 }, () => ({ x: Math.random(), y: Math.random(), r: Math.random() * 1.2 + 0.3, d: Math.random() * 0.8 + 0.2, f: Math.random() * 6.28 }));
@@ -226,6 +276,7 @@ export function maakTijdlijn(D) {
     if (pasend) { v.s = sMin; v.o = U0; } else { v.s = klemS(oudeS * sMin); v.o = midden - W / 2 / v.s; }   // zelfde moment in het midden houden
     klem();
     const dpr = devicePixelRatio || 1; cv.width = W * dpr; cv.height = H * dpr;
+    sv.width = W * dpr; sv.height = 40 * dpr;
     vuil = true;
   }
 
@@ -238,16 +289,17 @@ export function maakTijdlijn(D) {
       if (p === 1) { const klaar = anim.klaar; anim = null; if (klaar) klaar(); }
     }
     if (W !== stage.clientWidth || H !== stage.clientHeight) meet();
+    const beweegt = vuil;
     if (vuil && W) { teken(); vuil = false; }
-    if (W) tekenSterren(t);
+    if (W && (beweegt || t - sterT > 66)) { sterT = t; tekenSterren(t); }      // in rust volstaat het fonkelen op 15 beeldjes per seconde
     requestAnimationFrame(frame);
   }
 
   /* ---------- reageren op de toestand ---------- */
   op((w, bron) => {
     if ('gekozen' in w) {
-      alle.forEach(k => k.el.classList.remove('gekozen'));
-      const k = T.gekozen;
+      if (vorigeGekozen) vorigeGekozen.el.classList.remove('gekozen');
+      const k = vorigeGekozen = T.gekozen;
       if (k) {
         k.el.classList.add('gekozen');
         const x = X(k.jaar), inBeeld = !overzicht() && x > 90 && x < (metPaneel() ? W - 520 : W - 90);
@@ -321,6 +373,7 @@ export function maakTijdlijn(D) {
       v.s = s; v.o = U(vanJaar) - focusX() / s; klem();
       vlieg(U(Math.min(NU, totJaar)), s, focusX(), ms, true); anim.klaar = klaar;
     },
-    loopt: () => !!anim
+    loopt: () => !!anim,
+    tel: () => ({ kaartjes: alle.filter(k => k.t.zicht).length, stippen: alle.filter(k => k.stip).length, gedimd: alle.filter(k => (k.stip || k.t.zicht) && k.buiten).length })   // voor de rooktest
   };
 }

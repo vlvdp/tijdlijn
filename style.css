@@ -93,6 +93,8 @@ button { font: inherit; color: inherit; }
 }
 #stage.sleept { cursor: grabbing; }
 #sterren { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#stippen { position: absolute; left: 0; top: calc(var(--as) - 20px); width: 100%; height: 40px; pointer-events: none; opacity: 0; transition: opacity .8s .3s; }
+.klaar #stippen { opacity: 1; }
 
 #hero {
   position: absolute; left: 28px; top: 62px; max-width: 460px; pointer-events: none;
@@ -127,7 +129,7 @@ button { font: inherit; color: inherit; }
 }
 
 /* ---------- momenten ---------- */
-.ev { position: absolute; left: 0; top: var(--as); opacity: 0; }
+.ev { position: absolute; left: 0; top: var(--as); opacity: 0; contain: layout style; }
 .klaar .ev { opacity: 1; transition: opacity .7s var(--d, 0s); }
 .punt {
   position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%;
@@ -136,18 +138,18 @@ button { font: inherit; color: inherit; }
 .anker .punt { left: -7px; top: -7px; width: 14px; height: 14px; }
 .ev:hover .punt { scale: 1.4; }
 .steel {
-  position: absolute; left: 0; width: 1px; height: var(--len); top: calc(-1 * var(--len));
+  position: absolute; left: 0; top: 0; width: 1px; height: 1px; transform-origin: 0 0;   /* lengte en plek zet tijdlijn.js, als transform */
   background: linear-gradient(to top, var(--k), color-mix(in srgb, var(--k) 30%, transparent));
-  transition: height .5s, top .5s, opacity .3s;
+  transition: transform .5s, opacity .3s;
 }
-.onder .steel { top: 0; background: linear-gradient(to bottom, var(--k), color-mix(in srgb, var(--k) 30%, transparent)); }
+.onder .steel { background: linear-gradient(to bottom, var(--k), color-mix(in srgb, var(--k) 30%, transparent)); }
 .kaart {
   position: absolute; left: 0; top: 0; width: 172px; height: 60px;
   display: flex; align-items: center; gap: 10px; padding: 8px 12px 8px 8px;
   border-radius: 14px; text-align: left; cursor: pointer;
   background: rgba(22, 25, 42, .94);
   border: 1px solid color-mix(in srgb, var(--k) 45%, transparent);
-  transform: translate(-50%, var(--y));
+  transform: translate(-50%, 0);   /* de hoogte zet tijdlijn.js */
   transition: transform .5s cubic-bezier(.2, .8, .2, 1), opacity .3s, scale .2s, box-shadow .2s, border-color .2s;
 }
 .anker .kaart {
@@ -168,6 +170,8 @@ button { font: inherit; color: inherit; }
 .kaart small { display: block; margin-top: 2px; font-size: 10.5px; color: var(--zacht); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .kaart .txt { min-width: 0; }
 .stip .kaart, .stip .steel { opacity: 0; pointer-events: none; }
+.ev .kaart, .ev .steel { animation: verschijn .25s ease both; }
+@keyframes verschijn { from { opacity: 0; } }
 .gekozen .kaart { border-color: #fff; box-shadow: 0 0 0 3px color-mix(in srgb, var(--k) 60%, transparent), 0 10px 40px color-mix(in srgb, var(--k) 45%, transparent); z-index: 3; }
 .gekozen .punt { animation: pols 1.6s ease-out infinite; }
 @keyframes pols {
@@ -387,3 +391,6 @@ body:not([data-stand="tijdlijn"]) #gVlak, body:not([data-stand="tijdlijn"]) #gLi
 @media (prefers-reduced-motion: reduce) {
   *, *::before { animation: none !important; transition: none !important; }
 }
+
+/* ---------- intro ---------- */
+#intro { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1000; background: #03040b; cursor: pointer; }
