@@ -16,7 +16,7 @@ const POORT = 9300 + Math.floor(Math.random() * 500);
 const wacht = ms => new Promise(r => setTimeout(r, ms));
 
 const chrome = spawn(CHROME, ['--headless=new', '--enable-unsafe-swiftshader', '--hide-scrollbars', `--remote-debugging-port=${POORT}`,
-  `--user-data-dir=${mkdtempSync(join(tmpdir(), 'chr-'))}`, '--window-size=1440,860', 'about:blank'], { stdio: 'ignore' });
+  `--user-data-dir=${mkdtempSync(join(tmpdir(), 'chr-'))}`, '--window-size=1440,860', ...(process.env.CHROME_ARGS || '').split('|').filter(Boolean), 'about:blank'], { stdio: 'ignore' });
 
 let ws, nr = 0;
 const open_ = new Map(), fouten = [];
