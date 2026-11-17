@@ -1,4 +1,8 @@
 {
+"1948 en de Nakba": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Israeli_soldiers_in_battle_with_the_Arab_village_of_Sassa.jpg/500px-Israeli_soldiers_in_battle_with_the_Arab_village_of_Sassa.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Arabisch-Isra%C3%ABlische_Oorlog_van_1948"
+},
 "Abd al-Rahman III": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/ESTANDARTE_DE_ABDERRAMAN_III.jpg/500px-ESTANDARTE_DE_ABDERRAMAN_III.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Abd_al-Rahman_III"
@@ -527,6 +531,14 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Afsluitdijk_kaart_OSM.jpg/500px-Afsluitdijk_kaart_OSM.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Afsluitdijk"
 },
+"De Arabische Lente": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Arab_Spring_and_Regional_Conflict_Map.svg/500px-Arab_Spring_and_Regional_Conflict_Map.svg.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Arabische_Lente"
+},
+"De Armeense genocide": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Dead_Armenian_girl_in_Aleppo_desert.jpg/500px-Dead_Armenian_girl_in_Aleppo_desert.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Armeense_genocide"
+},
 "De Armory Show": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/69th-regiment-armory.JPG/500px-69th-regiment-armory.JPG?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Armory_Show"
@@ -627,6 +639,10 @@
 "beeld": "https://upload.wikimedia.org/wikipedia/commons/b/be/Ghanghro_location_-_Mohenjo-daro.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
 "wiki": "https://nl.wikipedia.org/wiki/Mohenjodaro"
 },
+"De Iraanse Revolutie": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Flag_of_Iran.svg/500px-Flag_of_Iran.svg.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Iran"
+},
 "De Java-oorlog": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Diponegoro.jpg/500px-Diponegoro.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Java-oorlog"
@@ -646,6 +662,10 @@
 "De Lapita-cultuur": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Carte_lapita.png/500px-Carte_lapita.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Lapitacultuur"
+},
+"De Mammelukken": {
+"beeld": "https://upload.wikimedia.org/wikipedia/commons/2/20/Mamluk.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"wiki": "https://nl.wikipedia.org/wiki/Mammelukken"
 },
 "De Manilla-galjoenen": {
 "beeld": "https://upload.wikimedia.org/wikipedia/commons/0/08/Spanish_Galleon.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -691,6 +711,10 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Revoluci%C3%B3n-marzo-rusia--russianbolshevik00rossuoft.png/500px-Revoluci%C3%B3n-marzo-rusia--russianbolshevik00rossuoft.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Russische_Revolutie"
 },
+"De Safawiden": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Shah_Ismail_II_hunting._Frontispiece._Isma%27il_II_Shahnama._Attributed_to_Ali_Asghar._Qazvin%2C_1576-77.jpg/500px-Shah_Ismail_II_hunting._Frontispiece._Isma%27il_II_Shahnama._Attributed_to_Ali_Asghar._Qazvin%2C_1576-77.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Ismail_II_(Safawiden)"
+},
 "De Salon des Refusés": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Whistler_James_Symphony_in_White_no_1_%28The_White_Girl%29_1862.jpg/500px-Whistler_James_Symphony_in_White_no_1_%28The_White_Girl%29_1862.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Salon_des_Refus%C3%A9s"
@@ -714,6 +738,10 @@
 "De Statenbijbel": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Statenvertaling_title_page.jpg/500px-Statenvertaling_title_page.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Statenvertaling"
+},
+"De Suezcrisis": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/1956_Suez_war_-_conquest_of_Sinai.jpg/500px-1956_Suez_war_-_conquest_of_Sinai.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Suezcrisis"
 },
 "De Taiping-opstand": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Taiping2.PNG/500px-Taiping2.PNG?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -843,9 +871,21 @@
 "beeld": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Suharto_at_funeral.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
 "wiki": "https://nl.wikipedia.org/wiki/Indonesische_massamoord_van_1965-66"
 },
+"De onafhankelijkheid van Bangladesh": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Imagesbanknotes.jpg/500px-Imagesbanknotes.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Bengalese_taka"
+},
+"De opstand van 1857": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/1857_cashmeri_gate_delhi.jpg/500px-1857_cashmeri_gate_delhi.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Indiase_opstand_van_1857"
+},
 "De quipu": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Before_Machu_Picchu.jpg/500px-Before_Machu_Picchu.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Inca%27s"
+},
+"De ramp in Bhopal": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Bhopal_Plant_13.JPG/500px-Bhopal_Plant_13.JPG?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Giframp_Bhopal"
 },
 "De revolutie van 1911": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Xinhai_Revolution_in_Shanghai.jpg/500px-Xinhai_Revolution_in_Shanghai.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -867,6 +907,10 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Isandlwana.jpg/500px-Isandlwana.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Slag_bij_Isandlwana"
 },
+"De slag bij Plassey": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Lord_Clive_meeting_with_Mir_Jafar_after_the_Battle_of_Plassey.jpg/500px-Lord_Clive_meeting_with_Mir_Jafar_after_the_Battle_of_Plassey.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Slag_bij_Plassey"
+},
 "De slag bij Talas": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Transoxiana_8th_century.svg/500px-Transoxiana_8th_century.svg.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Slag_om_Talas"
@@ -874,6 +918,10 @@
 "De sterrennacht": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/500px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://en.wikipedia.org/wiki/The_Starry_Night"
+},
+"De stichting van Saoedi-Arabië": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Flag_of_Saudi_Arabia.svg/500px-Flag_of_Saudi_Arabia.svg.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Vlag_van_Saoedi-Arabi%C3%AB"
 },
 "De tsunami van 2004": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/2004_Indian_Ocean_earthquake_-_affected_countries.png/500px-2004_Indian_Ocean_earthquake_-_affected_countries.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -1442,6 +1490,10 @@
 "Het sultanaat Malakka": {
 "beeld": "https://upload.wikimedia.org/wikipedia/commons/5/5c/SultanateMalacca.GIF?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
 "wiki": "https://nl.wikipedia.org/wiki/Sultanaat_Malakka"
+},
+"Het sultanaat van Delhi": {
+"beeld": "https://upload.wikimedia.org/wikipedia/commons/1/18/Delhi_sultanate.JPG?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"wiki": "https://nl.wikipedia.org/wiki/Sultanaat_van_Delhi"
 },
 "Het terracottaleger": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Xian_guerreros_terracota_general.JPG/500px-Xian_guerreros_terracota_general.JPG?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -2107,6 +2159,10 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Mussolini_mezzobusto.jpg/500px-Mussolini_mezzobusto.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://en.wikipedia.org/wiki/Benito_Mussolini"
 },
+"Nadir Sjah": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Contemporary_portrait_of_Nader_Shah._Artist_unknown%2C_created_in_ca._1740_in_Iran_%28cropped%29.jpg/500px-Contemporary_portrait_of_Nader_Shah._Artist_unknown%2C_created_in_ca._1740_in_Iran_%28cropped%29.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Nader_Sjah_Afshar"
+},
 "Nagarjuna": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Nagarjuna_with_84_mahasiddha_cropped.jpg/500px-Nagarjuna_with_84_mahasiddha_cropped.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://en.wikipedia.org/wiki/Nagarjuna"
@@ -2182,6 +2238,10 @@
 "Omar Khayyam": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Omar_Khayyam2.JPG/500px-Omar_Khayyam2.JPG?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Omar_Khayy%C3%A1m"
+},
+"Osman en het begin van het Osmaanse Rijk": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Flag_of_the_Ottoman_Empire_%281844%E2%80%931922%29.svg/500px-Flag_of_the_Ottoman_Empire_%281844%E2%80%931922%29.svg.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Ottomaanse_Rijk"
 },
 "Otto de Grote": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Otto_I%2C_Holy_Roman_Emperor_and_Berengar.jpg/500px-Otto_I%2C_Holy_Roman_Emperor_and_Berengar.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -2490,6 +2550,10 @@
 "Shinran": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Shinran_%28Nara_National_Museum%29.jpg/500px-Shinran_%28Nara_National_Museum%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://en.wikipedia.org/wiki/Shinran"
+},
+"Shivaji en de Maratha's": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Shivaji_British_Museum.jpg/500px-Shivaji_British_Museum.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Shivaji"
 },
 "Sigmund Freud": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Sigmund_freud_um_1905.jpg/500px-Sigmund_freud_um_1905.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",

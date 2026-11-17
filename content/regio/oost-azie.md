@@ -70,6 +70,7 @@ Dat boek, de Shiji, loopt van de mythische tijd tot zijn eigen dagen. Hij schrij
 - plaats: Sakai, Japan
 - bol: 34.6, 135.5
 - icoon: ⛰️
+- gebied: Yamato
 
 Rond Osaka en Nara laten vroege heersers enorme grafheuvels opwerpen, in de vorm van een sleutelgat. Het graf van Nintoku is bijna 500 meter lang, met grachten rondom. Het wordt vaak het grootste graf ter wereld genoemd.
 
@@ -80,6 +81,7 @@ Op de heuvels staan kleien figuren, haniwa, van krijgers, huizen en paarden. Dez
 - plaats: Gyeongju, Korea
 - bol: 35.8, 129.2
 - icoon: 👑
+- gebied: Silla
 
 Silla is een van de drie koninkrijken van oud Korea. In zijn hoofdstad Gyeongju liggen koningsgraven met gouden kronen, getooid met hertengeweien en jadekrullen, uit de vijfde en zesde eeuw.
 
@@ -194,6 +196,7 @@ Er zijn theehuizen, theaters, boekwinkels en nachtmarkten. Gebouwen zijn soms me
 - plaats: Gangjin, Korea
 - bol: 34.6, 126.8
 - icoon: 🍵
+- gebied: Goryeo
 
 Het koninkrijk Goryeo, dat zijn naam aan Korea geeft, is een boeddhistische staat met sterke ambtenaren. Zijn pottenbakkers maken celadon: aardewerk met een zachtgroene glazuur, de kleur van jade. Chinese bezoekers prijzen het als bijzonder.
 
@@ -206,6 +209,7 @@ In de twaalfde eeuw vinden Koreaanse pottenbakkers de inlegtechniek uit. Ze snij
 - bol: 35.3, 139.55
 - icoon: 🏯
 - anker: ja
+- gebied: Shogun Japan (Kamakura)
 
 Na een burgeroorlog zet Minamoto no Yoritomo zijn hoofdkwartier in Kamakura, ver van de keizer in Kyoto. In 1192 krijgt hij de titel shogun. Samoerai, krijgers met een eed van trouw, vormen zijn kracht.
 

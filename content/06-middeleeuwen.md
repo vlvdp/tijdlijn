@@ -38,6 +38,7 @@ Karel kan zelf nauwelijks schrijven, maar sticht scholen door zijn hele rijk.
 - plaats: Mongolië
 - icoon: 🏹
 - bol: 47.9, 106.9
+- gebied: Mongol Empire; Great Khanate; Chagatai Khanate; Ilkhanate; Khanate of the Golden Horde; Golden Horde; White Horde; Blue Horde
 
 Temüjin verenigt de stammen van de steppe en wordt Dzjengis Khan. Zijn ruiters veroveren het grootste aaneengesloten landrijk uit de geschiedenis.
 

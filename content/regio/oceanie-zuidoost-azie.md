@@ -87,6 +87,7 @@ Dong Son-trommels duiken op tot ver op Sumatra, Java en Nieuw-Guinea. Dat wijst 
 - plaats: Oc Eo, Vietnam
 - bol: 10.25, 105.15
 - icoon: ⚓
+- gebied: Funan
 
 Funan is een handelsrijk in de Mekongdelta. De haven Oc Eo ligt tussen India en China. Archeologen vinden er Indiase beeldjes, Chinese spiegels en zelfs een Romeinse medaille uit de tweede eeuw.
 
@@ -98,6 +99,7 @@ Funan neemt veel uit India over: [[Sanskriet]], hindoegoden en later het boeddhi
 - plaats: Palembang, Sumatra
 - bol: -2.99, 104.76
 - icoon: 🚢
+- gebied: Srivijaya Empire
 
 Srivijaya beheerst vanuit Palembang de zeestraten rond Sumatra en Malakka. Schepen betalen er tol en wachten er op de moesson. De Chinese monnik Yijing komt rond 671 en studeert er zes maanden Sanskriet voordat hij verder reist.
 
@@ -165,6 +167,7 @@ Het is de stad van de Saudeleur-dynastie, die ca. 1200 begint te regeren. Volgen
 - plaats: Sukhothai, Thailand
 - bol: 17.0, 99.7
 - icoon: 🐘
+- gebied: Sukhothai; Kingdom of Sukhotai
 
 In 1238 maken twee Thaise vorsten zich los van de Khmer en stichten Sukhothai, dageraad van geluk. Koning Ramkhamhaeng laat een stenen zuil beschrijven. Die geldt als het oudste Thaise schrift, al betwijfelen sommigen de datering.
 
@@ -198,6 +201,7 @@ Wat we over hem weten, komt vooral uit latere teksten. Hij sterft in 1364. Indon
 - plaats: Ayutthaya, Thailand
 - bol: 14.355, 100.565
 - icoon: 🛕
+- gebied: Ayutthaya
 
 In 1351 sticht koning Ramathibodi Ayutthaya, een stad op een eiland tussen drie rivieren. Eeuwenlang is het een van de grootste steden van Azië, met kanalen, paleizen en honderden tempels. Chinezen, Japanners, Perzen en Europeanen drijven er handel.
 
@@ -209,6 +213,7 @@ In 1767 verwoesten Birmese legers de stad na een lang beleg. Het volk trekt weg 
 - plaats: Malakka, Maleisië
 - bol: 2.19, 102.25
 - icoon: 🧭
+- gebied: Malacca
 
 Volgens de Maleise kroniek ziet prins Parameswara bij een rivier een klein hert de honden van zijn jacht trappen. Daar sticht hij Malakka. Dat is legende, maar de haven groeit echt, aan de zeestraat tussen India en China.
 

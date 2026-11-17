@@ -48,6 +48,7 @@ Bestanden zonder eigen tijdvak: elke kaart valt vanzelf in het tijdperk waarin h
 - [Oost-Azië](regio/oost-azie.md)
 - [Zuid-Azië, het Midden-Oosten en Centraal-Azië](regio/zuid-azie-midden-oosten.md)
 - [Vrouwen die geschiedenis maakten](regio/vrouwen.md)
+- [Rijken en staten](regio/rijken.md)
 
 ## Tags
 

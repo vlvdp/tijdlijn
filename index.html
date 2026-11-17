@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="lib/maplibre-gl.css">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-stand="tijdlijn">
   <header class="kop">
     <div class="merk"><span class="logo">◷</span><b id="siteTitel">Tijdlijn</b></div>
     <div class="zoek">
@@ -15,6 +15,11 @@
       <div id="zoekRes"></div>
     </div>
     <div class="acties">
+      <nav id="standen" aria-label="Weergave">
+        <button data-s="tijdlijn" title="Alleen de tijdlijn (1)">Tijdlijn</button>
+        <button data-s="kaart" title="De kaart met de tijdlijn eronder (2)">Kaart</button>
+        <button data-s="aarde" title="De aarde door de tijd: continenten en ijstijden (3)">Aarde</button>
+      </nav>
       <div class="menu">
         <button id="mTijd" title="Spring naar een tijdvak"><i>◴</i><span>Tijdvakken</span></button>
         <nav id="chips" class="uitklap" aria-label="Tijdvakken"></nav>
@@ -23,24 +28,31 @@
         <button id="mTags" title="Kies welke kaarten je ziet"><i>#</i><span>Thema's</span></button>
         <nav id="themas" class="uitklap" aria-label="Thema's"></nav>
       </div>
-      <button id="kaartknop" title="Open de wereldkaart">🗺 Kaart</button>
       <button id="reis" title="Reis langs alle ankerpunten">▶ Reis</button>
-      <button id="alles" title="Toon de hele tijdlijn">Overzicht</button>
-      <button id="vol" title="Volledig scherm (f)">⛶</button>
     </div>
   </header>
 
-  <main id="stage">
-    <canvas id="sterren"></canvas>
-    <svg id="grafiek" aria-hidden="true"><path id="gVlak"/><path id="gLijn"/><path id="gBogen"/></svg>
-    <section id="hero"></section>
-    <div id="eras"></div>
-    <div id="as"></div>
-    <div id="duur"></div>
-    <div id="ticks"></div>
-    <div id="evs"></div>
-    <div id="teller"></div>
-    <div id="hint">Sleep om te reizen · scroll om te zoomen · klik op een moment</div>
+  <main id="werk">
+    <section id="boven">
+      <div id="kaart"></div>
+      <div id="aarde">
+        <canvas title="Sleep om te draaien, scroll om te zoomen"></canvas>
+        <div class="a-zij"><b class="a-titel"></b><span class="a-tijd"></span><p class="a-tekst"></p></div>
+      </div>
+      <div id="lagen" hidden></div>
+    </section>
+    <section id="stage">
+      <canvas id="sterren"></canvas>
+      <svg id="grafiek"><path id="gVlak"/><path id="gLijn"/><g id="gBogen"></g></svg>
+      <div id="hero"></div>
+      <div id="eras"></div>
+      <div id="as"></div>
+      <div id="duur"></div>
+      <div id="ticks"></div>
+      <div id="evs"></div>
+      <div id="teller"></div>
+      <div id="hint">Sleep om te reizen · scroll om te zoomen · klik op een kaart</div>
+    </section>
   </main>
 
   <footer id="mini" title="Klik of sleep om te springen">
@@ -51,8 +63,6 @@
   <aside id="paneel" aria-live="polite"></aside>
 
   <script src="lib/maplibre-gl.js"></script>
-  <script src="kaart.js"></script>
-  <script src="wereldbol.js"></script>
-  <script src="app.js"></script>
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>

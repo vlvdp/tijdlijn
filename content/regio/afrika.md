@@ -41,6 +41,7 @@ IJzer geeft betere hakken, bijlen en wapens. Boeren kunnen zo bos omhakken en la
 - plaats: Napata, Soedan
 - bol: 18.55, 31.83
 - icoon: 👑
+- gebied: Kush
 
 Rond 727 v.Chr. trekt Piye, koning van Koesj, vanuit Napata noordwaarts langs de Nijl. Hij verslaat de heersers van Egypte en sticht de vijfentwintigste dynastie. Zijn latere opvolger Taharqa bouwt tempels langs de hele Nijl.
 
@@ -52,6 +53,7 @@ Koesj kleedt zich als Egypte, maar blijft zichzelf. Onder druk van [[Assurbanipa
 - plaats: Meroë, Soedan
 - bol: 16.94, 33.75
 - icoon: 🔺
+- gebied: Meroe
 
 Meroë is de hoofdstad van Koesj, op een weidse vlakte tussen Nijl en Atbara. Rond de stad liggen heuvels van slakken, afval van ijzersmelterijen. Koningen en koninginnen worden bijgezet onder steile, smalle piramides.
 
@@ -75,6 +77,7 @@ Opgravers vinden geen paleis, geen teken van één koning. Steden ontstaan in Af
 - bol: 14.13, 38.72
 - icoon: 🏛️
 - anker: ja
+- gebied: Axum
 
 Aksum ligt in het hoogland van Ethiopië en handelt via de Rode Zee met Egypte, Arabië en India. De koningen slaan als eerste ten zuiden van de Sahara eigen munten, ook in goud. Hun graven markeren ze met stenen zuilen, tientallen meters hoog.
 
@@ -87,6 +90,7 @@ Rond 330 wordt koning Ezana christen, in dezelfde tijd als [[Constantijn de Grot
 - bol: 15.77, -7.97
 - icoon: 🪙
 - anker: ja
+- gebied: Empire of Ghana
 
 Arabische schrijvers noemen Ghana het land van het goud. Het is het rijk van de Soninke, met een dubbele hoofdstad: een voor de koning en een voor moslimhandelaren. Karavanen brengen zout uit de Sahara en nemen goud mee terug.
 
@@ -98,6 +102,7 @@ De koning heft belasting op beide waren. Het rijk ligt in het huidige Mauritani�
 - plaats: Tsjaadmeer, Tsjaad en Nigeria
 - bol: 13.0, 13.0
 - icoon: 🐎
+- gebied: Kanem-Bornu; Kanem
 
 Rond het Tsjaadmeer groeit een van de langstlevende staten van Afrika. De Sayfawa-dynastie regeert eeuwenlang, eerst vanuit Kanem, later vanuit Bornu. De heerser draagt de titel mai. Rond het jaar 1100 wordt de islam er hofgeloof.
 
@@ -143,6 +148,7 @@ Mapungubwe is een voorloper van [[Groot-Zimbabwe]]. De heuvel blijft eeuwenlang 
 - bol: -20.27, 30.93
 - icoon: 🧱
 - anker: ja
+- gebied: Great Zimbabwe
 
 Groot-Zimbabwe is een stad van graniet, zonder specie opgestapeld. De muren van de Grote Omheining zijn ruim tien meter hoog. Duizenden Shona wonen er, houden vee en verhandelen goud met de kust.
 
@@ -198,6 +204,7 @@ Hij geldt als een van de grote keizers van het land. De filosofische Hatata is n
 - plaats: Oyo, Nigeria
 - bol: 9.07, 4.2
 - icoon: 🐴
+- gebied: Oyo
 
 Oyo is een Yoruba-rijk in het savannegebied ten noorden van het woud. De alaafin zetelt in een grote stad met een paleis. Zijn leger vecht te paard, iets wat zo dicht bij het woud zelden voorkomt.
 
@@ -242,6 +249,7 @@ Dahomey groeit door het verkopen van krijgsgevangenen aan Europese schepen. Dat 
 - plaats: Kumasi, Ghana
 - bol: 6.69, -1.62
 - icoon: 🪑
+- gebied: Asante
 
 De Ashanti vertellen dat in 1701 een gouden zetel uit de lucht op de schoot van Osei Tutu valt. De zetel is de ziel van het volk. Osei Tutu bindt de staten rond Kumasi samen tot één rijk.
 
@@ -264,6 +272,7 @@ Als de koning van Gobir hem bedreigt, roept hij in 1804 een jihad uit. Zijn volg
 - plaats: Sokoto, Nigeria
 - bol: 13.06, 5.24
 - icoon: 🕋
+- gebied: Sokoto Caliphate; Fulani Empire
 
 Het kalifaat is een bond van rond dertig emiraten, bestuurd vanuit Sokoto. In de negentiende eeuw is het de grootste staat van West-Afrika. De emirs zijn trouw aan de kalief, die recht spreekt volgens de islamitische wet.
 

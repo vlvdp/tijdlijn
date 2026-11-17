@@ -118,6 +118,7 @@ Ze brengen ook hun taal mee. Daaruit groeien de Indo-Europese talen, van Hindi e
 - plaats: Mohenjo-Daro en Harappa
 - icoon: 🧱
 - bol: 27.3, 68.1
+- gebied: Indus valley civilization
 
 Langs de Indus liggen steden met rechte straten, baksteen van één standaardmaat en riolering in bijna elk huis. Paleizen of grote tempels zijn er niet gevonden.
 

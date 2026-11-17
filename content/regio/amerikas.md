@@ -132,6 +132,7 @@ Voor lange perioden gebruiken ze de Lange Telling. Haar cyclus eindigt op 21 dec
 - plaats: Tiwanaku, Bolivia
 - bol: -16.6, -68.7
 - icoon: 🏔️
+- gebied: Tiahuanaco Empire
 
 Op ruim 3800 meter hoogte, bij het Titicacameer, bouwen de Tiwanaku een stad van zorgvuldig gehouwen steen. De Poort van de Zon draagt een god met staf, omringd door gevleugelde figuren. Boeren leggen opgehoogde akkers aan die gewassen tegen nachtvorst beschermen.
 
@@ -143,6 +144,7 @@ Lamakaravanen verbinden het gebied met valleien en woestijn. Rond 1000 slaan lan
 - plaats: Ayacucho, Peru
 - bol: -13.1, -74.2
 - icoon: 🛣️
+- gebied: Huari Empire; Wari
 
 Vanuit de hoogvlakte rond Ayacucho breiden de Wari hun macht uit over bijna heel Peru. Ze leggen wegen aan, bouwen opslagplaatsen en richten bestuurscentra in. Zo ontstaat een van de eerste echte rijken in de Andes.
 
@@ -187,6 +189,7 @@ Chichén Itzá ligt bij heilige kalksteenpoelen, de cenotes, waarin offers van g
 - plaats: Arctisch Canada
 - bol: 73.0, -85.0
 - icoon: 🛶
+- gebied: Thule; Inuit
 
 Vanuit Alaska trekken walvisjagers in kajaks en grotere leren boten oostwaarts langs de poolkust. Ze jagen op de Groenlandse walvis en bereiken Groenland. Hun sleden worden door honden getrokken en hun huizen zijn van steen, zoden en walvisbot, of van sneeuw.
 
@@ -232,6 +235,7 @@ Er bestaan nog ongeveer duizend quipu's. Of sommige ook verhalen of namen vastle
 - plaats: Tenochtitlan, Mexico
 - bol: 19.4, -99.1
 - icoon: 🦅
+- gebied: Aztec Empire; Mexihcah (Triple Alliance)
 
 In 1428 sluiten Tenochtitlan, Texcoco en Tlacopan een bondgenootschap tegen hun buur Azcapotzalco. Het groeit uit tot een rijk dat van de Golf tot de Stille Oceaan reikt. Veroverde steden betalen tribuut in maïs, cacao, veren en goud.
 
@@ -243,6 +247,7 @@ De bondgenoten spreken Nahuatl. Tenochtitlan, de grootste stad, wordt de machtig
 - plaats: New York, Verenigde Staten
 - bol: 42.9, -76.8
 - icoon: 🤝
+- gebied: Iroquois; Ho-de-no-sau-nee-ga (Haudenosaunee)
 
 Vijf volken, Mohawk, Oneida, Onondaga, Cayuga en Seneca, leggen volgens overlevering hun oorlogen bij dankzij de Vredestichter en Hiawatha. Samen vormen ze een confederatie onder de Grote Wet van de Vrede. Het jaar is onzeker en wordt geschat tussen ca. 1100 en 1600.
 

@@ -48,6 +48,7 @@ Hij sterft op zijn 32e en zijn rijk valt uiteen, maar de Griekse taal en cultuur
 - plaats: China
 - icoon: 🐉
 - bol: 34.3, 108.9
+- gebied: Qin
 
 Qin Shi Huangdi verslaat de laatste rivaliserende staat en noemt zich de eerste keizer. Hij voert één schrift, één munt en één stel maten in.
 
@@ -240,6 +241,7 @@ Hij verplaatst ook de hoofdstad naar het oosten, naar een stad die zijn naam kri
 - plaats: van de steppe naar de Donau
 - icoon: 🏇
 - bol: 47.0, 19.0
+- gebied: Hunnic Empire
 
 Ruiters uit de steppe, de Hunnen, drijven de Goten voor zich uit. Tienduizenden vluchtelingen steken de Donau over en vragen Rome om onderdak. Het loopt uit op oorlog.
 

@@ -75,6 +75,7 @@ De schilderingen behoren tot de oudste en mooiste van India. Na de val van het b
 - plaats: Ctesiphon, Irak
 - bol: 33.09, 44.58
 - icoon: 👑
+- gebied: Sasanian Empire; Sasanian dependencies
 
 Ardashir I sticht in 224 het rijk van de Sassaniden. Vierhonderd jaar lang is het de grote rivaal van Rome en later van Byzantium. Ctesiphon, de hoofdstad aan de Tigris, heeft een gigantische boog van baksteen, de Taq Kisra, die er deels nog staat.
 
@@ -98,6 +99,7 @@ Hun taal wordt de voertaal van de route. Ze brengen ook geloven mee: boeddhisme,
 - bol: 25.60, 85.14
 - icoon: 0️⃣
 - anker: ja
+- gebied: Gupta Empire
 
 Onder de Gupta's, met hun hoofdstad Pataliputra, is Noord-India rijk en vrij vredig. Dichters, kunstenaars en geleerden bloeien. Wiskundigen werken met een tiendelig stelsel waarin een lege plek een symbool krijgt: de nul. In het Bakhshali-manuscript staat die als punt.
 
@@ -131,6 +133,7 @@ Via Perzië, waar het shatranj heet, bereikt het de Arabieren en Europa. De olif
 - plaats: Damascus, Syrië
 - bol: 33.51, 36.31
 - icoon: 🌴
+- gebied: Umayyad Caliphate
 
 Na de dood van [[Ali ibn Abi Talib]] neemt Moe'awiya de macht en maakt Damascus de hoofdstad. De Omajjaden besturen een rijk van Spanje tot de Indus. Het Arabisch wordt de taal van het bestuur, en er komen eigen munten.
 
@@ -154,6 +157,7 @@ Het is een van de oudste nog bestaande islamitische bouwwerken. De gouden koepel
 - bol: 33.31, 44.37
 - icoon: 📚
 - anker: ja
+- gebied: Abbasid Caliphate
 
 In 762 sticht kalief al-Mansoer Bagdad als ronde hoofdstad aan de Tigris. In de negende eeuw wordt het Huis der Wijsheid een centrum van vertaalwerk. Geleerden zetten Griekse, Perzische en Indiase teksten in het Arabisch. Een eeuw lang is Bagdad de intellectuele hoofdstad van de wereld.
 
@@ -198,6 +202,7 @@ Zijn verzameling heet de Sahih, "de betrouwbare". Voor soennieten geldt ze als h
 - plaats: Caïro, Egypte
 - bol: 30.05, 31.26
 - icoon: 🕋
+- gebied: Fatimid Caliphate
 
 De Fatimiden zijn sjiitische kaliefen en maken zich vanuit Tunesië meester van Egypte. In 969 stichten ze Caïro ("de overwinnaar") als nieuwe stad. Even later openen ze de al-Azhar-moskee, nu een van de oudste universiteiten ter wereld.
 
@@ -209,6 +214,7 @@ Hun rijk is rijk en tolerant tegenover christenen en joden. In 1171 maakt [[Sala
 - plaats: Isfahan, Iran
 - bol: 32.65, 51.67
 - icoon: 🏹
+- gebied: Seljuk Empire; Seljuk Caliphate
 
 De Seltsjoeken zijn Turkse steppeleiders die zich tot de islam bekeren en Perzië veroveren. In 1055 komen ze Bagdad binnen. De kalief houdt zijn titel, de sultan de macht. In 1071 verslaan ze het Byzantijnse leger bij Manzikert.
 
@@ -220,6 +226,7 @@ Daarna stromen Turkse stammen Anatolië binnen. Dat is het begin van een Turks A
 - plaats: Delhi, India
 - bol: 28.52, 77.18
 - icoon: 🗼
+- gebied: Sultanate of Delhi
 
 Na 1206 regeren Turkse sultans vanuit Delhi over Noord-India. Vijf dynastieën volgen elkaar op, vaak met geweld. De Qutb Minar, een toren van ruim zeventig meter, is hun herkenbaarste bouwwerk.
 
@@ -231,6 +238,7 @@ Ze weren de Mongolen af, maar in 1398 plundert [[Timoer Lenk]] de stad. Het sult
 - plaats: Caïro, Egypte
 - bol: 30.04, 31.24
 - icoon: 🛡️
+- gebied: Mamluke Sultanate
 
 De Mammelukken zijn slaven-soldaten, gekocht op de steppe en opgeleid in Caïro. In 1250 grijpen ze zelf de macht. In 1260 stoppen ze bij Ain Djalut in Palestina het Mongoolse leger, kort na de [[De val van Bagdad|val van Bagdad]].
 
@@ -287,6 +295,7 @@ Hij sticht zo het Mogolrijk. Zijn memoires, de Baburnama, zijn eerlijk en vol de
 - plaats: Tabriz, Iran
 - bol: 38.08, 46.29
 - icoon: 🦁
+- gebied: Safavid Empire
 
 In 1501 laat de jonge Ismail zich in Tabriz tot sjah kronen. Hij roept het twaalver-sjiisme uit tot staatsgodsdienst. Dat is een keerpunt, want Iran was tot dan overwegend soennitisch. Met geweld en overtuiging wordt het land sjiitisch.
 
@@ -320,6 +329,7 @@ Zijn lange oorlogen in het Dekkan putten het rijk uit. Na zijn dood in 1707 loop
 - plaats: Raigad, India
 - bol: 18.23, 73.44
 - icoon: 🏰
+- gebied: Maratha Confederacy; Mahratta states
 
 Shivaji, een Marathi-edelman, bouwt in de heuvels van de West-Ghats een eigen rijk met bergforten. Hij vecht met snelle aanvallen tegen veel sterkere legers van [[Aurangzeb]]. In 1674 laat hij zich in Raigad kronen.
 
