@@ -138,7 +138,23 @@ try {
   await foto('tijdlijn-kaart');
   await toets('Escape', 'Escape', 27); await wacht(500);
   await test('grafiek wisselt bij klik op het getal', async () => { const a = await js(`document.querySelector('#teller').textContent`); await klikOp('#teller b'); await wacht(400); const b = await js(`document.querySelector('#teller').textContent`); eis(a !== b, 'bleef gelijk'); return b.slice(0, 40); });
-  await test('Reis opent achtereenvolgens ankerpunten', async () => { await overzicht(); await klikOp('#reis'); await wacht(1800); const a = await paneelTitel(); eis(a, 'niets geopend'); await klikOp('#reis'); await toets('Escape', 'Escape', 27); await wacht(500); return a; });
+  await test('gids: alleen de haltes van de reis zijn te zien, de gids vertelt', async () => {
+    await overzicht(); const voor = await js(`(() => { const t = tijdlijnApp.tijdlijn.tel(); return t.kaartjes + t.stippen; })()`);
+    await klikOp('#mGids'); await wacht(300); await klikOp('#gidsen [data-gids]'); await wacht(1600);
+    const n = await js(`tijdlijnApp.T.reis.haltes.length`), zicht = await js(`(() => { const t = tijdlijnApp.tijdlijn.tel(); return t.kaartjes + t.stippen; })()`);
+    eis(zicht === n && zicht < voor, `${zicht} te zien, reis heeft ${n} haltes`); eis(await js(`!!document.querySelector('#paneel.open .g-knop[data-a="begin"]')`), 'geen welkom');
+    await foto('gids-welkom');
+    await klikOp('#paneel [data-a="begin"]'); await wacht(1600);
+    eis(await js(`!!document.querySelector('#paneel .g-tekst') && document.querySelector('#paneel .p-nav span').textContent.startsWith('halte 1 /')`), 'geen vertelling bij halte 1');
+    const a = await paneelTitel(); await toets('ArrowRight', 'ArrowRight', 39); await wacht(1500); const b = await paneelTitel(); eis(b && b !== a, 'pijltje gaat niet naar de volgende halte'); await foto('gids-halte');
+    for (let i = 0; i < n; i++) { await toets('ArrowRight', 'ArrowRight', 39); await wacht(250); }
+    await wacht(1300); eis(await js(`document.querySelector('#paneel h2').textContent`) === 'Tot slot', 'geen afscheid aan het eind');
+    await klikOp('#paneel [data-a="stopgids"]:not(.p-sluit)'); await wacht(900);
+    eis(await js(`!tijdlijnApp.T.reis && !document.querySelector('#paneel.open')`), 'reis stopte niet');
+    eis(await js(`(() => { const t = tijdlijnApp.tijdlijn.tel(); return t.kaartjes + t.stippen; })()`) === voor, 'niet alles kwam terug');
+    return `${n} haltes van ${voor}`;
+  });
+  await test('Reis opent achtereenvolgens ankerpunten', async () => { await overzicht(); await klikOp('#mGids'); await wacht(300); await klikOp('#reis'); await wacht(1800); const a = await paneelTitel(); eis(a, 'niets geopend'); await klikOp('#mGids'); await wacht(300); await klikOp('#reis'); await toets('Escape', 'Escape', 27); await wacht(500); return a; });
 
   console.log('Kaart: tweede blik op dezelfde kaarten');
   await naarVak(4);

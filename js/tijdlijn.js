@@ -17,9 +17,9 @@ export function maakTijdlijn(D) {
   try { gi = Math.max(0, D.grafieken.findIndex(g => g.id === localStorage.getItem('grafiek'))); } catch (e) { }
 
   const X = jaar => (U(jaar) - v.o) * v.s;
-  const klemS = s => Math.min(sMax, Math.max(sMin, s));
-  const klem = () => { v.s = klemS(v.s); v.o = Math.min(U1 - W / v.s, Math.max(U0, v.o)); };
-  const metPaneel = () => !!T.gekozen && W > 900;          // het verhaal staat rechts: het midden schuift naar links
+  const klemS = s => Math.min(sMax, Math.max(sMin * (T.reis && W > 900 ? (W - 430) / W : 1), s));   // op reis past de hele tijd naast het paneel
+  const metPaneel = () => !!(T.gekozen || T.reis) && W > 900;   // het verhaal staat rechts: het midden schuift naar links
+  const klem = () => { v.s = klemS(v.s); v.o = Math.min(U1 - (W - (metPaneel() ? 430 : 0)) / v.s, Math.max(U0, v.o)); };   // met het paneel open mag het eind van de tijd ernaast staan
   const focusX = () => metPaneel() ? (W - 430) / 2 : W / 2;
   const vakS = t => klemS((metPaneel() ? W - 430 : W) * 0.8 / (U(t.tot) - U(t.van)));
   const overzicht = () => v.s < sMin * 1.2;
@@ -32,6 +32,8 @@ export function maakTijdlijn(D) {
   function zoomOm(px, f) { const c = v.o + px / v.s; v.s = klemS(v.s * f); v.o = c - px / v.s; klem(); vuil = true; }
   const naarTijdvak = t => vlieg((U(t.van) + U(t.tot)) / 2, vakS(t));
   const naarOverzicht = () => vlieg((U0 + U1) / 2, sMin, W / 2);
+  // een stuk van de tijd passend in beeld, naast het paneel als dat open is (voor de reis van een gids)
+  const naarBereik = (j0, j1) => { const vrij = metPaneel() ? W - 430 : W, a = U(j0), b = U(Math.min(NU, j1)); vlieg((a + b) / 2, (vrij - 300) / Math.max(1e-9, b - a), vrij / 2); };
 
   /* ---------- opbouw ---------- */
   tijdvakken.forEach(t => {
@@ -86,10 +88,10 @@ export function maakTijdlijn(D) {
   const inGebied = k => { const g = T.gebied; if (!g || !k.bol) return true; const lon = k.bol[1]; return k.bol[0] >= g[1] && k.bol[0] <= g[3] && (g[0] <= g[2] ? lon >= g[0] && lon <= g[2] : lon >= g[0] || lon <= g[2]); };
 
   function indeel() {
-    const strook = T.stand !== 'tijdlijn', top = strook ? 4 : (W < 700 ? 150 : 190);
+    const strook = T.stand !== 'tijdlijn', top = strook ? 4 : W < 700 ? 150 : heroSleutel === 'alles' && D.gidsen.length ? 244 : 190;   // onder de titel, en onder de gidsen als die er staan
     const nBoven = Math.max(1, Math.floor((asY - top - EERSTE - KAART_H) / RIJ) + 1);
     const nOnder = Math.max(1, Math.floor((H - asY - (strook ? 6 : 44) - EERSTE - KAART_H) / RIJ) + 1);
-    const banen = {}, rustig = overzicht() && !T.tags.size && !T.gebied;      // in het overzicht alleen ankerpunten als kaart
+    const banen = {}, rustig = overzicht() && !T.tags.size && !T.gebied && !T.reis;      // in het overzicht alleen ankerpunten als kaart
     const plaats = k => {
       const x = k.x, half = (k.anker ? 200 : 172) / 2 + 7, eerstOnder = k.idx % 2 === 1;
       for (let n = 0; n < Math.max(nBoven, nOnder); n++) for (const onder of [eerstOnder, !eerstOnder]) {
@@ -101,7 +103,7 @@ export function maakTijdlijn(D) {
     };
     for (const k of alle) { k.x = X(k.jaar); k.baan = null; k.buiten = !!T.gebied && !inGebied(k); }
     // voorrang: de gekozen kaart en zijn verbindingen, dan wat op de kaart in beeld is, dan de rest
-    const voor = T.gekozen ? [T.gekozen, ...D.buren(T.gekozen)] : [];
+    const voor = T.gekozen ? [T.gekozen, ...D.naast(T.gekozen, T.reis)] : [];
     for (const k of voor) if (actief(k) && k.x > -500 && k.x < W + 500) plaats(k);
     for (const ronde of [false, true]) for (const k of volgorde) {
       if (k.baan || k.buiten !== ronde || !actief(k) || k.x < -500 || k.x > W + 500 || (rustig && !k.anker)) continue;
@@ -119,7 +121,7 @@ export function maakTijdlijn(D) {
       span.style.transform = `translateX(${Math.max(0, Math.min(12 - x0, w - 150))}px)`;
     }
     indeel();
-    const buren = T.gekozen ? new Set(D.buren(T.gekozen)) : null;
+    const buren = T.gekozen ? new Set(D.naast(T.gekozen, T.reis)) : null;
     // Alleen momenten met een kaartje staan als onderdeel in de pagina; de rest is een stip op één tekenvlak.
     // En alleen aanraken wat veranderd is: de pagina hoeft dan per beeldje bijna niets opnieuw uit te rekenen.
     for (const k of alle) {
@@ -150,11 +152,13 @@ export function maakTijdlijn(D) {
     // welk tijdvak staat in het midden?
     const jm = Math.min(NU, jaarVan(v.o + focusX() / v.s));
     const vak = tijdvakken.find(t => jm >= t.van && jm < t.tot) || (jm < tijdvakken[0].van ? tijdvakken[0] : tijdvakken[tijdvakken.length - 1]);
-    const sleutel = overzicht() ? 'alles' : vak.titel;
+    const R = T.reis, sleutel = R ? 'reis:' + R.id : overzicht() ? 'alles' : vak.titel;
     if (sleutel !== heroSleutel) {
       heroSleutel = sleutel;
-      hero.innerHTML = sleutel === 'alles'
-        ? `<div class="h-oog">${esc(D.site.ondertitel)}</div><h1>${esc(D.site.titel)}</h1>${md(D.site.intro)}`
+      hero.innerHTML = R ? `<div class="h-oog" style="color:${esc(R.kleur)}">Op reis met ${esc(R.naam)}, ${esc(R.rol)}</div><h1>${esc(R.icoon)} ${esc(R.reis)}</h1><p>${esc(R.belofte)}</p>`
+        : sleutel === 'alles'
+        ? `<div class="h-oog">${esc(D.site.ondertitel)}</div><h1>${esc(D.site.titel)}</h1>${md(D.site.intro)}` + (D.gidsen.length ? `<div class="h-gidsen"><span>Of reis mee met een gids</span>${D.gidsen.map(g =>
+            `<button data-gids="${esc(g.id)}" style="--k:${esc(g.kleur)}" title="${esc(g.naam)}, ${esc(g.rol)}: ${esc(g.reis)}"><i>${esc(g.icoon)}</i>${esc(g.naam)}</button>`).join('')}</div>` : '')
         : `<div class="h-oog">${esc(vak.vanTxt)} – ${esc(vak.totTxt)} · ${vak.kaarten.length} kaarten</div><h1>${esc(vak.icoon)} ${esc(vak.titel)}</h1>${md(vak.intro, D.zoek)}`;
       hero.style.animation = 'none'; void hero.offsetWidth; hero.style.animation = '';
     }
@@ -169,7 +173,7 @@ export function maakTijdlijn(D) {
     let bogen = '';
     if (g) {
       const x0 = X(g.jaar);
-      for (const o of D.buren(g)) {
+      for (const o of D.naast(g, T.reis)) {
         if (!actief(o)) continue;
         const x1 = Math.max(-1500, Math.min(W + 1500, X(o.jaar)));
         if ((x0 < 0 && x1 < 0) || (x0 > W && x1 > W) || Math.abs(x1 - x0) < 3) continue;
@@ -321,7 +325,7 @@ export function maakTijdlijn(D) {
   });
   bogenEl.addEventListener('click', e => { const p = e.target.closest('[data-naar]'); if (p) zet({ gekozen: alle[+p.dataset.naar] }, 'tijdlijn'); });
   stage.addEventListener('pointerdown', e => {
-    if (e.target.closest('#teller, .boog-raak')) return;
+    if (e.target.closest('#teller, .boog-raak, .h-gidsen')) return;
     wijzers.set(e.pointerId, e); stop();
     if (wijzers.size === 1) sleep = { x: e.clientX, o: v.o, bezig: false };
     else if (wijzers.size === 2) { const [a, b] = [...wijzers.values()]; knijp = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); sleep = null; }
@@ -364,7 +368,7 @@ export function maakTijdlijn(D) {
   setTimeout(() => $('#hint').classList.add('weg'), 9000);
 
   return {
-    naarTijdvak, naarOverzicht, stop,
+    naarTijdvak, naarOverzicht, naarBereik, stop,
     zoom: f => zoomOm(focusX(), f),
     naarJaar: (jaar, s) => vlieg(U(Math.min(NU, jaar)), s || v.s),
     // de tijd laten lopen van het ene jaar naar het andere, op het huidige zoomniveau

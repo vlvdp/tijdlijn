@@ -3,6 +3,7 @@ titel: De lange lijn
 ondertitel: 13,8 miljard jaar in één lijn
 grafieken: bevolking.md, temperatuur.md, zeespiegel.md, co2.md, bos.md, landbouwgrond.md
 wereld: wereld.md
+gidsen: gidsen/stella.md, gidsen/lucy.md, gidsen/douglas.md, gidsen/mara.md, gidsen/idris.md, gidsen/wen.md
 ---
 
 Van de oerknal tot vandaag. Kies een tijdperk, zoom in en klik op een moment om het verhaal te lezen. Hoe dichter bij nu, hoe meer ruimte de tijd krijgt.

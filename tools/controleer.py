@@ -1,4 +1,5 @@
-"""Controleert de inhoud: kapotte [[links]], dubbele titels, onbekende tags, ontbrekend of onleesbaar `wanneer`.
+"""Controleert de inhoud: kapotte [[links]], dubbele titels, onbekende tags, ontbrekend of onleesbaar `wanneer`,
+en gidsen met een halte die geen kaart is.
 
 Gebruik: python3 tools/controleer.py     (stopt met foutcode 1 als er iets mis is)
 """
@@ -25,7 +26,16 @@ for f in bestanden:
         links += [(f, titel, l.strip()) for l in re.findall(r'\[\[([^\]|]+)', blok)]
 fouten += [f'dubbele titel: {t}' for t, n in titels.items() if n > 1]
 fouten += [f'{f}: "{van}" verwijst naar onbekende kaart [[{naar}]]' for f, van, naar in links if naar.lower() not in titels]
-print(f'{sum(titels.values())} kaarten in {len(bestanden)} bestanden, {len(links)} links, {len(n_tags)} tags in gebruik')
+# gidsen: elke halte moet een bestaande kaart zijn
+gm = re.search(r'^gidsen: *(.+)$', index, re.M); n_gids = 0
+for g in ([x.strip() for x in gm.group(1).split(',') if x.strip()] if gm else []):
+    try: tekst = open('content/' + g, encoding='utf-8').read()
+    except FileNotFoundError: fouten.append(f'{g}: staat in index.md maar bestaat niet'); continue
+    haltes = [h.split('\n')[0].strip() for h in re.split(r'^## ', tekst, flags=re.M)[1:]]
+    n_gids += 1
+    if 'Tot slot' not in haltes: fouten.append(f'{g}: mist het afscheid "## Tot slot"')
+    fouten += [f'{g}: halte "{h}" is geen bestaande kaart' for h in haltes if h != 'Tot slot' and h.lower() not in titels]
+print(f'{sum(titels.values())} kaarten in {len(bestanden)} bestanden, {len(links)} links, {len(n_tags)} tags in gebruik, {n_gids} gidsen')
 for x in fouten: print('FOUT', x)
 print('Alles in orde.' if not fouten else f'{len(fouten)} problemen.')
 sys.exit(1 if fouten else 0)

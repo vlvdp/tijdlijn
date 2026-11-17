@@ -66,7 +66,7 @@ button { font: inherit; color: inherit; }
 .acties > button:hover, .menu > button:hover, .menu.open > button { color: var(--tekst); background: rgba(255, 255, 255, .08); }
 .menu > button i { font-style: normal; margin-right: 5px; opacity: .7; }
 .menu > button.gezet { color: var(--era); }
-#reis.aan { background: var(--era); color: #0b0d17; font-weight: 600; }
+#reis.aan { color: var(--era); }
 .menu { position: relative; }
 .uitklap { right: 0; min-width: 230px; }
 .menu.open .uitklap { display: block; animation: op .2s ease both; }
@@ -370,7 +370,7 @@ body:not([data-stand="tijdlijn"]) #gVlak, body:not([data-stand="tijdlijn"]) #gLi
   body[data-stand="aarde"] #aarde { flex-direction: column; gap: 10px; padding: 50px 14px 10px; }
   #aarde canvas { --d: min(78vw, calc(100dvh - 236px - 46px - 210px)); }
   #aarde .a-zij { text-align: center; } #aarde .a-titel { font-size: 21px; } #aarde .a-tekst { font-size: 12.5px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-  #standen button { padding: 5px 8px; font-size: 12px; } #reis { display: none; }
+  #standen button { padding: 5px 8px; font-size: 12px; }
   #lagen { left: 8px; bottom: 8px; }
   .kop { grid-template-columns: auto 1fr auto; gap: 6px; padding: 8px 8px 18px; }
   .merk b, #alles, .menu > button span { display: none; }
@@ -394,3 +394,42 @@ body:not([data-stand="tijdlijn"]) #gVlak, body:not([data-stand="tijdlijn"]) #gLi
 
 /* ---------- intro ---------- */
 #intro { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1000; background: #03040b; cursor: pointer; }
+
+/* ---------- gidsen ---------- */
+.h-gidsen { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; pointer-events: auto; width: max-content; max-width: calc(100vw - 56px); }
+.h-gidsen span { width: 100%; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--zacht); }
+.h-gidsen button {
+  display: flex; align-items: center; gap: 6px; padding: 5px 11px 5px 6px; border-radius: 99px; cursor: pointer; font-size: 12.5px; color: var(--tekst);
+  background: color-mix(in srgb, var(--k) 14%, rgba(22, 25, 42, .9)); border: 1px solid color-mix(in srgb, var(--k) 45%, transparent); transition: background .2s, border-color .2s;
+}
+.h-gidsen button:hover { background: color-mix(in srgb, var(--k) 32%, rgba(22, 25, 42, .9)); border-color: var(--k); }
+.h-gidsen i, .g-item i, .g-kop i { font-style: normal; display: grid; place-items: center; flex: none; border-radius: 50%; background: color-mix(in srgb, var(--k) 28%, transparent); }
+.h-gidsen i { width: 24px; height: 24px; font-size: 14px; }
+#gidsen { min-width: 300px; }
+.g-item { align-items: center; gap: 10px; }
+.g-item i { width: 34px; height: 34px; font-size: 19px; }
+.g-item span { min-width: 0; line-height: 1.25; }
+.g-item b { color: var(--tekst); font-weight: 600; }
+.g-item small { display: block; font-size: 11.5px; opacity: .6; }
+.g-item.actief { background: color-mix(in srgb, var(--k) 16%, transparent); }
+.g-stop { color: var(--era) !important; }
+.g-kop { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+.g-kop i { width: 40px; height: 40px; font-size: 22px; }
+.g-kop span { flex: 1; min-width: 0; line-height: 1.25; }
+.g-kop b { display: block; font-size: 14px; }
+.g-kop small { color: var(--k); font-size: 11.5px; letter-spacing: .04em; }
+.g-lees { border: 0; background: none; cursor: pointer; font-size: 16px; padding: 4px 6px; border-radius: 8px; opacity: .55; }
+.g-lees:hover, .g-lees.aan { opacity: 1; background: rgba(255, 255, 255, .08); }
+.g-tekst { font: 400 17px/1.55 var(--serif); margin: 6px 0 14px; padding-left: 14px; border-left: 2px solid var(--k); }
+.g-tekst p { margin: 0 0 .7em; }
+.g-meer { margin: 0 0 12px; border-top: 1px solid var(--lijn); padding-top: 10px; }
+.g-meer summary { cursor: pointer; font-size: 12.5px; color: var(--zacht); margin-bottom: 6px; }
+.g-meer summary:hover { color: var(--tekst); }
+.g-voor { text-align: left; }
+.g-groot { width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; font-size: 46px; margin: 10px 0 16px; background: color-mix(in srgb, var(--k) 26%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--k) 50%, transparent); }
+.g-knop { display: block; width: 100%; margin: 8px 0 0; padding: 11px 14px; border-radius: 12px; border: 0; cursor: pointer; font: 600 14px var(--sans); background: var(--k); color: #0b0d17; }
+.g-knop:hover { filter: brightness(1.1); }
+.g-knop.stil { background: rgba(255, 255, 255, .07); color: var(--tekst); font-weight: 400; }
+.g-klein { font-size: 12px; color: var(--zacht); margin: 10px 0 0; }
+@media (max-width: 700px) { .h-gidsen { display: none; } #gidsen { min-width: 0; width: min(320px, calc(100vw - 24px)); } }
+#mGids.gezet i { display: none; }

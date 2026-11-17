@@ -10,7 +10,7 @@ export const jaarVan = u => REF - Math.pow(10, -u);
 
 /* ---------- toestand ---------- */
 export const T = {
-  stand: 'tijdlijn',        // 'tijdlijn' | 'kaart' | 'aarde'
+  reis: null, stand: 'tijdlijn',        // 'tijdlijn' | 'kaart' | 'aarde'
   tags: new Set(),          // ingeschakelde thema's; leeg = alles
   gekozen: null,            // de geopende kaart
   laag: '',                 // gekozen kaartlaag ('' = geen)
@@ -24,7 +24,8 @@ export function zet(wijziging, bron) {                     // bron = naam van de
   Object.assign(T, wijziging);
   luisteraars.forEach(fn => fn(wijziging, bron));
 }
-export const actief = kaart => !T.tags.size || kaart.tags.some(t => T.tags.has(t));
+// met een gids op reis zie je alleen de haltes van die reis; anders bepalen de thema's wat meedoet
+export const actief = kaart => T.reis ? T.reis.set.has(kaart) : !T.tags.size || kaart.tags.some(t => T.tags.has(t));
 
 /* ---------- tekst ---------- */
 export const $ = s => document.querySelector(s);

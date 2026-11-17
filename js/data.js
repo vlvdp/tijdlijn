@@ -9,6 +9,7 @@
      lagen       de kaartlagen (manifesten uit content/wereld/<laag>/index.json)
      plaatsen    historische plaatsnamen
      aarde       teksten bij de aarde door de tijd
+     gidsen      personages met een reis langs een handvol kaarten
      opTitel     opzoektabel titel -> kaart */
 import { NU, plat, splitFront, parseWanneer, parseKaarten } from './kern.js';
 
@@ -125,13 +126,31 @@ export async function laad() {
     }
     k.buren = null;                                     // verbonden kaarten, pas berekend als ze nodig zijn
   });
+  // gidsen: een personage met een korte reis langs bestaande kaarten (content/gidsen/*.md)
+  const gidsen = (await Promise.all((idx.meta.gidsen || '').split(',').map(x => x.trim()).filter(Boolean).map(async pad => {
+    try {
+      const g = splitFront(await haal(pad)), delen = g.body.split(/^## /m), haltes = []; let slot = '';
+      delen.slice(1).forEach(d => {
+        const i = d.indexOf('\n'), titel = (i < 0 ? d : d.slice(0, i)).trim(), tekst = i < 0 ? '' : d.slice(i + 1).trim(), kaart = opTitel.get(plat(titel));
+        if (/^tot slot$/i.test(titel)) slot = tekst;
+        else if (kaart) haltes.push({ kaart, tekst });
+        else console.warn(`Gids ${pad}: onbekende kaart "${titel}"`);
+      });
+      if (haltes.length < 2) return null;
+      return { id: pad.replace(/^.*\//, '').replace(/\.md$/, ''), naam: g.meta.naam || 'Gids', rol: g.meta.rol || '', icoon: g.meta.icoon || '🧭', kleur: g.meta.kleur || '#f2c14e',
+        reis: g.meta.reis || '', belofte: g.meta.belofte || '', welkom: delen[0].trim(), slot, haltes, set: new Set(haltes.map(h => h.kaart)) };
+    } catch (e) { console.warn('Gids overgeslagen: ' + e.message); return null; }
+  }))).filter(Boolean);
+
   const opGebied = new Map();                           // naam in de rijkenlaag -> kaart
   kaarten.forEach(k => k.gebied.forEach(n => opGebied.set(n, k)));
 
   return {
-    site, tijdvakken, kaarten, themas, grafieken, lagen, plaatsen, aarde, opTitel, opGebied,
+    site, tijdvakken, kaarten, themas, grafieken, lagen, plaatsen, aarde, opTitel, opGebied, gidsen,
     zoek: titel => opTitel.get(plat(titel)),
     buren: k => k.buren || (k.buren = [...new Set([...k.uit, ...k.terug])]),
+    // waar een kaart mee verbonden is: op reis de vorige en de volgende halte, anders zijn eigen verbindingen
+    naast(k, reis) { if (!reis) return this.buren(k); const i = reis.haltes.findIndex(h => h.kaart === k); return i < 0 ? [] : [reis.haltes[i - 1], reis.haltes[i + 1]].filter(Boolean).map(h => h.kaart); },
     zeespiegel: (grafieken.find(g => g.id === 'zeespiegel') || {}).punten || null, NU
   };
 }

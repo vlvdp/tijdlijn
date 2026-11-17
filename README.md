@@ -98,6 +98,37 @@ Onderin de tijdlijn loopt een grafiek mee; klik op het getal linksonder om te wi
 
 `tools/beelden.py` zoekt bij elke kaart een Wikipedia-pagina en bewaart afbeelding en link in `content/beelden.json`. Een treffer telt alleen als de inleiding van de pagina een jaartal van de kaart noemt. De afbeeldingen worden rechtstreeks van Wikimedia geladen.
 
+## Gidsen
+
+Een gids is een personage dat de bezoeker meeneemt op een korte reis langs een handvol bestaande kaarten.
+Tijdens de reis zijn alleen die kaarten te zien, en bij elke halte vertelt de gids in eigen woorden; de
+volledige kaarttekst zit eronder ("Het hele verhaal bij deze halte"). Kiezen kan via het menu **Gidsen** of
+de knoppen onder de titel. Verder met → of de knop onderin; voorlezen kan met 🔈 (als de browser een
+Nederlandse stem heeft).
+
+Elke gids is één bestand in `content/gidsen/`, genoemd in `index.md` op de regel `gidsen:`.
+
+    ---
+    naam: Lucy
+    rol: je over-over-overgrootmoeder
+    icoon: 🦶
+    kleur: "#e0a15e"
+    reis: Hoe wij mens werden
+    belofte: Van de eerste stap op twee benen tot de eerste stad, in 14 haltes.
+    ---
+
+    Welkomstwoord van de gids.
+
+    ## Exacte titel van een bestaande kaart
+
+    Wat de gids bij deze halte vertelt.
+
+    ## Tot slot
+
+    Het afscheid.
+
+De haltes staan in de volgorde van het bestand. Een kop die geen bestaande kaart is, meldt `controleer.py`.
+
 ## De kaart
 
 Getekend door MapLibre GL uit OpenStreetMap-gegevens, met een thema van OpenFreeMap. **De ondergrond is de wereld van nu.** Wegen, steden, grenzen en namen van vandaag staan daarom standaard uit; de knop *Wereld van nu* zet ze aan.

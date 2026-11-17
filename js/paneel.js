@@ -1,4 +1,5 @@
-/* Paneel: het verhaal van de gekozen kaart, plus zoeken, de menu's in de kop, de Reis en de toetsen.
+/* Paneel: het verhaal van de gekozen kaart, plus zoeken, de menu's in de kop, de gidsen en de toetsen.
+   Een gids neemt je mee op een korte reis: je ziet dan alleen de haltes van die reis (T.reis) en de gids vertelt.
    Kiest een kaart door T.gekozen te zetten; de weergaven reageren daar zelf op. */
 import { T, zet, op, actief, $, esc, plat, slug, md, beeldPad } from './kern.js';
 
@@ -6,13 +7,59 @@ const REISDUUR = 7000;
 
 export function maakPaneel(D, tijdlijn) {
   const paneel = $('#paneel'), alle = D.kaarten;
-  const lijst = () => alle.filter(actief);
+  const lijst = () => T.reis ? T.reis.haltes.map(h => h.kaart) : alle.filter(actief);
+  let fase = '';                                           // op reis met een gids: 'welkom' | 'onderweg' | 'slot'
+
+  /* ---------- voorlezen (als de bezoeker dat aanzet en de browser het kan) ---------- */
+  const kanSpreken = 'speechSynthesis' in window; let voorlezen = false;
+  try { voorlezen = kanSpreken && localStorage.getItem('voorlezen') === '1'; } catch (e) { }
+  const zwijg = () => { if (kanSpreken) speechSynthesis.cancel(); };
+  function spreek(tekst) {
+    zwijg(); if (!voorlezen || !tekst) return;
+    const u = new SpeechSynthesisUtterance(tekst), stem = speechSynthesis.getVoices().find(v => /^nl/i.test(v.lang));
+    u.lang = 'nl-NL'; if (stem) u.voice = stem; u.rate = 0.97; speechSynthesis.speak(u);
+  }
+  const leesKnop = () => kanSpreken ? `<button class="g-lees ${voorlezen ? 'aan' : ''}" data-a="voorlees" title="Laat de gids voorlezen">${voorlezen ? '🔊' : '🔈'}</button>` : '';
+
+  /* ---------- de gids: welkom en afscheid ---------- */
+  function toonGids() {
+    const R = T.reis, slot = fase === 'slot', tekst = slot ? R.slot : R.welkom;
+    paneel.style.setProperty('--k', R.kleur); paneel.classList.remove('reis');
+    paneel.innerHTML = `
+      <button class="p-sluit" data-a="stopgids" aria-label="Stop de reis">×</button>
+      <div class="p-scroll g-voor">
+        <div class="g-groot">${esc(R.icoon)}</div>
+        <div class="p-era">${esc(R.naam)}, ${esc(R.rol)} ${leesKnop()}</div>
+        <h2>${esc(slot ? 'Tot slot' : R.reis)}</h2>
+        <div class="g-tekst">${md(tekst)}</div>
+        ${slot ? `<button class="g-knop" data-a="andere">Kies nog een reis</button><button class="g-knop stil" data-a="opnieuw">Deze reis opnieuw</button><button class="g-knop stil" data-a="stopgids">Zelf verder kijken</button>`
+          : `<button class="g-knop" data-a="begin">Begin de reis →</button><p class="g-klein">${R.haltes.length} haltes · verder met → of de knop onderin · stoppen kan altijd</p>`}
+      </div>`;
+    paneel.classList.add('open'); document.body.classList.add('metpaneel');
+    history.replaceState(null, '', location.pathname);
+    spreek(tekst);
+  }
+  function naarHalte(i) {                                   // -1 = welkom, voorbij de laatste = afscheid
+    const R = T.reis; if (!R) return;
+    if (i < 0 || i >= R.haltes.length) { fase = i < 0 ? 'welkom' : 'slot'; if (T.gekozen) kies(null, 'gids'); else toonGids(); heleReis(); }
+    else { fase = 'onderweg'; kies(R.haltes[i].kaart, 'gids'); }
+  }
+  function startGids(g) {
+    stopReis(); sluitMenus(); fase = 'welkom';
+    zet({ reis: g, tags: new Set(), gekozen: null }, 'gids');
+    heleReis(); toonGids();
+  }
+  const heleReis = () => { const h = T.reis.haltes; tijdlijn.naarBereik(h[0].kaart.jaar, h[h.length - 1].kaart.jaar); };
+  function stopGids() { if (!T.reis) return; fase = ''; zwijg(); zet({ reis: null, gekozen: null }, 'gids'); }
+  addEventListener('click', e => { const b = e.target.closest('[data-gids]'); if (b) { const g = D.gidsen.find(x => x.id === b.dataset.gids); if (g) startGids(g); } });
   const kies = (k, bron) => zet({ gekozen: k }, bron || 'paneel');
 
   /* ---------- het verhaal ---------- */
   function toon(k) {
-    if (!k) { paneel.classList.remove('open'); document.body.classList.remove('metpaneel'); history.replaceState(null, '', location.pathname); return; }
+    if (!k && T.reis && (fase === 'welkom' || fase === 'slot')) return toonGids();
+    if (!k) { zwijg(); paneel.classList.remove('open'); document.body.classList.remove('metpaneel'); history.replaceState(null, '', location.pathname); return; }
     const L = lijst(), i = L.indexOf(k), vorige = L[i - 1], volgende = L[i + 1];
+    const R = T.reis, halte = R ? R.haltes[i] : null;       // op reis vertelt de gids; de kaarttekst zit eronder
     const tg = k.tags.map(id => D.themas.find(t => t.id === id)).filter(Boolean);
     // wie leefde er tegelijk? Bij een persoon: overlappende levens; bij een gebeurtenis: wie toen volwassen was
     const samen = (k.pers && k.eind
@@ -23,15 +70,16 @@ export function maakPaneel(D, tijdlijn) {
     const chips = (titel, rij) => rij.length ? `<div class="p-terug"><span>${titel}</span>${rij.map(t =>
       `<a class="wiki" data-naar="${t.idx}" style="--k:${t.era.kleur}">${esc(t.icoon)} ${esc(t.titel)}</a>`).join('')}</div>` : '';
     const opKaart = k.route ? 'Deze kaart heeft een route op de kaart.' : k.gebied.length ? 'Dit rijk staat als gebied op de kaart.' : k.bol ? '' : null;
-    paneel.style.setProperty('--k', k.era.kleur);
+    paneel.style.setProperty('--k', halte ? R.kleur : k.era.kleur);
     paneel.style.setProperty('--reisduur', REISDUUR + 'ms');
     paneel.innerHTML = `
       <button class="p-sluit" data-a="sluit" aria-label="Sluiten">×</button>
       <div class="p-scroll">
-        <div class="p-era">${esc(k.era.icoon)} ${esc(k.era.titel)}</div>
+        ${halte ? `<div class="g-kop"><i>${esc(R.icoon)}</i><span><b>${esc(R.naam)}</b><small>${esc(R.reis)}</small></span>${leesKnop()}</div>` : `<div class="p-era">${esc(k.era.icoon)} ${esc(k.era.titel)}</div>`}
         ${k.beeld ? `<img class="p-beeld" src="${esc(beeldPad(k.beeld))}" alt="" onerror="this.outerHTML='<div class=&quot;p-icoon&quot;>${esc(k.icoon)}</div>'">` : `<div class="p-icoon">${esc(k.icoon)}</div>`}
         <h2>${esc(k.titel)}</h2>
         <div class="p-meta"><b>${esc(k.wanneer)}</b>${k.plaats ? ' · ' + esc(k.plaats) : ''}</div>
+        ${halte ? `<div class="g-tekst">${md(halte.tekst)}</div><details class="g-meer"><summary>Het hele verhaal bij deze halte</summary>` : ''}
         <div class="p-tekst">${md(k.tekst, D.zoek)}</div>
         ${opKaart !== null && T.stand !== 'kaart' ? `<button class="p-opkaart" data-a="kaart">🗺 Bekijk op de kaart${opKaart ? `<small>${opKaart}</small>` : ''}</button>` : ''}
         ${chips('Verbonden met', D.buren(k))}
@@ -39,23 +87,32 @@ export function maakPaneel(D, tijdlijn) {
         ${tg.length ? `<div class="p-tags">${tg.map(t => `<button data-tag="${esc(t.id)}" title="Toon alleen dit thema">${esc(t.icoon)} ${esc(t.naam)}</button>`).join('')}</div>` : ''}
         ${k.wiki ? `<div class="p-wiki">Beeld en meer lezen: <a href="${esc(k.wiki)}" target="_blank" rel="noopener">Wikipedia</a></div>` : ''}
         ${k.bron ? `<div class="p-bron">🎧 Verder luisteren: ${esc(k.bron)}</div>` : ''}
+        ${halte ? '</details>' : ''}
       </div>
       <div class="p-voortgang"></div>
       <div class="p-nav">
         <button data-a="vorige" ${vorige ? '' : 'disabled'}>← ${vorige ? esc(vorige.titel) : ''}</button>
-        <span>${i + 1} / ${L.length}</span>
-        <button data-a="volgende" ${volgende ? '' : 'disabled'}>${volgende ? esc(volgende.titel) : ''} →</button>
+        <span>${halte ? 'halte ' : ''}${i + 1} / ${L.length}</span>
+        <button data-a="volgende" ${volgende || halte ? '' : 'disabled'}>${volgende ? esc(volgende.titel) : halte ? 'Tot slot' : ''} →</button>
       </div>`;
     paneel.classList.add('open'); document.body.classList.add('metpaneel');
     history.replaceState(null, '', '#' + slug(k.titel));
+    if (halte) spreek(halte.tekst); else zwijg();
   }
-  const stap = d => { const L = lijst(), k = L[(T.gekozen ? L.indexOf(T.gekozen) : -1) + d]; if (k) kies(k); };
+  const stap = d => {
+    if (T.reis && fase) return naarHalte((T.gekozen ? lijst().indexOf(T.gekozen) : fase === 'slot' ? T.reis.haltes.length : -1) + d);
+    const L = lijst(), k = L[(T.gekozen ? L.indexOf(T.gekozen) : -1) + d]; if (k) kies(k);
+  };
   paneel.addEventListener('click', e => {
     const w = e.target.closest('[data-naar]'), tag = e.target.closest('[data-tag]');
     if (w) { e.preventDefault(); return kies(alle[+w.dataset.naar]); }
-    if (tag) return zet({ tags: new Set([tag.dataset.tag]) }, 'paneel');
+    if (tag) { fase = ''; return zet({ tags: new Set([tag.dataset.tag]), reis: null }, 'paneel'); }
     const a = e.target.closest('[data-a]')?.dataset.a;
     if (a === 'sluit') kies(null);
+    else if (a === 'stopgids') stopGids();
+    else if (a === 'begin' || a === 'opnieuw') naarHalte(0);
+    else if (a === 'andere') { stopGids(); $('#mGids').parentNode.classList.add('open'); }
+    else if (a === 'voorlees') { voorlezen = !voorlezen; try { localStorage.setItem('voorlezen', voorlezen ? '1' : '0'); } catch (e) { } if (T.gekozen) toon(T.gekozen); else toonGids(); }
     else if (a === 'kaart') zet({ stand: 'kaart' }, 'paneel');
     else if (a) stap(a === 'vorige' ? -1 : 1);
   });
@@ -81,12 +138,20 @@ export function maakPaneel(D, tijdlijn) {
     `<button data-t="${esc(t.id)}">${esc(t.icoon)} ${esc(t.naam)}<small>${alle.filter(k => k.tags.includes(t.id)).length}</small></button>`).join('');
   themasEl.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
-    stopReis();
+    stopReis(); fase = '';
     const tags = new Set(b.dataset.t ? T.tags : []);
     if (b.dataset.t) tags.has(b.dataset.t) ? tags.delete(b.dataset.t) : tags.add(b.dataset.t);
-    zet({ tags }, 'paneel');
+    zet({ tags, reis: null }, 'paneel');
   });
+  // het menu Gidsen: de personages, en onderaan de rondgang langs de hoogtepunten zonder gids
+  $('#gidsen').innerHTML = `<button class="g-stop" data-a="stopgids" hidden>✕ Stop deze reis</button>` + D.gidsen.map(g =>
+    `<button class="g-item" data-gids="${esc(g.id)}" style="--k:${esc(g.kleur)}"><i>${esc(g.icoon)}</i><span><b>${esc(g.naam)}</b>, ${esc(g.rol)}<small>${esc(g.reis)} · ${g.haltes.length} haltes</small></span></button>`).join('') +
+    `<h6>Zonder gids</h6><button id="reis" title="Speelt alle ankerpunten vanzelf af">▶ Hoogtepunten vanzelf</button>`;
+  $('#gidsen').addEventListener('click', e => { if (e.target.closest('[data-a="stopgids"]')) { stopGids(); sluitMenus(); } });
   function werkMenusBij() {
+    const mg = $('#mGids'); mg.classList.toggle('gezet', !!T.reis); mg.lastChild.textContent = T.reis ? `${T.reis.icoon} ${T.reis.naam}` : 'Gidsen';
+    $('#gidsen .g-stop').hidden = !T.reis;
+    $('#gidsen').querySelectorAll('[data-gids]').forEach(b => b.classList.toggle('actief', !!T.reis && T.reis.id === b.dataset.gids));
     themasEl.querySelectorAll('button').forEach(b => b.classList.toggle('actief', b.dataset.t ? T.tags.has(b.dataset.t) : !T.tags.size));
     const mt = $('#mTags'); mt.classList.toggle('gezet', T.tags.size > 0); mt.lastChild.textContent = T.tags.size ? `Thema's · ${T.tags.size}` : `Thema's`;
     const vk = T.venster, mv = $('#mTijd'); mv.lastChild.textContent = vk.overzicht || !vk.tijdvak ? 'Tijdvakken' : vk.tijdvak.titel; mv.classList.toggle('gezet', !vk.overzicht);
@@ -104,10 +169,11 @@ export function maakPaneel(D, tijdlijn) {
   function stopReis() {
     if (!reisT) return;
     clearTimeout(reisT); reisT = null; paneel.classList.remove('reis');
-    reisKnop.classList.remove('aan'); reisKnop.textContent = '▶ Reis';
+    reisKnop.classList.remove('aan'); reisKnop.textContent = '▶ Hoogtepunten vanzelf';
   }
   reisKnop.onclick = () => {
     if (reisT) return stopReis();
+    stopGids(); sluitMenus();
     if (T.gekozen && !lijst().some(k => k.anker && k.jaar > T.gekozen.jaar)) kies(null);
     reisKnop.classList.add('aan'); reisKnop.textContent = '❚❚ Pauze'; reisT = 1; reisStap();
   };
@@ -129,7 +195,7 @@ export function maakPaneel(D, tijdlijn) {
   function kiesTreffer(k) {
     if (!k) return;
     zoek.value = ''; treffers = []; toonTreffers(); zoek.blur(); stopReis();
-    if (!actief(k)) zet({ tags: new Set() }, 'paneel');
+    if (!actief(k)) { fase = ''; zet({ tags: new Set(), reis: null }, 'paneel'); }
     kies(k);
   }
   zoek.addEventListener('input', () => {
@@ -155,7 +221,7 @@ export function maakPaneel(D, tijdlijn) {
     if (e.key === '/') { e.preventDefault(); zoek.focus(); return; }
     if (e.key === 'ArrowRight') { stopReis(); stap(1); }
     else if (e.key === 'ArrowLeft') { stopReis(); stap(-1); }
-    else if (e.key === 'Escape') { sluitMenus(); stopReis(); if (T.gekozen) kies(null); }
+    else if (e.key === 'Escape') { sluitMenus(); stopReis(); if (T.gekozen) kies(null); else stopGids(); }
     else if (e.key === '+' || e.key === '=') tijdlijn.zoom(1.5);
     else if (e.key === '-') tijdlijn.zoom(1 / 1.5);
     else if (e.key === '0') tijdlijn.naarOverzicht();
@@ -166,10 +232,15 @@ export function maakPaneel(D, tijdlijn) {
 
   /* ---------- reageren op de toestand ---------- */
   op((w, bron) => {
-    if ('gekozen' in w) { if (bron !== 'reis') stopReis(); toon(T.gekozen); }
+    if ('gekozen' in w) {
+      if (bron !== 'reis') stopReis();
+      if (T.reis && T.gekozen) { if (T.reis.set.has(T.gekozen)) fase = 'onderweg'; else { fase = ''; zet({ reis: null }, 'gids'); } }   // een kaart buiten de reis: de reis is voorbij
+      toon(T.gekozen);
+    }
+    if ('reis' in w && !('gekozen' in w)) toon(T.gekozen);
     if ('tags' in w) { if (T.gekozen && !actief(T.gekozen)) kies(null); else if (T.gekozen) toon(T.gekozen); }
     if ('stand' in w && T.gekozen) toon(T.gekozen);
-    if ('tags' in w || 'venster' in w) werkMenusBij();
+    if ('tags' in w || 'venster' in w || 'reis' in w) werkMenusBij();
   });
   werkMenusBij();
   return { stopReis };
