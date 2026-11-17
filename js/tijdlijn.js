@@ -113,10 +113,10 @@ export function maakTijdlijn(D) {
     for (const k of alle) {
       const zicht = actief(k) && k.x > -300 && k.x < W + 300;
       k.el.style.display = zicht ? '' : 'none';
+      if (k.el.classList.contains('buiten') !== k.buiten) k.el.classList.toggle('buiten', k.buiten);
       if (!zicht) continue;
       k.el.style.transform = `translate3d(${k.x.toFixed(1)}px,0,0)`;
       k.el.classList.toggle('stip', !k.baan);
-      k.el.classList.toggle('buiten', k.buiten);
       k.el.classList.toggle('buur', !!buren && buren.has(k));
       if (k.baan) {
         const d = EERSTE + k.baan.k * RIJ;
