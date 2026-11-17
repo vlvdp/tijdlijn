@@ -15,6 +15,8 @@
 html, body { height: 100%; margin: 0; }
 body {
   display: grid; grid-template-rows: 1fr 46px;
+  --pr: 0px;                             /* breedte die het verhaal rechts inneemt (alleen als het een kolom is) */
+  --strook: clamp(212px, 34dvh, 292px);  /* hoogte van de tijdlijn onder kaart of aarde: altijd een rij kaartjes boven en onder de as */
   height: 100dvh; overflow: hidden;
   background: var(--bg); color: var(--tekst);
   font: 14px/1.5 var(--sans);
@@ -23,7 +25,7 @@ button { font: inherit; color: inherit; }
 
 /* ---------- kop: bijna onzichtbaar tot je hem gebruikt ---------- */
 .kop {
-  position: fixed; left: 0; right: 0; top: 0; z-index: 20;
+  position: fixed; left: 0; right: 0; top: 0; z-index: 60;   /* boven het verhaal: een uitgeklapt menu valt eroverheen */
   display: grid; grid-template-columns: 1fr minmax(0, 340px) 1fr; align-items: center; gap: 12px;
   padding: 10px 16px 22px; pointer-events: none;
   background: linear-gradient(to bottom, rgba(11, 13, 23, .85), rgba(11, 13, 23, 0));
@@ -103,6 +105,7 @@ button { font: inherit; color: inherit; }
 #hero .h-oog { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--era); }
 #hero h1 { margin: 2px 0 4px; font: 400 38px/1.1 var(--serif); }
 #hero p { margin: 0; color: var(--zacht); font-size: 14px; max-width: 46ch; }
+#hero > :not(.h-gidsen) { width: fit-content; }   /* het vak is zo breed als de tekst: kaartjes mogen ernaast */
 @keyframes op { from { opacity: 0; transform: translateY(8px); } }
 
 #as { position: absolute; left: 0; right: 0; top: var(--as); height: 1px; background: rgba(255, 255, 255, .22); }
@@ -180,7 +183,7 @@ button { font: inherit; color: inherit; }
 }
 
 #hint {
-  position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%);
+  position: absolute; right: 20px; bottom: 16px;   /* rechts: links staat de grafiekwaarde */
   padding: 6px 14px; border-radius: 99px; background: rgba(255, 255, 255, .08);
   font-size: 12px; color: var(--zacht); pointer-events: none; transition: opacity .6s; white-space: nowrap;
 }
@@ -240,13 +243,18 @@ button { font: inherit; color: inherit; }
 #standen button.aan { background: var(--era); color: #0b0d17; font-weight: 600; }
 
 #werk { display: grid; grid-template-rows: minmax(0, 1fr); min-height: 0; }
-#boven { display: none; position: relative; min-height: 0; overflow: hidden; background: #0c1426; }
-body:not([data-stand="tijdlijn"]) #werk { grid-template-rows: minmax(0, 1fr) 292px; }
+#boven { display: none; position: relative; min-height: 0; overflow: hidden; background: #0c1426; container-type: size; --lagen-h: 44px; }
+body:not([data-stand="tijdlijn"]) #werk { grid-template-rows: minmax(0, 1fr) var(--strook); }
 body:not([data-stand="tijdlijn"]) #boven { display: block; }
 body:not([data-stand="tijdlijn"]) #stage { border-top: 1px solid var(--lijn); }
 #kaart, #aarde { position: absolute; inset: 0; display: none; }
 body[data-stand="kaart"] #kaart { display: block; }
-body[data-stand="aarde"] #aarde { display: flex; align-items: center; justify-content: center; gap: 44px; padding: 58px 24px 16px; }
+/* de aarde: bol en tekst naast elkaar, in de ruimte tussen de kop, de kaartlagen (--lagen-h) en het verhaal (--pr) */
+body[data-stand="aarde"] #aarde {
+  display: flex; align-items: center; justify-content: center; gap: 36px;
+  --vh: calc(100cqh - 84px - var(--lagen-h)); --vw: calc(100cqw - 48px - var(--pr));
+  padding: 58px calc(24px + var(--pr)) calc(26px + var(--lagen-h)) 24px;
+}
 
 /* in de strook onder kaart of aarde: alleen de tijdas met kaarten */
 body:not([data-stand="tijdlijn"]) #hero, body:not([data-stand="tijdlijn"]) #teller, body:not([data-stand="tijdlijn"]) #hint,
@@ -263,6 +271,7 @@ body:not([data-stand="tijdlijn"]) #gVlak, body:not([data-stand="tijdlijn"]) #gLi
 .speld.buur { border-color: #fff; border-style: dashed; z-index: 2; }
 .speld.gekozen { width: 38px; height: 38px; font-size: 21px; border: 2.5px solid #fff; border-radius: 13px; z-index: 3; box-shadow: 0 0 0 4px color-mix(in srgb, var(--k) 70%, transparent), 0 8px 24px rgba(0, 0, 0, .5); }
 .speld.klein, .speld.klein.anker { width: 10px; height: 10px; font-size: 0; border: 1.5px solid rgba(12, 24, 46, .9); border-radius: 50%; background: var(--k); }
+.speld.weg { display: none; }           /* zou onder iets anders vallen: dan blijft het een stip (kaart.js) */
 .speld:hover { background: var(--k); z-index: 4; }
 .speld:hover::after {
   content: attr(data-n); position: absolute; left: calc(100% + 6px); top: 50%; transform: translateY(-50%); white-space: nowrap;
@@ -273,17 +282,20 @@ body:not([data-stand="tijdlijn"]) #gVlak, body:not([data-stand="tijdlijn"]) #gLi
 .tl-popup .maplibregl-popup-tip { border-top-color: rgba(22, 25, 42, .97); border-bottom-color: rgba(22, 25, 42, .97); }
 
 /* de aarde */
-#aarde canvas { --d: min(100%, calc(100dvh - 292px - 46px - 90px), 62vw); width: var(--d); height: var(--d); max-height: 100%; aspect-ratio: 1; flex: none; cursor: grab; touch-action: none; }
-#aarde .a-zij { max-width: 330px; }
+#aarde { --bol: max(40px, min(var(--vh), var(--vw) * .55)); }
+#aarde canvas { width: var(--bol); height: var(--bol); flex: none; cursor: grab; touch-action: none; }
+#aarde .a-zij { flex: 0 1 330px; min-width: 0; max-height: var(--vh); display: flex; flex-direction: column; overflow: hidden; }
 #aarde .a-titel { display: block; font: 400 30px/1.15 var(--serif); }
 #aarde .a-tijd { display: block; margin: 4px 0 12px; color: var(--era); font-size: 13px; }
-#aarde .a-tekst { margin: 0; color: var(--zacht); font-size: 14.5px; line-height: 1.6; }
+#aarde .a-tekst { margin: 0; color: var(--zacht); font-size: 14.5px; line-height: 1.6; min-height: 0; overflow-y: auto; }   /* past het niet, dan schuift de tekst */
 
 /* kaartlagen: kiezer, legenda en toelichting */
 #lagen {
-  position: absolute; left: 14px; bottom: 12px; z-index: 3; max-width: min(620px, calc(100% - 28px)); padding: 8px 10px;
+  position: absolute; left: 14px; bottom: 12px; z-index: 3; padding: 8px 10px;
+  max-width: min(720px, calc(100% - 72px)); max-height: calc(100% - 68px); overflow-y: auto;   /* rechts blijft de bronvermelding vrij, boven de kop */
   background: rgba(16, 19, 33, .9); border: 1px solid var(--lijn); border-radius: 14px; backdrop-filter: blur(8px); font-size: 12px;
 }
+body[data-stand="aarde"] #lagen { max-height: calc(100% - 130px); }   /* er blijft altijd plaats voor de bol */
 #lagen .l-rij { display: flex; flex-wrap: wrap; gap: 5px; }
 #lagen button { padding: 4px 11px; border-radius: 99px; border: 1px solid var(--lijn); background: none; color: var(--zacht); font-size: 12px; cursor: pointer; }
 #lagen button:hover { color: var(--tekst); }
@@ -295,6 +307,14 @@ body:not([data-stand="tijdlijn"]) #gVlak, body:not([data-stand="tijdlijn"]) #gLi
 #lagen .l-status:empty { display: none; }
 #lagen .l-bron { margin-top: 5px; color: rgba(236, 234, 244, .5); font-size: 10.5px; line-height: 1.4; }
 #lagen .l-bron summary { cursor: pointer; }
+
+/* naast het verhaal: titel, kaartlagen, bronvermelding en aarde schuiven op */
+@media (min-width: 701px) {
+  body.metpaneel #hero, body.metpaneel .h-gidsen { max-width: min(460px, calc(100vw - 474px)); }
+  body.metpaneel #lagen { max-width: min(720px, calc(100% - 496px)); }
+  body.metpaneel #kaart .maplibregl-ctrl-bottom-right { right: 430px; }
+  body.metpaneel { --pr: 430px; }
+}
 
 /* ---------- minikaart ---------- */
 #mini { position: relative; border-top: 1px solid var(--lijn); background: rgba(11, 13, 23, .95); cursor: pointer; touch-action: none; }
@@ -364,28 +384,67 @@ body:not([data-stand="tijdlijn"]) #gVlak, body:not([data-stand="tijdlijn"]) #gLi
 .p-opkaart:hover { background: color-mix(in srgb, var(--k) 18%, transparent); border-color: var(--k); }
 .p-opkaart small { display: block; color: var(--zacht); font-size: 11.5px; }
 
+@media (max-width: 760px) { #hint { display: none; } }   /* geen ruimte naast de grafiekwaarde */
+
 /* ---------- smal scherm ---------- */
 @media (max-width: 700px) {
-  body:not([data-stand="tijdlijn"]) #werk { grid-template-rows: minmax(0, 1fr) 236px; }
-  body[data-stand="aarde"] #aarde { flex-direction: column; gap: 10px; padding: 50px 14px 10px; }
-  #aarde canvas { --d: min(78vw, calc(100dvh - 236px - 46px - 210px)); }
-  #aarde .a-zij { text-align: center; } #aarde .a-titel { font-size: 21px; } #aarde .a-tekst { font-size: 12.5px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  body { --strook: 212px; }
+  #aarde .a-titel { font-size: 21px; } #aarde .a-tekst { font-size: 12.5px; }
+  body.metpaneel #aarde { --bol: max(40px, min(var(--vh) - 120px, var(--vw), 50dvh - 120px)); }   /* de bol blijft boven het blad */
   #standen button { padding: 5px 8px; font-size: 12px; }
-  #lagen { left: 8px; bottom: 8px; }
+  #lagen { left: 8px; bottom: 8px; max-width: calc(100% - 60px); }
   .kop { grid-template-columns: auto 1fr auto; gap: 6px; padding: 8px 8px 18px; }
   .merk b, #alles, .menu > button span { display: none; }
   .menu > button i { margin: 0; font-size: 15px; }
   .acties > button, .menu > button { padding: 6px 8px; }
-  #hint { display: none; }
+
   #teller { left: 12px; bottom: 10px; }
   #hero { padding-right: 126px; }
   #hero { padding-right: 90px; }
   #hero { left: 16px; right: 16px; top: 52px; }
   #hero h1 { font-size: 26px; }
   #hero p { font-size: 12.5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  #paneel { left: 8px; right: 8px; top: auto; bottom: 54px; width: auto; max-height: 56dvh; transform: translateY(calc(100% + 70px)); }
+  #paneel { left: 8px; right: 8px; top: auto; bottom: 54px; width: auto; max-height: 50dvh; transform: translateY(calc(100% + 70px)); }
   .p-icoon { width: 56px; height: 56px; font-size: 30px; border-radius: 16px; margin: 6px 0 10px; }
   #paneel h2 { font-size: 22px; }
+}
+
+/* te smal voor bol en tekst naast elkaar (telefoon, of een tablet met het verhaal open): onder elkaar */
+@media (max-width: 700px) and (min-height: 501px) {
+  body[data-stand="aarde"] #aarde { flex-direction: column; justify-content: flex-start; gap: 10px; }
+  #aarde { --bol: max(40px, min(var(--vh) - 120px, var(--vw))); }
+  #aarde .a-zij { flex: 0 1 auto; max-width: min(330px, 100%); max-height: max(0px, min(110px, var(--vh) - var(--bol) - 10px)); text-align: center; }
+  #aarde .a-tijd { margin: 2px 0 6px; }
+  #lagen button { padding: 3px 9px; }
+  #lagen button span { display: none; }  /* korte knoptekst */
+}
+@media (min-width: 701px) and (max-width: 960px) and (min-height: 501px) {
+  body.metpaneel[data-stand="aarde"] #aarde { flex-direction: column; justify-content: flex-start; gap: 10px; }
+  body.metpaneel #aarde { --bol: max(40px, min(var(--vh) - 150px, var(--vw))); }
+  body.metpaneel #aarde .a-zij { flex: 0 1 auto; max-width: min(330px, 100%); max-height: max(0px, min(140px, var(--vh) - var(--bol) - 10px)); text-align: center; }
+}
+
+/* ---------- laag scherm (telefoon liggend) ---------- */
+@media (max-height: 500px) {
+  body { --strook: 132px; }
+  #hero { top: 46px; }
+  #hero h1 { font-size: 26px; }
+  #hero h1, #hero .h-oog { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }   /* elke regel van de titel op één regel: zo blijft er een rij kaartjes boven de as */
+  #hero p { font-size: 12.5px; max-width: 60ch; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+  #hero .h-gidsen, #hint { display: none; }   /* de gidsen staan ook in het menu; de hint is voor de muis */
+  /* de aarde: kaartlagen links, bol en tekst rechts ernaast (onder elkaar past niet) */
+  body[data-stand="aarde"] #aarde {
+    justify-content: flex-start; gap: 16px; --vh: calc(100cqh - 60px); --vw: calc((100cqw - var(--pr)) * .48 - 46px);
+    padding: 50px calc(16px + var(--pr)) 10px calc((100cqw - var(--pr)) * .52 + 30px);
+  }
+  #aarde, body.metpaneel #aarde { --bol: max(40px, min(var(--vh), var(--vw) * .5)); }
+  #aarde .a-titel { font-size: 21px; } #aarde .a-tekst { font-size: 12.5px; }
+  /* de kaartlagen als één doorlopende regel: knoppen, legenda en toelichting achter elkaar */
+  #lagen { bottom: 6px; max-height: calc(100% - 56px); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 6px 8px; }
+  #lagen[hidden] { display: none; }
+  #lagen .l-legenda, #lagen .l-status, #lagen .l-bron { margin-top: 0; }
+  #lagen button { padding: 3px 9px; }
+  body[data-stand="aarde"] #lagen, body.metpaneel[data-stand="aarde"] #lagen { max-width: calc((100% - var(--pr)) * .52); max-height: calc(100% - 56px); }
 }
 
 @media (prefers-reduced-motion: reduce) {

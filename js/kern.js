@@ -27,6 +27,18 @@ export function zet(wijziging, bron) {                     // bron = naam van de
 // met een gids op reis zie je alleen de haltes van die reis; anders bepalen de thema's wat meedoet
 export const actief = kaart => T.reis ? T.reis.set.has(kaart) : !T.tags.size || kaart.tags.some(t => T.tags.has(t));
 
+/* ---------- wat er over de weergaven heen staat ---------- */
+// Het vak van het verhaalpaneel volgens de opmaak, in schermcoördinaten. Het klopt ook als het paneel dicht is of
+// nog inschuift (dat is alleen een verschuiving). Een blad onderin telt met zijn grootste hoogte, zodat de indeling
+// niet verspringt per verhaal. `zij`: het staat als kolom rechts, met ruimte ernaast.
+export function paneelVak() {
+  const p = $('#paneel'), l = p.offsetLeft, b = p.offsetTop + p.offsetHeight, hoogst = parseFloat(getComputedStyle(p).maxHeight) || 0;
+  return { l, t: Math.min(p.offsetTop, b - hoogst), r: l + p.offsetWidth, b, zij: l >= 240 };
+}
+export const paneelOpen = () => document.body.classList.contains('metpaneel');
+export const kopOnder = () => { const k = $('.kop'); return k.offsetHeight - parseFloat(getComputedStyle(k).paddingBottom); };   // onderkant van de knoppen in de kop
+export const raakt = (a, b, m = 0) => a.l < b.r + m && a.r > b.l - m && a.t < b.b + m && a.b > b.t - m;
+
 /* ---------- tekst ---------- */
 export const $ = s => document.querySelector(s);
 export const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

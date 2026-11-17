@@ -170,8 +170,11 @@ Eén gedeelde toestand, meerdere weergaven. Geen weergave praat rechtstreeks met
 | `js/intro.js` | De oerknal-intro bij het openen (overslaan: klik of toets; uit: `?intro=0`) |
 | `lib/` | MapLibre GL (BSD-licentie) |
 
+**Niets over elkaar.** Een kaartje op de tijdlijn of een speld op de kaart krijgt alleen een plek waar niets anders staat: de kop, de titel, de grafiekwaarde, de hint, de kaartlagen, het verhaal, een ander kaartje. Past het nergens, dan blijft het moment een stip. De weergaven meten die vakken bij veranderingen (schermgrootte, stand, andere titel, verhaal open of dicht) en onthouden ze; `paneelVak()` en `kopOnder()` in `kern.js` geven de ruimte van het verhaal en de kop. De aarde houdt met `--lagen-h` ruimte vrij voor de kaartlagen.
+
 ## Controleren en testen
 
 - `python3 tools/controleer.py` loopt alle kaarten na op kapotte `[[links]]`, dubbele titels, onbekende tags en onleesbare jaartallen. Draai het na elke bewerking van de inhoud.
-- `node tools/rooktest.mjs` bestuurt een onzichtbare Chrome en loopt 37 handelingen na in alle drie de standen en op telefoonformaat. De site moet draaien. Draai het na elke wijziging aan het instrument.
+- `node tools/rooktest.mjs` bestuurt een onzichtbare Chrome en loopt 38 handelingen na in alle drie de standen en op telefoonformaat. De site moet draaien. Draai het na elke wijziging aan het instrument.
+- `node tools/overlap.mjs [map]` controleert dat onderdelen van het scherm elkaar nergens overlappen. Het zet de site (ook met een onzichtbare Chrome) in ruim veertig toestanden (overzicht, tijdvak, gekozen kaart, thema, gids, elk menu, zoeken, kaart met en zonder laag, aarde) op zes schermmaten van 1440×860 tot een liggende telefoon, vraagt van elk blok de rechthoek op en meldt per toestand welke twee blokken over elkaar vallen en hoeveel pixels. Foutcode 1 als er iets overlapt; van elk geval komt een schermafbeelding in de map. Met `--maat 390x844` en `--toestand kaart` beperk je de ronde, `--fotos` bewaart ook de goede toestanden. Wat wél over elkaar mag (een uitgeklapt menu over de inhoud; op een telefoon het verhaalblad over de onderrand) staat met reden bovenin het script. Draai het na elke wijziging aan de opmaak of de indeling.
 - De omzetscripts voor de kaartlagen staan in `tools/` (`relief.py`, `klimaat.py`, `hyde.py`, `wegen.py`, `rijken.py`), met de bron-URL's bovenaan. De ruwe downloads staan niet in het project.

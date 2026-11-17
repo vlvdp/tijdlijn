@@ -4,7 +4,7 @@
 
    Aanklikbaar: spelden en stippen (kaarten), routes, rijken en gebieden, en de verbindingsbogen van de gekozen kaart.
    De ondergrond is de wereld van nu; wegen, steden en namen van vandaag staan uit tenzij T.nu aan staat. */
-import { T, zet, op, actief, NU, U, $, esc, fmtJaar } from './kern.js';
+import { T, zet, op, actief, NU, U, $, esc, fmtJaar, paneelVak, paneelOpen, kopOnder, raakt } from './kern.js';
 
 const THEMA = 'https://tiles.openfreemap.org/styles/liberty';
 const MODERN = new Set(['transportation', 'transportation_name', 'boundary', 'place', 'poi', 'aeroway', 'aerodrome_label', 'building', 'housenumber', 'landuse', 'park', 'water_name', 'mountain_peak']);
@@ -48,6 +48,9 @@ export function maakKaart(D) {
     map.touchZoomRotate.disableRotation(); map.keyboard.disable();
     map.on('style.load', () => { klaar = true; ondergrond(); lagen(); klikken(); vorige = {}; werkBij(); });
     map.on('moveend', meldGebied);
+    map.on('moveend', () => { if (speldKeus && T.stand === 'kaart') spelden(...speldKeus); schift(); }); map.on('move', () => { if (!schiftT) schiftT = setTimeout(schift, 120); });
+    map.on('movestart', () => { if (popup) sluitPopup(); });   // een melding hoort bij het beeld waarin je klikte
+    map.once('load', () => { const b = el.querySelector('.maplibregl-ctrl-attrib'); if (b) { b.classList.remove('maplibregl-compact-show'); b.removeAttribute('open'); new ResizeObserver(schift).observe(b); } });   // bronvermelding begint ingeklapt
     map.on('error', e => console.warn('Kaart:', e && e.error ? e.error.message : e));
   }
   function meldGebied() {
@@ -106,15 +109,51 @@ export function maakKaart(D) {
     const wijs = id => { map.on('mouseenter', id, () => map.getCanvas().style.cursor = 'pointer'); map.on('mouseleave', id, () => map.getCanvas().style.cursor = ''); };
     for (const id of ['tl-kaarten', 'tl-routes', 'tl-routes-rand', 'tl-bogen-raak']) { wijs(id); map.on('click', id, e => { e.originalEvent.gestopt = true; kies(e.features[0].properties.idx); }); }
     wijs('tl-rijken-vlak');
-    map.on('click', e => { if (popup && !map.queryRenderedFeatures(e.point, { layers: ['tl-rijken-vlak'] }).length) { popup.remove(); popup = null; } });
+    map.on('click', e => { if (popup && !map.queryRenderedFeatures(e.point, { layers: ['tl-rijken-vlak'] }).length) sluitPopup(); });
     map.on('click', 'tl-rijken-vlak', e => {
       if (e.originalEvent.gestopt) return;
       const p = e.features[0].properties;
       if (p.idx >= 0) return kies(p.idx);
-      if (popup) popup.remove();                           // gebied zonder eigen kaart: naam en moment
-      popup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, className: 'tl-popup' }).setLngLat(e.lngLat)
-        .setHTML(`<b>${esc(p.nl || p.n)}</b><small>${p.vaag ? 'leefgebied, geen staat' : 'rond ' + esc(fmtJaar(p.jaar))} · nog geen eigen kaart</small>`).addTo(map);
+      toonPopup(e.lngLat, `<b>${esc(p.nl || p.n)}</b><small>${p.vaag ? 'leefgebied, geen staat' : 'rond ' + esc(fmtJaar(p.jaar))} · nog geen eigen kaart</small>`);   // gebied zonder eigen kaart: naam en moment
     });
+  }
+
+  /* ---------- niets over elkaar: wat er over de kaart heen staat, en wie daar plaats voor maakt ---------- */
+  const lagenEl = $('#lagen');
+  const vakVan = e => { const r = e.getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom }; };
+  function hindernissen(metPopup = true) {                 // de kop, de kaartlagen, het verhaal, de bronvermelding en een melding
+    const k = vakVan(el), lijst = [{ l: k.l, r: k.r, t: k.t - 9999, b: kopOnder() }];
+    if (!lagenEl.hidden) lijst.push(vakVan(lagenEl));
+    if (paneelOpen()) lijst.push(paneelVak());
+    for (const s of ['.maplibregl-ctrl-attrib', metPopup ? '.maplibregl-popup-content' : null]) { const e = s && el.querySelector(s); if (e) lijst.push(vakVan(e)); }
+    return lijst;
+  }
+  // Een speld die onder iets anders zou vallen (de kop, de legenda, het verhaal, een belangrijker speld) wijkt:
+  // het moment blijft dan als stip op de kaart staan. De volgorde van `markers` is de volgorde van belang.
+  let schiftT = null, speldKeus = null;                    // speldKeus: waaruit de spelden het laatst gekozen zijn
+  function schift() {
+    clearTimeout(schiftT); schiftT = null;
+    if (!map || T.stand !== 'kaart' || !markers.length) return;
+    const hind = hindernissen(), k = vakVan(el), staat = [];
+    markers.forEach(m => m.getElement().classList.remove('weg'));
+    const vakken = markers.map(m => vakVan(m.getElement()));   // eerst alles meten, dan pas wijzigen
+    markers.forEach((m, i) => {
+      const v = vakken[i], vrij = v.l >= k.l && v.r <= k.r && v.t >= k.t && v.b <= k.b && !hind.some(h => raakt(v, h, 2)) && !staat.some(h => raakt(v, h, 1));
+      if (vrij) staat.push(v);
+      m.getElement().classList.toggle('weg', !vrij);
+    });
+  }
+  const sluitPopup = () => { if (popup) { popup.remove(); popup = null; schift(); } };
+  // de melding komt op een vrije plek: boven het punt, en anders eronder of ernaast
+  function toonPopup(plek, html) {
+    if (popup) popup.remove();
+    const hind = hindernissen(false), k = vakVan(el);
+    const maak = anchor => new maplibregl.Popup({ closeButton: false, closeOnClick: false, className: 'tl-popup', anchor }).setLngLat(plek).setHTML(html).addTo(map);
+    const past = q => { const v = vakVan(q.getElement().querySelector('.maplibregl-popup-content')); return v.l >= k.l && v.r <= k.r && v.t >= k.t && v.b <= k.b && !hind.some(h => raakt(v, h, 2)); };
+    popup = null;
+    for (const anchor of ['bottom', 'top', 'left', 'right', 'top-left', 'top-right', 'bottom-left', 'bottom-right']) { const q = maak(anchor); if (past(q)) { popup = q; break; } q.remove(); }
+    if (!popup) popup = maak();
+    schift();
   }
 
   /* ---------- gegevens ophalen ---------- */
@@ -243,15 +282,16 @@ export function maakKaart(D) {
       }) });
       map.getSource('tl-bogen').setData({ type: 'FeatureCollection', features: gk && gk.bol ? D.buren(gk).filter(o => o.bol && actief(o) && (o.bol[0] !== gk.bol[0] || o.bol[1] !== gk.bol[1]))
         .map(o => ({ type: 'Feature', properties: { idx: o.idx }, geometry: { type: 'LineString', coordinates: boog(gk.bol, o.bol) } })) : [] });
-      spelden(zicht.filter(k => k.bol), vk, gk);
+      speldKeus = [zicht.filter(k => k.bol), vk, gk]; spelden(...speldKeus); schift();
     }
     meldStatus();
   }
 
   // de belangrijkste kaarten als speld; de gekozen kaart en zijn verbindingen eerst
   function spelden(zicht, vk, gk) {
-    const buren = gk ? new Set(D.buren(gk)) : new Set(), um = U(vk.midden);
-    const kies = zicht.map(k => ({ k, s: k === gk ? -10 : buren.has(k) ? -5 : (k.anker ? 0 : 1) + (k.pers ? 1 : 0) + (vk.overzicht ? 0 : Math.min(1, Math.abs(U(k.jaar) - um) * 4)) }))
+    const buren = gk ? new Set(D.buren(gk)) : new Set(), um = U(vk.midden), b = map.getBounds(), w = b.getWest(), o = b.getEast();
+    const inBeeld = k => k.bol[0] >= b.getSouth() && k.bol[0] <= b.getNorth() && (o - w >= 360 || ((k.bol[1] - w) % 360 + 360) % 360 <= o - w);   // wat de kaart nu toont gaat voor
+    const kies = zicht.map(k => ({ k, s: k === gk ? -10 : buren.has(k) ? -5 : (k.anker ? 0 : 1) + (k.pers ? 1 : 0) + (vk.overzicht ? 0 : Math.min(1, Math.abs(U(k.jaar) - um) * 4)) + (inBeeld(k) ? 0 : 3) }))
       .sort((a, b) => a.s - b.s).slice(0, 60).map(x => x.k);
     const sleutel = kies.map(k => k.idx).join(',') + '|' + (gk ? gk.idx : '') + '|' + (T.laag === 'rijken');
     if (sleutel === markSleutel) return;
@@ -264,7 +304,7 @@ export function maakKaart(D) {
       b.style.setProperty('--k', k.era.kleur); b.dataset.n = `${k.titel} · ${k.wanneer}`; b.textContent = k.icoon;
       b.addEventListener('click', e => { e.stopPropagation(); zet({ gekozen: k }, 'kaart'); });
       const plek = Math.round(k.bol[0] * 2) + ',' + Math.round(k.bol[1] * 2), n = bezet.get(plek) || 0; bezet.set(plek, n + 1);
-      const hoek = n * 2.4, straal = n ? 16 + 5 * n : 0;        // kaarten op dezelfde plek waaieren uit
+      const hoek = n * 2.4, straal = n ? 26 + 8 * n : 0;        // kaarten op dezelfde plek waaieren uit, zonder elkaar te raken
       markers.push(new maplibregl.Marker({ element: b, offset: [Math.cos(hoek) * straal, Math.sin(hoek) * straal] }).setLngLat([k.bol[1], k.bol[0]]).addTo(map));
     }
   }
@@ -278,7 +318,11 @@ export function maakKaart(D) {
   // naar de plek van de gekozen kaart
   function kijkNaar(k) {
     if (!map || !k) return;
-    const rechts = document.body.classList.contains('metpaneel') && el.clientWidth > 900 ? 430 : 0, opvul = { top: 70, bottom: 30, left: 40, right: 40 + rechts };
+    // de plek komt in het vrije deel van de kaart: onder de kop, boven de kaartlagen en naast (of boven) het verhaal
+    const kv = vakVan(el), p = paneelOpen() || T.gekozen || T.reis ? paneelVak() : null, boven = kopOnder() - kv.t;
+    const onder = Math.max(lagenEl.hidden ? 0 : kv.b - lagenEl.getBoundingClientRect().top, p && !p.zij ? kv.b - p.t : 0);
+    const lucht = Math.max(4, Math.min(26, (kv.b - kv.t - boven - onder - 60) / 4));   // op een lage kaart blijft er weinig over: dan precies in het midden
+    const opvul = { top: boven + lucht, bottom: onder + lucht, left: 40, right: 40 + (p && p.zij ? Math.max(0, kv.r - p.l) : 0) };
     if (k.route) { const b = new maplibregl.LngLatBounds(); let lon = k.route.punten[0][1]; k.route.punten.forEach((p, i) => { if (i) lon += ((p[1] - k.route.punten[i - 1][1]) % 360 + 540) % 360 - 180; b.extend([lon, p[0]]); }); map.fitBounds(b, { padding: opvul, duration: 900, maxZoom: 6 }); }
     else if (k.bol) map.easeTo({ center: [k.bol[1], k.bol[0]], zoom: Math.max(map.getZoom(), k.gebied.length ? 2.6 : 3.4), padding: opvul, duration: 900 });
   }
@@ -288,9 +332,10 @@ export function maakKaart(D) {
     if (!map) { haalBibliotheek().then(() => { if (!map) begin(); }).catch(e => console.warn('Kaart: bibliotheek niet geladen', e)); return; }
     if ('stand' in w) requestAnimationFrame(() => { map.resize(); meldGebied(); if (T.gekozen) kijkNaar(T.gekozen); });
     if ('nu' in w && klaar) ondergrond();
-    if ('gekozen' in w) { if (popup) popup.remove(); if (bron !== 'kaart' || (T.gekozen && (T.gekozen.route || T.gekozen.gebied.length))) kijkNaar(T.gekozen); }
-    if ('venster' in w) plan(); else if (!('gebied' in w)) werkBij();
+    if ('gekozen' in w) { if (popup) sluitPopup(); if (bron !== 'kaart' || (T.gekozen && (T.gekozen.route || T.gekozen.gebied.length))) kijkNaar(T.gekozen); }
+    if ('venster' in w) plan(); else if (!('gebied' in w)) { werkBij(); requestAnimationFrame(schift); }   // daarna: het verhaal of de legenda kan veranderd zijn
   });
+  new ResizeObserver(schift).observe(lagenEl);
   new ResizeObserver(() => { if (map && T.stand === 'kaart') map.resize(); }).observe(el);
 
   return { opStatus: fn => { statusMelder = fn; }, get map() { return map; } };

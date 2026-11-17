@@ -1,12 +1,12 @@
 /* Tijdlijn: de kaarten langs een logaritmische tijdas. Dit is ook de tijdregelaar voor de kaart en de aarde:
    wat hier in beeld is (T.venster) bepaalt wat de andere weergaven tonen. */
-import { T, zet, op, actief, U, jaarVan, NU, $, esc, md, beeldPad, fmtJaar, fmtGeleden, fmtMoment, fmtBev } from './kern.js';
+import { T, zet, op, actief, U, jaarVan, NU, $, esc, md, beeldPad, fmtJaar, fmtGeleden, fmtMoment, fmtBev, paneelVak, paneelOpen, kopOnder, raakt } from './kern.js';
 
-const KAART_H = 60, RIJ = 76, EERSTE = 36;                // kaartmaten voor de indeling
+const KAART_H = 60, RIJ = 76, EERSTE = 36, RUIM = 6;      // kaartmaten voor de indeling; RUIM = lucht rond wat er al staat
 const klein = u => u.replace(/\/\d+px-/, '/120px-');       // kleine versie van een Wikipedia-beeld
 
 export function maakTijdlijn(D) {
-  const stage = $('#stage'), erasEl = $('#eras'), evsEl = $('#evs'), ticksEl = $('#ticks'), hero = $('#hero'), bogenEl = $('#gBogen');
+  const stage = $('#stage'), erasEl = $('#eras'), evsEl = $('#evs'), ticksEl = $('#ticks'), hero = $('#hero'), bogenEl = $('#gBogen'), tellerEl = $('#teller'), hintEl = $('#hint');
   const tijdvakken = D.tijdvakken, alle = D.kaarten;
   const UMIN = U(Math.min(tijdvakken[0].van, alle[0].jaar)), UMAX = U(NU);
   const B0 = UMIN - 0.5, B1 = UMAX + 0.3;                  // vaste schaal van de balk onderin
@@ -15,13 +15,18 @@ export function maakTijdlijn(D) {
   let W = 0, H = 0, asY = 0, sMin = 1, sMax = 1, vuil = true, anim = null, heroSleutel = null, vensterSleutel = '', gesleept = false;
   let gi = 0, tikHtml = '', asGezet = -1, eraGezet = '', vorigeGekozen = null, sterT = 0;
   try { gi = Math.max(0, D.grafieken.findIndex(g => g.id === localStorage.getItem('grafiek'))); } catch (e) { }
+  // Wat er over de tijdlijn heen staat (kop, titel, teller, hint, verhaal): kaartjes ontwijken die vakken.
+  // Gemeten bij veranderingen (grootte, stand, andere titel, verhaal open of dicht), niet per beeldje.
+  let hind = [], hindVuil = true, tellerMaat = '', pan = { l: 0, t: 0, r: 0, b: 0, zij: false };
 
   const X = jaar => (U(jaar) - v.o) * v.s;
-  const klemS = s => Math.min(sMax, Math.max(sMin * (T.reis && W > 900 ? (W - 430) / W : 1), s));   // op reis past de hele tijd naast het paneel
-  const metPaneel = () => !!(T.gekozen || T.reis) && W > 900;   // het verhaal staat rechts: het midden schuift naar links
-  const klem = () => { v.s = klemS(v.s); v.o = Math.min(U1 - (W - (metPaneel() ? 430 : 0)) / v.s, Math.max(U0, v.o)); };   // met het paneel open mag het eind van de tijd ernaast staan
-  const focusX = () => metPaneel() ? (W - 430) / 2 : W / 2;
-  const vakS = t => klemS((metPaneel() ? W - 430 : W) * 0.8 / (U(t.tot) - U(t.van)));
+  const zij = () => pan.zij ? W - pan.l + 14 : 0;           // de breedte die het verhaal rechts inneemt (0: het is een blad onderin)
+  const klemS = s => Math.min(sMax, Math.max(sMin * (T.reis && pan.zij ? (W - zij()) / W : 1), s));   // op reis past de hele tijd naast het paneel
+  const metPaneel = () => !!(T.gekozen || T.reis) && pan.zij;   // het verhaal staat rechts: het midden schuift naar links
+  const vrijB = () => metPaneel() ? W - zij() : W;          // de breedte naast het verhaal
+  const klem = () => { v.s = klemS(v.s); v.o = Math.min(U1 - vrijB() / v.s, Math.max(U0, v.o)); };   // met het paneel open mag het eind van de tijd ernaast staan
+  const focusX = () => vrijB() / 2;
+  const vakS = t => klemS(vrijB() * 0.8 / (U(t.tot) - U(t.van)));
   const overzicht = () => v.s < sMin * 1.2;
 
   function vlieg(cU, s, fx = focusX(), ms = 1200, lineair = false) {
@@ -33,7 +38,7 @@ export function maakTijdlijn(D) {
   const naarTijdvak = t => vlieg((U(t.van) + U(t.tot)) / 2, vakS(t));
   const naarOverzicht = () => vlieg((U0 + U1) / 2, sMin, W / 2);
   // een stuk van de tijd passend in beeld, naast het paneel als dat open is (voor de reis van een gids)
-  const naarBereik = (j0, j1) => { const vrij = metPaneel() ? W - 430 : W, a = U(j0), b = U(Math.min(NU, j1)); vlieg((a + b) / 2, (vrij - 300) / Math.max(1e-9, b - a), vrij / 2); };
+  const naarBereik = (j0, j1) => { const vrij = vrijB(), a = U(j0), b = U(Math.min(NU, j1)); vlieg((a + b) / 2, Math.max(vrij * 0.4, vrij - 300) / Math.max(1e-9, b - a), vrij / 2); };
 
   /* ---------- opbouw ---------- */
   tijdvakken.forEach(t => {
@@ -87,17 +92,38 @@ export function maakTijdlijn(D) {
 
   const inGebied = k => { const g = T.gebied; if (!g || !k.bol) return true; const lon = k.bol[1]; return k.bol[0] >= g[1] && k.bol[0] <= g[3] && (g[0] <= g[2] ? lon >= g[0] && lon <= g[2] : lon >= g[0] || lon <= g[2]); };
 
+  function meetHind() {
+    hindVuil = false;
+    const s = stage.getBoundingClientRect(), lijst = [];
+    const vak = (l, t, w, h) => { if (w > 0 && h > 0) lijst.push({ l, t, r: l + w, b: t + h }); };
+    vak(0, -9999, W, 9999 + kopOnder() - s.top);            // de kop ligt over de bovenrand
+    if (hero.offsetWidth) { let w = 0; for (const c of hero.children) w = Math.max(w, c.offsetLeft + c.offsetWidth); vak(hero.offsetLeft, hero.offsetTop, w, hero.offsetHeight); }
+    if (tellerEl.offsetWidth) vak(tellerEl.offsetLeft, tellerEl.offsetTop, Math.ceil(tellerEl.offsetWidth / 40) * 40, tellerEl.offsetHeight);   // ruim gemeten: het getal verandert onderweg
+    if (hintEl.offsetWidth && !hintEl.classList.contains('weg')) vak(hintEl.offsetLeft, hintEl.offsetTop, hintEl.offsetWidth, hintEl.offsetHeight);
+    if (paneelOpen()) vak(pan.l - s.left, pan.t - s.top, pan.r - pan.l, pan.b - pan.t);
+    hind = lijst;
+    // de as: midden in de strook, iets lager in de volle tijdlijn. Is de strook te laag voor twee rijen, dan onderaan;
+    // staat het verhaal als blad onderin, dan erboven, zodat de gekozen kaart vrij blijft.
+    const strook = T.stand !== 'tijdlijn', blad = pan.t - s.top - 34;
+    let y = strook ? (H < 200 ? H - 30 : H * 0.5) : H * (W < 700 ? 0.46 : H < 420 ? 0.66 : 0.56);
+    if (!pan.zij && paneelOpen() && blad > H * 0.25) y = Math.min(y, blad);
+    asY = Math.round(y);
+  }
+  const hintWeg = () => { if (!hintEl.classList.contains('weg')) { hintEl.classList.add('weg'); hindVuil = vuil = true; } };
+
   function indeel() {
-    const strook = T.stand !== 'tijdlijn', top = strook ? 4 : W < 700 ? 150 : heroSleutel === 'alles' && D.gidsen.length ? 244 : 190;   // onder de titel, en onder de gidsen als die er staan
-    const nBoven = Math.max(1, Math.floor((asY - top - EERSTE - KAART_H) / RIJ) + 1);
-    const nOnder = Math.max(1, Math.floor((H - asY - (strook ? 6 : 44) - EERSTE - KAART_H) / RIJ) + 1);
+    const strook = T.stand !== 'tijdlijn';
+    const nBoven = Math.max(0, Math.floor((asY - 4 - EERSTE - KAART_H) / RIJ) + 1);
+    const nOnder = Math.max(0, Math.floor((H - asY - (strook ? 6 : 16) - EERSTE - KAART_H) / RIJ) + 1);
     const banen = {}, rustig = overzicht() && !T.tags.size && !T.gebied && !T.reis;      // in het overzicht alleen ankerpunten als kaart
-    const plaats = k => {
-      const x = k.x, half = (k.anker ? 200 : 172) / 2 + 7, eerstOnder = k.idx % 2 === 1;
+    const plaats = k => {                                    // een vrije baan, of geen: dan blijft het een stip
+      const x = k.x, hb = (k.anker ? 200 : 172) / 2, half = hb + 7, eerstOnder = k.idx % 2 === 1, vk = { l: x - hb, r: x + hb, t: 0, b: 0 };
       for (let n = 0; n < Math.max(nBoven, nOnder); n++) for (const onder of [eerstOnder, !eerstOnder]) {
         if (n >= (onder ? nOnder : nBoven)) continue;
         const id = (onder ? 'o' : 'b') + n, bezet = banen[id] || (banen[id] = []);
         if (bezet.some(([a, b]) => x - half < b && x + half > a)) continue;
+        vk.t = onder ? asY + EERSTE + n * RIJ : asY - EERSTE - n * RIJ - KAART_H; vk.b = vk.t + KAART_H;
+        if (hind.some(h => raakt(vk, h, RUIM))) continue;     // daar staat al iets: de titel, de teller, de hint of het verhaal
         bezet.push([x - half, x + half]); k.baan = { onder, k: n }; return;
       }
     };
@@ -112,6 +138,21 @@ export function maakTijdlijn(D) {
   }
 
   function teken() {
+    // welk tijdvak staat in het midden? De titel hoort daarbij, en de indeling houdt er rekening mee.
+    const jm = Math.min(NU, jaarVan(v.o + focusX() / v.s));
+    const vak = tijdvakken.find(t => jm >= t.van && jm < t.tot) || (jm < tijdvakken[0].van ? tijdvakken[0] : tijdvakken[tijdvakken.length - 1]);
+    const R = T.reis, sleutel = R ? 'reis:' + R.id : overzicht() ? 'alles' : vak.titel;
+    if (sleutel !== heroSleutel) {
+      heroSleutel = sleutel;
+      hero.innerHTML = R ? `<div class="h-oog" style="color:${esc(R.kleur)}">Op reis met ${esc(R.naam)}, ${esc(R.rol)}</div><h1>${esc(R.icoon)} ${esc(R.reis)}</h1><p>${esc(R.belofte)}</p>`
+        : sleutel === 'alles'
+        ? `<div class="h-oog">${esc(D.site.ondertitel)}</div><h1>${esc(D.site.titel)}</h1>${md(D.site.intro)}` + (D.gidsen.length ? `<div class="h-gidsen"><span>Of reis mee met een gids</span>${D.gidsen.map(g =>
+            `<button data-gids="${esc(g.id)}" style="--k:${esc(g.kleur)}" title="${esc(g.naam)}, ${esc(g.rol)}: ${esc(g.reis)}"><i>${esc(g.icoon)}</i>${esc(g.naam)}</button>`).join('')}</div>` : '')
+        : `<div class="h-oog">${esc(vak.vanTxt)} – ${esc(vak.totTxt)} · ${vak.kaarten.length} kaarten</div><h1>${esc(vak.icoon)} ${esc(vak.titel)}</h1>${md(vak.intro, D.zoek)}`;
+      hero.style.animation = 'none'; void hero.offsetWidth; hero.style.animation = '';
+      hindVuil = true;
+    }
+    if (hindVuil) meetHind();
     if (asY !== asGezet) { asGezet = asY; stage.style.setProperty('--as', asY + 'px'); }
     for (const t of tijdvakken) {
       const x0 = X(t.van), w = X(t.tot) - x0 - 2;
@@ -149,19 +190,6 @@ export function maakTijdlijn(D) {
     tekenStippen(buren);
     tikken();
 
-    // welk tijdvak staat in het midden?
-    const jm = Math.min(NU, jaarVan(v.o + focusX() / v.s));
-    const vak = tijdvakken.find(t => jm >= t.van && jm < t.tot) || (jm < tijdvakken[0].van ? tijdvakken[0] : tijdvakken[tijdvakken.length - 1]);
-    const R = T.reis, sleutel = R ? 'reis:' + R.id : overzicht() ? 'alles' : vak.titel;
-    if (sleutel !== heroSleutel) {
-      heroSleutel = sleutel;
-      hero.innerHTML = R ? `<div class="h-oog" style="color:${esc(R.kleur)}">Op reis met ${esc(R.naam)}, ${esc(R.rol)}</div><h1>${esc(R.icoon)} ${esc(R.reis)}</h1><p>${esc(R.belofte)}</p>`
-        : sleutel === 'alles'
-        ? `<div class="h-oog">${esc(D.site.ondertitel)}</div><h1>${esc(D.site.titel)}</h1>${md(D.site.intro)}` + (D.gidsen.length ? `<div class="h-gidsen"><span>Of reis mee met een gids</span>${D.gidsen.map(g =>
-            `<button data-gids="${esc(g.id)}" style="--k:${esc(g.kleur)}" title="${esc(g.naam)}, ${esc(g.rol)}: ${esc(g.reis)}"><i>${esc(g.icoon)}</i>${esc(g.naam)}</button>`).join('')}</div>` : '')
-        : `<div class="h-oog">${esc(vak.vanTxt)} – ${esc(vak.totTxt)} · ${vak.kaarten.length} kaarten</div><h1>${esc(vak.icoon)} ${esc(vak.titel)}</h1>${md(vak.intro, D.zoek)}`;
-      hero.style.animation = 'none'; void hero.offsetWidth; hero.style.animation = '';
-    }
     if (vak.kleur !== eraGezet) { eraGezet = vak.kleur; document.documentElement.style.setProperty('--era', vak.kleur); }
 
     // levensduur van de gekozen kaart
@@ -203,7 +231,7 @@ export function maakTijdlijn(D) {
       const inhoud = jt >= P[0].jaar ? '≈ ' + fmtWaarde(G, waardeOp(G, jt)) : G.soort === 'bevolking' ? 'minder dan ' + fmtBev(P[0].n) : 'geen gegevens zo ver terug';
       const html = `${esc(G.titel)} ${moment === 'nu' || NU - jt > 15000 ? moment : 'rond ' + moment}<br><b>${inhoud}</b>` + (D.grafieken.length > 1
         ? `<small>${D.grafieken.map((x, i) => i === gi ? '●' : '○').join('')} klik voor een andere grafiek</small>` : '');
-      const tl = $('#teller'); if (tl.dataset.h !== html) { tl.dataset.h = html; tl.innerHTML = html; }
+      if (tellerEl.dataset.h !== html) { tellerEl.dataset.h = html; tellerEl.innerHTML = html; }
     }
 
     const mv = $('#miniVenster'), mw = $('#mini').clientWidth - 24;
@@ -274,7 +302,7 @@ export function maakTijdlijn(D) {
     const pasend = W === 0 || overzicht(), midden = W ? v.o + W / 2 / v.s : 0, oudeS = v.s / (sMin || 1);
     W = stage.clientWidth; H = stage.clientHeight;
     if (!W || !H) return;
-    asY = Math.round(H * (T.stand !== 'tijdlijn' ? 0.5 : W < 700 ? 0.46 : 0.56));
+    pan = paneelVak(); hindVuil = true;
     const rand = Math.min(120, W * 0.21);                    // ruimte links en rechts, zodat randkaarten passen
     sMin = (W - 2 * rand) / (UMAX - UMIN); U0 = UMIN - rand / sMin; U1 = UMAX + rand / sMin; sMax = sMin * 400;
     if (pasend) { v.s = sMin; v.o = U0; } else { v.s = klemS(oudeS * sMin); v.o = midden - W / 2 / v.s; }   // zelfde moment in het midden houden
@@ -306,13 +334,13 @@ export function maakTijdlijn(D) {
       const k = vorigeGekozen = T.gekozen;
       if (k) {
         k.el.classList.add('gekozen');
-        const x = X(k.jaar), inBeeld = !overzicht() && x > 90 && x < (metPaneel() ? W - 520 : W - 90);
+        const x = X(k.jaar), inBeeld = !overzicht() && x > 90 && x < vrijB() - 90;
         if (!(bron === 'kaart' && inBeeld)) vlieg(U(k.jaar), Math.max(v.s, vakS(k.era)));   // vanaf de kaart gekozen en al in beeld: laat de tijd staan
-        $('#hint').classList.add('weg');
       }
     }
+    if (T.gekozen || T.reis) hintWeg();
     if ('stand' in w) requestAnimationFrame(meet);
-    if (!('venster' in w)) vuil = true;
+    if (!('venster' in w)) vuil = hindVuil = true;          // het verhaal kan open of dicht zijn gegaan, de titel anders
   });
 
   /* ---------- bediening ---------- */
@@ -335,7 +363,7 @@ export function maakTijdlijn(D) {
     wijzers.set(e.pointerId, e);
     if (wijzers.size === 1 && sleep) {
       const dx = e.clientX - sleep.x;
-      if (!sleep.bezig && Math.abs(dx) > 4) { sleep.bezig = true; stage.dispatchEvent(new CustomEvent('gebruiker')); stage.setPointerCapture(e.pointerId); stage.classList.add('sleept'); $('#hint').classList.add('weg'); }
+      if (!sleep.bezig && Math.abs(dx) > 4) { sleep.bezig = true; stage.dispatchEvent(new CustomEvent('gebruiker')); stage.setPointerCapture(e.pointerId); stage.classList.add('sleept'); hintWeg(); }
       if (sleep.bezig) { v.o = sleep.o - dx / v.s; klem(); vuil = true; }
     } else if (wijzers.size === 2) {
       const [a, b] = [...wijzers.values()], d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
@@ -346,7 +374,7 @@ export function maakTijdlijn(D) {
   const los = e => { wijzers.delete(e.pointerId); if (sleep && sleep.bezig) { gesleept = true; setTimeout(() => gesleept = false, 60); } sleep = null; knijp = 0; stage.classList.remove('sleept'); };
   stage.addEventListener('pointerup', los); stage.addEventListener('pointercancel', los);
   stage.addEventListener('wheel', e => {
-    e.preventDefault(); stop(); stage.dispatchEvent(new CustomEvent('gebruiker')); $('#hint').classList.add('weg');
+    e.preventDefault(); stop(); stage.dispatchEvent(new CustomEvent('gebruiker')); hintWeg();
     if (e.ctrlKey || Math.abs(e.deltaY) >= Math.abs(e.deltaX)) zoomOm(e.clientX - stage.getBoundingClientRect().left, Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0018)));
     else { v.o += e.deltaX / v.s; klem(); vuil = true; }
   }, { passive: false });
@@ -365,7 +393,10 @@ export function maakTijdlijn(D) {
   meet();
   requestAnimationFrame(frame);
   requestAnimationFrame(() => stage.classList.add('klaar'));
-  setTimeout(() => $('#hint').classList.add('weg'), 9000);
+  setTimeout(hintWeg, 9000);
+  // titel of teller van maat veranderd (andere tekst, ander lettertype): opnieuw meten
+  new ResizeObserver(() => { vuil = hindVuil = true; }).observe(hero);
+  new ResizeObserver(r => { const m = Math.ceil(r[0].contentRect.width / 40) + '|' + Math.round(r[0].contentRect.height); if (m !== tellerMaat) { tellerMaat = m; vuil = hindVuil = true; } }).observe(tellerEl);
 
   return {
     naarTijdvak, naarOverzicht, naarBereik, stop,

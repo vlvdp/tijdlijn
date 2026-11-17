@@ -38,7 +38,7 @@ const LAGEN = { kaart: ['rijken', 'landgebruik', 'bevolking', 'wegen'], aarde: [
     const legenda = !L ? '' : L.soort === 'vlakken' ? '<span>Elke kleur is een rijk of staat. Klik op een gebied voor het verhaal.</span>'
       : (L.legenda || L.stappen.map(s => ({ kleur: s.kleur, label: s.titel }))).map(x => `<span><i style="background:${esc(x.kleur)}"></i>${esc(x.label)}</span>`).join('');
     balk.innerHTML = `<div class="l-rij"><button data-l="" class="${T.laag ? '' : 'aan'}">Geen laag</button>${rij.map(l => `<button data-l="${l.id}" class="${l.id === T.laag ? 'aan' : ''}">${esc(l.titel)}</button>`).join('')}
-        ${T.stand === 'kaart' ? `<button data-nu class="schakel ${T.nu ? 'aan' : ''}" title="Wegen, steden, grenzen en namen van vandaag">Wereld van nu</button>` : `<button data-speel class="schakel">▶ Speel af vanaf 540 miljoen jaar geleden</button>`}</div>
+        ${T.stand === 'kaart' ? `<button data-nu class="schakel ${T.nu ? 'aan' : ''}" title="Wegen, steden, grenzen en namen van vandaag">Wereld van nu</button>` : `<button data-speel class="schakel">▶ Speel af<span> vanaf 540 miljoen jaar geleden</span></button>`}</div>
       ${legenda ? `<div class="l-legenda">${legenda}</div>` : ''}<div class="l-status">${esc(status)}</div>
       ${L ? `<details class="l-bron"><summary>Over deze laag</summary>${esc(L.toelichting || '')} Bron: ${esc(L.bron || '')}</details>` : ''}`;
   }
@@ -48,6 +48,8 @@ const LAGEN = { kaart: ['rijken', 'landgebruik', 'bevolking', 'wegen'], aarde: [
     else if ('speel' in b.dataset) { if (tijdlijn.loopt()) tijdlijn.stop(); else { zet({ gekozen: null }, 'lagen'); tijdlijn.speelAf(-540e6, D.NU, 55000); } }
     else zet({ laag: b.dataset.l }, 'lagen');
   });
+  // de aarde houdt onderin ruimte vrij voor deze balk: zijn hoogte doorgeven als hij verandert
+  new ResizeObserver(() => { if (!balk.hidden) $('#boven').style.setProperty('--lagen-h', balk.offsetHeight + 'px'); }).observe(balk);
   const zetStatus = t => { if (t !== status) { status = t; const s = balk.querySelector('.l-status'); if (s) s.textContent = t; } };
   kaart.opStatus(t => { if (T.stand === 'kaart') zetStatus(t); });
   aarde.opStatus(t => { if (T.stand === 'aarde') zetStatus(t); });
