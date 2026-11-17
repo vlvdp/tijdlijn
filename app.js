@@ -77,7 +77,7 @@
       if (isNaN(jaar)) { console.warn(`${bestand}: "${titel}" heeft geen leesbaar 'wanneer'`); return; }
       era.events.push({
         titel, jaar, eind, wanneer: m.wanneer, plaats: m.plaats || '', icoon: m.icoon || '•',
-        anker: /^(ja|true|x)$/i.test(m.anker || ''), beeld: m.beeld || '',
+        anker: /^(ja|true|x)$/i.test(m.anker || ''), beeld: m.beeld || '', geenBeeld: /^geen$/i.test(m.beeld || ''),
         punten: m.punten || '', kleur: m.kleur || '', kaartTitel: m.kaart || '',
         bol: m.bol ? m.bol.split(',').map(x => parseFloat(x.replace('−', '-'))) : null,
         tags: (m.tags || m.thema || '').toLowerCase().split(',').map(t => t.trim()).filter(Boolean), bron: m.bron || '',
@@ -220,7 +220,10 @@
   try {
     const r = await fetch('content/beelden.json', { cache: 'no-store' });
     const beelden = r.ok ? await r.json() : {};
-    alle.forEach(e => { const b = beelden[e.titel]; if (b) { e.wiki = b.wiki; if (!e.beeld) e.beeld = b.beeld; } });
+    alle.forEach(e => {                                   // `- beeld: geen` in de Markdown houdt een verkeerde treffer tegen
+      if (e.geenBeeld) { e.beeld = ''; return; }
+      const b = beelden[e.titel]; if (b) { e.wiki = b.wiki; if (!e.beeld) e.beeld = b.beeld; }
+    });
   } catch (e) { /* geen beelden: emoji volstaan */ }
   const klein = u => u.replace(/\/\d+px-/, '/120px-');                // kleine versie voor op de kaart
   const slug = t => plat(t).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

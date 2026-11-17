@@ -17,7 +17,7 @@ def norm(s):
     return re.sub(r'[^a-z0-9]+', ' ', ''.join(c for c in s if unicodedata.category(c) != 'Mn')).strip()
 
 kaarten = []
-for f in sorted(glob.glob('content/0*.md') + glob.glob('content/personen/*.md') + glob.glob('content/themas/*.md')):
+for f in sorted(glob.glob('content/0*.md') + glob.glob('content/personen/*.md') + glob.glob('content/themas/*.md') + glob.glob('content/regio/*.md')):
     for blok in re.split(r'^## ', open(f, encoding='utf-8').read(), flags=re.M)[1:]:
         titel = blok.split('\n')[0].strip()
         w = re.search(r'^- wanneer: (.+)$', blok, re.M)

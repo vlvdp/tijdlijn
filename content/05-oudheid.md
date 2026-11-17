@@ -43,6 +43,7 @@ Hij sterft op zijn 32e en zijn rijk valt uiteen, maar de Griekse taal en cultuur
 
 ## China wordt één rijk
 - wanneer: 221 v.Chr.
+- beeld: geen
 - tags: rijken
 - plaats: China
 - icoon: 🐉

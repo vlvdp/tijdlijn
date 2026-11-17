@@ -15,7 +15,7 @@ mkdirSync(UIT, { recursive: true });
 const POORT = 9300 + Math.floor(Math.random() * 500);
 const wacht = ms => new Promise(r => setTimeout(r, ms));
 
-const chrome = spawn(CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', `--remote-debugging-port=${POORT}`,
+const chrome = spawn(CHROME, ['--headless=new', '--enable-unsafe-swiftshader', '--hide-scrollbars', `--remote-debugging-port=${POORT}`,
   `--user-data-dir=${mkdtempSync(join(tmpdir(), 'chr-'))}`, '--window-size=1440,860', 'about:blank'], { stdio: 'ignore' });
 
 let ws, nr = 0;
@@ -157,57 +157,73 @@ try {
   });
 
   console.log('Wereldkaart');
-  await test('knop Kaart opent de platte kaart met spelden', async () => {
-    await klikOp('#kaartknop'); await wacht(2500);
+  const kaartKlaar = async () => { for (let i = 0; i < 60; i++) { if (await js(`!!(window.Kaart && Kaart.map && Kaart.map.getLayer && Kaart.map.getLayer('tl-plaats') && Kaart.map.loaded())`).catch(() => false)) return; await wacht(250); } throw new Error('kaart laadt niet'); };
+  const spelden = () => js(`document.querySelectorAll('.b-map .speld').length`);
+  const beeld = () => js(`JSON.stringify([Kaart.map.getCenter().lng.toFixed(2), Kaart.map.getCenter().lat.toFixed(2), Kaart.map.getZoom().toFixed(2)])`);
+  await test('knop Kaart opent de OpenStreetMap-kaart met spelden', async () => {
+    await klikOp('#kaartknop'); await wacht(1500);
     eis(await js(`document.querySelector('#bol').classList.contains('groot')`), 'ging niet open');
     eis(await js(`document.querySelector('#bol').classList.contains('plat')`), 'niet in platte stand');
-    const n = await js(`[...document.querySelectorAll('.speld')].filter(s => s.style.display !== 'none').length`); eis(n > 0, 'geen spelden'); return n + ' spelden';
+    await kaartKlaar(); await wacht(1500);
+    const n = await spelden(); eis(n > 0, 'geen spelden');
+    const lagen = await js(`Kaart.map.getStyle().layers.length`); return `${n} spelden, ${lagen} kaartlagen`;
+  });
+  await test('ondergrond toont standaard geen steden en wegen van nu', async () => {
+    const zicht = await js(`Kaart.map.getStyle().layers.filter(l => ['place', 'transportation', 'boundary'].includes(l['source-layer']) && Kaart.map.getLayoutProperty(l.id, 'visibility') !== 'none').length`);
+    eis(zicht === 0, zicht + ' moderne lagen zichtbaar');
   });
   await test('tijdbalk aanklikken verandert het moment', async () => {
     const a = await js(`document.querySelector('.b-tijd').textContent`);
-    const m = await midden('.b-tijdlijn'); await klik(m[0] + m[2] * 0.22, m[1]); await wacht(2500);
+    const m = await midden('.b-tijdlijn'); await klik(m[0] + m[2] * 0.22, m[1]); await wacht(3000);
     const b = await js(`document.querySelector('.b-tijd').textContent`); eis(a !== b, 'bleef ' + a); return a + ' → ' + b;
   });
   await test('speld aanklikken opent het verhaal', async () => {
-    const p = await js(`(() => { const s = [...document.querySelectorAll('.speld')].find(s => s.style.display !== 'none'); const r = s.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })()`);
-    await klik(p[0], p[1]); await wacht(1500); const t = await paneelTitel(); eis(t, 'paneel bleef dicht'); return t;
+    const p = await js(`(() => { const s = [...document.querySelectorAll('.b-map .speld')].map(s => s.getBoundingClientRect()).find(r => r.left > 80 && r.left < 900 && r.top > 80 && r.top < 700); return s ? [s.left + s.width / 2, s.top + s.height / 2] : null; })()`);
+    eis(p, 'geen speld in beeld'); await klik(p[0], p[1]); await wacht(1500); const t = await paneelTitel(); eis(t, 'paneel bleef dicht'); return t;
   });
   await test('Esc sluit eerst het verhaal, niet de kaart', async () => {
     await toets('Escape', 'Escape', 27); await wacht(600);
     eis(!(await paneelTitel()), 'paneel bleef open'); eis(await js(`document.querySelector('#bol').classList.contains('groot')`), 'kaart ging ook dicht');
   });
-  const kaartHash = () => js(`(() => { const c = document.querySelector('.b-kaart'); const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let h = 0; for (let i = 0; i < d.length; i += 97) h = (h * 31 + d[i]) | 0; return h; })()`);
   await test('kaart slepen en zoomen verandert het beeld', async () => {
-    const m = await midden('.b-plat'); const a = await kaartHash();
-    await sleep(m[0], m[1], m[0] - 200, m[1] + 60); await wacht(300); const b = await kaartHash(); eis(a !== b, 'slepen deed niets');
-    for (let i = 0; i < 4; i++) { await wiel(m[0], m[1], -300); await wacht(60); } await wacht(300);
-    const c = await kaartHash(); eis(c !== b, 'zoomen deed niets');
+    const m = await midden('.b-plat'); const a = await beeld();
+    await sleep(m[0], m[1], m[0] - 200, m[1] + 60); await wacht(700); const b = await beeld(); eis(a !== b, 'slepen deed niets');
+    for (let i = 0; i < 3; i++) { await wiel(m[0], m[1], -300); await wacht(120); } await wacht(900);
+    const c = await beeld(); eis(c !== b, 'zoomen deed niets'); return b + ' → ' + c;
   });
-  await foto('kaart-pixel');
-  await test('stijlknop wisselt naar Game Boy en glad', async () => {
-    const a = await kaartHash(); await klikOp('.b-stijl'); await wacht(300); const b = await kaartHash(); await foto('kaart-gameboy');
-    await klikOp('.b-stijl'); await wacht(300); const c = await kaartHash(); await foto('kaart-glad'); await klikOp('.b-stijl'); await wacht(200);
-    eis(a !== b && b !== c, 'beeld veranderde niet');
+  await wacht(2500); await foto('kaart-osm');
+  await test('een gegevenslaag kiezen legt een kaartbeeld over de kaart en toont een legenda', async () => {
+    await js(`[...document.querySelectorAll('.b-lagen button')].find(b => /Begroeiing/.test(b.textContent)).click()`); await wacht(3500);
+    eis(await js(`Kaart.map.getPaintProperty('tl-raster', 'raster-opacity') > 0`), 'laag niet zichtbaar');
+    eis(await js(`document.querySelectorAll('.b-legenda span').length > 0`), 'geen legenda');
+    await foto('kaart-laag'); await klikOp('.b-lagen button:nth-child(1)'); await wacht(800);
+    eis(await js(`Kaart.map.getPaintProperty('tl-raster', 'raster-opacity') === 0`), 'laag bleef staan');
   });
-  await test('een kaartlaag kiezen verandert het beeld en toont een legenda', async () => {
-    const a = await kaartHash(); await klikOp('.b-lagen button:nth-child(2)'); await wacht(2500);
-    const b = await kaartHash(); eis(a !== b, 'beeld bleef gelijk'); eis(await js(`document.querySelectorAll('.b-legenda span').length > 0`), 'geen legenda');
-    await foto('kaart-laag'); await klikOp('.b-lagen button:nth-child(1)'); await wacht(500);
-  });
-  await test('laag Rijken en staten tekent grenzen', async () => {
-    for (let i = 0; i < 8; i++) await klikOp('.b-uit');
-    await wacht(300);
-    const a = await kaartHash(); await js(`[...document.querySelectorAll('.b-lagen button')].find(b => /Rijken/.test(b.textContent)).click()`); await wacht(2500);
-    const b = await kaartHash(); eis(a !== b, 'beeld bleef gelijk'); await foto('kaart-rijken');
+  await test('laag Rijken en staten tekent grenzen en namen', async () => {
+    for (let i = 0; i < 4; i++) { await klikOp('.b-uit'); await wacht(350); }
+    await js(`[...document.querySelectorAll('.b-lagen button')].find(b => /Rijken/.test(b.textContent)).click()`); await wacht(4000);
+    const n = await js(`Kaart.map.querySourceFeatures('tl-rijken').length`); eis(n > 5, 'geen rijken (' + n + ')');
+    eis(/Grenzen rond/.test(await js(`document.querySelector('.b-status').textContent`)), 'geen status');
     eis(!(await js(`/undefined/.test(document.querySelector('.b-legenda').textContent)`)), 'legenda toont undefined');
-    await klikOp('.b-lagen button:nth-child(1)'); await wacht(500);
+    await foto('kaart-rijken'); await klikOp('.b-lagen button:nth-child(1)'); await wacht(600); return n + ' vlakken';
   });
-  const tekstHash = () => js(`(() => { const c = document.querySelector('.b-tekstlaag'); const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 40) if (d[i]) n++; return n; })()`);
-  await test('namen en routes staan op de kaart en kunnen uit', async () => {
-    const a = await tekstHash(); eis(a > 50, 'geen tekst op de kaart (' + a + ')');
+  await test('namen en routes kunnen uit en aan', async () => {
+    const zicht = () => js(`Kaart.map.getLayoutProperty('tl-plaats', 'visibility') + '/' + Kaart.map.getLayoutProperty('tl-routes', 'visibility')`);
+    eis((await zicht()) === 'visible/visible', 'stonden niet aan');
+    await klikOp('.b-toon button[data-t="namen"]'); await klikOp('.b-toon button[data-t="routes"]'); await wacht(500);
+    eis((await zicht()) === 'none/none', 'bleven aan: ' + await zicht());
     await klikOp('.b-toon button[data-t="namen"]'); await klikOp('.b-toon button[data-t="routes"]'); await wacht(300);
-    const b = await tekstHash(); eis(b < a, `tekst bleef staan (${a} → ${b})`);
-    await klikOp('.b-toon button[data-t="namen"]'); await klikOp('.b-toon button[data-t="routes"]'); await wacht(200); return `${a} → ${b} tekstpixels`;
+  });
+  await test('Wereld van nu zet steden en wegen van vandaag aan', async () => {
+    await klikOp('.b-nu'); await wacht(600);
+    const n = await js(`Kaart.map.getStyle().layers.filter(l => l['source-layer'] === 'place' && Kaart.map.getLayoutProperty(l.id, 'visibility') !== 'none').length`); eis(n > 0, 'bleven uit');
+    await klikOp('.b-nu'); await wacht(300);
+  });
+  await test('thema wisselen houdt de eigen lagen', async () => {
+    const a = await js(`Kaart.thema`); await klikOp('.b-thema'); await wacht(1500); await kaartKlaar(); await wacht(1500);
+    const b = await js(`Kaart.thema`); eis(a !== b, 'bleef ' + a); eis((await spelden()) > 0, 'spelden weg na themawissel');
+    await foto('kaart-thema-' + b);
+    await js(`Kaart.zetThema('liberty')`); await wacht(1200); await kaartKlaar(); return a + ' → ' + b;
   });
   await test('wisselen naar de bol en terug', async () => {
     await klikOp('.b-wissel'); await wacht(700); eis(!(await js(`document.querySelector('#bol').classList.contains('plat')`)), 'bleef plat');
@@ -231,6 +247,7 @@ try {
   await foto('mobiel-verhaal'); await klikOp('.p-sluit'); await wacht(500); await overzicht();
   await test('wereldkaart opent en past', async () => {
     await klikOp('#kaartknop'); await wacht(2500); eis(await js(`document.querySelector('#bol').classList.contains('plat')`), 'niet open');
+    await kaartKlaar(); await wacht(2000);
     const r = await js(`(() => { const r = document.querySelector('.b-plat').getBoundingClientRect(); return [r.width, r.height]; })()`); eis(r[0] > 300 && r[1] > 200, 'kaart is ' + r.map(Math.round));
   });
   await foto('mobiel-kaart');

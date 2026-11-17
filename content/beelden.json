@@ -23,13 +23,29 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Adam_Smith_The_Muir_portrait.jpg/500px-Adam_Smith_The_Muir_portrait.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Adam_Smith"
 },
+"Adi Shankara": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Raja_Ravi_Varma_-_Sankaracharya.jpg/500px-Raja_Ravi_Varma_-_Sankaracharya.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Shankara"
+},
 "Adolf Hitler": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Hitler_portrait_crop.jpg/500px-Hitler_portrait_crop.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Adolf_Hitler"
 },
+"Ai Khanoum": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Noin-Ula_nobleman_and_priest_over_fire_altar.jpg/500px-Noin-Ula_nobleman_and_priest_over_fire_altar.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Yuezhi"
+},
 "Akbar de Grote": {
 "beeld": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Akbar1.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
 "wiki": "https://nl.wikipedia.org/wiki/Akbar_de_Grote"
+},
+"Akira Kurosawa": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Akirakurosawa-onthesetof7samurai-1953-page88.jpg/500px-Akirakurosawa-onthesetof7samurai-1953-page88.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Akira_Kurosawa"
+},
+"Al-Boechari": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/AlBukhari_mausoleum.jpg/500px-AlBukhari_mausoleum.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Al-Bukhari"
 },
 "Al-Chwarizmi": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/1983_CPA_5426_%281%29.png/500px-1983_CPA_5426_%281%29.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -103,6 +119,10 @@
 "beeld": "https://upload.wikimedia.org/wikipedia/commons/3/32/Al%C4%AB.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
 "wiki": "https://nl.wikipedia.org/wiki/Ali_ibn_Aboe_Talib"
 },
+"Ambedkar": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Dr._Bhimrao_Ambedkar.jpg/500px-Dr._Bhimrao_Ambedkar.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Bhimrao_Ramji_Ambedkar"
+},
 "Amelia Earhart": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Earhart.jpg/500px-Earhart.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Amelia_Earhart"
@@ -147,6 +167,10 @@
 "beeld": "https://upload.wikimedia.org/wikipedia/commons/8/86/StAnthony.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
 "wiki": "https://nl.wikipedia.org/wiki/Antonius_van_Egypte"
 },
+"Apartheid": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/DurbanSign1989.jpg/500px-DurbanSign1989.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Apartheid_in_Zuid-Afrika"
+},
 "Archaeopteryx": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Berlin_Archaeopteryx.jpg/500px-Berlin_Archaeopteryx.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Archaeopteryx"
@@ -167,9 +191,21 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Hermannsdenkmal_statue.jpg/500px-Hermannsdenkmal_statue.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://en.wikipedia.org/wiki/Arminius"
 },
+"Artemisia Gentileschi": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Artemisia_Gentileschi_Selfportrait_Martyr.jpg/500px-Artemisia_Gentileschi_Selfportrait_Martyr.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Artemisia_Gentileschi"
+},
 "Aryabhata": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/2064_aryabhata-crp.jpg/500px-2064_aryabhata-crp.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Aryabhata"
+},
+"Askia Mohammed": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Map_of_the_Songhay_Empire.png/500px-Map_of_the_Songhay_Empire.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://en.wikipedia.org/wiki/Askia_Muhammad_I"
+},
+"Aspasia": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Aspasie_Pio-Clementino_Inv272.jpg/500px-Aspasie_Pio-Clementino_Inv272.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Aspasia"
 },
 "Assurbanipal": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/AshurbanipalKingOfAssyria.jpg/500px-AshurbanipalKingOfAssyria.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -187,6 +223,10 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Atisha.jpg/500px-Atisha.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Atisha"
 },
+"Atoomproeven in de Stille Oceaan": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/David_Lange_Posts_a_Letter.jpg/500px-David_Lange_Posts_a_Letter.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/David_Lange"
+},
 "Attila de Hun": {
 "beeld": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Attila_Hunnorum_Rex_Flagellum_Dei_Aquilejae_Eversor_Utini_Instaurator.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
 "wiki": "https://nl.wikipedia.org/wiki/Attila_de_Hun"
@@ -199,6 +239,14 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Augustus_of_Prima_Porta.jpg/500px-Augustus_of_Prima_Porta.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://en.wikipedia.org/wiki/Augustus"
 },
+"Aung San": {
+"beeld": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Aung_San_color_portrait.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"wiki": "https://nl.wikipedia.org/wiki/Aung_San"
+},
+"Aurangzeb": {
+"beeld": "https://upload.wikimedia.org/wikipedia/commons/3/30/Aurangazeb.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"wiki": "https://nl.wikipedia.org/wiki/Aurangzeb"
+},
 "Averroës": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Close_up_shot_of_Averroes_statue_in_C%C3%B3rdoba%2C_Spain.jpg/500px-Close_up_shot_of_Averroes_statue_in_C%C3%B3rdoba%2C_Spain.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Averroes"
@@ -210,6 +258,10 @@
 "Baal Sjem Tov": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Grave_of_the_Baal_Shem_Tov.jpg/500px-Grave_of_the_Baal_Shem_Tov.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Yisroel_ben_Eliezer"
+},
+"Babur": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Idealized_portrait_of_Babur_%281483-1530%29%2C_painted_in_1605-1615_in_India_%28British_Museum_1921%2C1011%2C0.3%29.jpg/500px-Idealized_portrait_of_Babur_%281483-1530%29%2C_painted_in_1605-1615_in_India_%28British_Museum_1921%2C1011%2C0.3%29.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Babur"
 },
 "Baibars": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/%D8%AA%D9%85%D8%AB%D8%A7%D9%84_%D9%84%D9%84%D8%B3%D9%84%D8%B7%D8%A7%D9%86_%D8%A7%D9%84%D8%B8%D8%A7%D9%87%D8%B1_%D8%A8%D9%8A%D8%A8%D8%B1%D8%B3.JPG/500px-%D8%AA%D9%85%D8%AB%D8%A7%D9%84_%D9%84%D9%84%D8%B3%D9%84%D8%B7%D8%A7%D9%86_%D8%A7%D9%84%D8%B8%D8%A7%D9%87%D8%B1_%D8%A8%D9%8A%D8%A8%D8%B1%D8%B3.JPG?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -235,9 +287,17 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Meister_von_San_Vitale_in_Ravenna_013.jpg/500px-Meister_von_San_Vitale_in_Ravenna_013.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Belisarius"
 },
+"Benazir Bhutto": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Oliver_Mark_-_Benazir_Bhutto%2C_Dubai_2006_%28cropped%29.jpg/500px-Oliver_Mark_-_Benazir_Bhutto%2C_Dubai_2006_%28cropped%29.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Benazir_Bhutto"
+},
 "Benedictus van Nursia": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Pietro_Perugino_cat48l.jpg/500px-Pietro_Perugino_cat48l.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Benedictus_van_Nursia"
+},
+"Benito Juárez": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Benito_Ju%C3%A1rez_-_Jos%C3%A9_Escudero_y_Espronceda.jpg/500px-Benito_Ju%C3%A1rez_-_Jos%C3%A9_Escudero_y_Espronceda.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Benito_Ju%C3%A1rez"
 },
 "Benjamin Franklin": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/BenFranklinDuplessis.jpg/500px-BenFranklinDuplessis.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -255,6 +315,10 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Beijing.Musee_imprimerie.caracteres_mobiles.Bisheng.jpg/500px-Beijing.Musee_imprimerie.caracteres_mobiles.Bisheng.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://en.wikipedia.org/wiki/Bi_Sheng"
 },
+"Biafra": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Flag_of_Biafra.svg/500px-Flag_of_Biafra.svg.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Republiek_Biafra"
+},
 "Blaise Pascal": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Blaise_Pascal_Versailles.JPG/500px-Blaise_Pascal_Versailles.JPG?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Blaise_Pascal"
@@ -263,6 +327,14 @@
 "beeld": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Bob-Marley.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
 "wiki": "https://nl.wikipedia.org/wiki/Bob_Marley"
 },
+"Boeddha": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Bouddha_Bh%C3%BBmisparsha-Mudra_2.JPG/500px-Bouddha_Bh%C3%BBmisparsha-Mudra_2.JPG?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Gautama_Boeddha"
+},
+"Bonifatius": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Cornelis_Bloemaert_-_S._Bonifacius.jpg/500px-Cornelis_Bloemaert_-_S._Bonifacius.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Bonifatius_(heilige)"
+},
 "Boudica": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Boadicea_Haranguing_the_Britons_%28called_Boudicca%2C_or_Boadicea%29_by_John_Opie.jpg/500px-Boadicea_Haranguing_the_Britons_%28called_Boudicca%2C_or_Boadicea%29_by_John_Opie.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Boudica"
@@ -270,6 +342,10 @@
 "Boëthius": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Boethius02.jpg/500px-Boethius02.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Bo%C3%ABthius"
+},
+"Cahokia": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Monks_Mound_-_Summer_2024.jpg/500px-Monks_Mound_-_Summer_2024.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://en.wikipedia.org/wiki/Cahokia"
 },
 "Cai Lun": {
 "beeld": "https://upload.wikimedia.org/wikipedia/commons/b/be/Cai-lun.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -282,6 +358,10 @@
 "Cao Cao": {
 "beeld": "https://upload.wikimedia.org/wikipedia/commons/5/57/Cao_Cao_scth.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
 "wiki": "https://nl.wikipedia.org/wiki/Cao_Cao"
+},
+"Caral": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Mayor_Pyramid_and_circular_enclosure._Caral%2C_Peru.jpg/500px-Mayor_Pyramid_and_circular_enclosure._Caral%2C_Peru.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://en.wikipedia.org/wiki/Caral"
 },
 "Caravaggio": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Bild-Ottavio_Leoni%2C_Caravaggio.jpg/500px-Bild-Ottavio_Leoni%2C_Caravaggio.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -299,6 +379,14 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Profile_portrait_of_Catherine_II_by_Fedor_Rokotov_%281763%2C_Tretyakov_gallery%29.jpg/500px-Profile_portrait_of_Catherine_II_by_Fedor_Rokotov_%281763%2C_Tretyakov_gallery%29.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Catharina_II_van_Rusland"
 },
+"Catharina de' Medici": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Catharina_Medici_-_Serie_Gioviana.jpg/500px-Catharina_Medici_-_Serie_Gioviana.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Catharina_de%27_Medici"
+},
+"Chaco Canyon": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Chaco_Culture_NHP_%288023723138%29.jpg/500px-Chaco_Culture_NHP_%288023723138%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://en.wikipedia.org/wiki/Chaco_Culture_National_Historical_Park"
+},
 "Charles Babbage": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Charles_Babbage_by_Samuel_Laurence.jpg/500px-Charles_Babbage_by_Samuel_Laurence.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Charles_Babbage"
@@ -315,6 +403,10 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Charlie_Chaplin_as_The_Tramp_%2834972061886%29.png/500px-Charlie_Chaplin_as_The_Tramp_%2834972061886%29.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Charlie_Chaplin"
 },
+"Chavín de Huántar": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Chav%C3%ADn_de_Hu%C3%A1ntar.JPG/500px-Chav%C3%ADn_de_Hu%C3%A1ntar.JPG?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Chav%C3%ADn_de_Hu%C3%A1ntar"
+},
 "Che Guevara": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/CheHigh.jpg/500px-CheHigh.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Che_Guevara"
@@ -323,13 +415,29 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Cheddar_man_skull.jpg/500px-Cheddar_man_skull.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://en.wikipedia.org/wiki/Cheddar_Man"
 },
-"China wordt één rijk": {
-"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/People%27s_Republic_of_China_%28orthographic_projection%29.svg/500px-People%27s_Republic_of_China_%28orthographic_projection%29.svg.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"wiki": "https://nl.wikipedia.org/wiki/Volksrepubliek_China"
+"Chichén Itzá": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Chichen_Itza_3.jpg/500px-Chichen_Itza_3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://en.wikipedia.org/wiki/Chichen_Itza"
+},
+"Ching Shih": {
+"beeld": "https://upload.wikimedia.org/wikipedia/commons/1/19/%E9%84%AD%E4%B8%80%E5%AB%82.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"wiki": "https://nl.wikipedia.org/wiki/Ching_Shih"
+},
+"Chinua Achebe": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Chinua_Achebe_-_Buffalo_25Sep2008_crop.jpg/500px-Chinua_Achebe_-_Buffalo_25Sep2008_crop.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Chinua_Achebe"
 },
 "Christiaan Huygens": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Caspar_Netscher_-_Christiaan_Huygens%2C_the_astronomer%2C_1671.jpg/500px-Caspar_Netscher_-_Christiaan_Huygens%2C_the_astronomer%2C_1671.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Christiaan_Huygens"
+},
+"Christina van Zweden": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Queenchristine.jpg/500px-Queenchristine.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Christina_I_van_Zweden"
+},
+"Christine de Pizan": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Christine_de_pisan.jpg/500px-Christine_de_pisan.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Christine_de_Pizan"
 },
 "Cicero": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Bust_of_Cicero_%281st-cent._BC%29_-_Palazzo_Nuovo_-_Musei_Capitolini_-_Rome_2016.jpg/500px-Bust_of_Cicero_%281st-cent._BC%29_-_Palazzo_Nuovo_-_Musei_Capitolini_-_Rome_2016.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -351,6 +459,10 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Kleopatra-VII.-Altes-Museum-Berlin1.jpg/500px-Kleopatra-VII.-Altes-Museum-Berlin1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://en.wikipedia.org/wiki/Cleopatra"
 },
+"Clovis": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Fran%C3%A7ois-Louis_Dejuinne_%281786-1844%29_-_Clovis_roi_des_Francs_%28465-511%29.jpg/500px-Fran%C3%A7ois-Louis_Dejuinne_%281786-1844%29_-_Clovis_roi_des_Francs_%28465-511%29.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Clovis_I"
+},
 "Columbus bereikt Amerika": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Christopher_Columbus.PNG/500px-Christopher_Columbus.PNG?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Christoffel_Columbus"
@@ -367,13 +479,25 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Constantine_Chiaramonti_Inv1749.jpg/500px-Constantine_Chiaramonti_Inv1749.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Constantijn_de_Grote"
 },
+"Corazon Aquino": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Corazon_Aquino_1986.jpg/500px-Corazon_Aquino_1986.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Corazon_Aquino"
+},
 "Cornelis Drebbel": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Drebbel_Van_Sichem_ca_1631_groot.jpg/500px-Drebbel_Van_Sichem_ca_1631_groot.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Cornelis_Drebbel"
 },
+"Dahomey": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Royal_banner_of_B%C3%A9hanzin_of_Dahomey.svg/500px-Royal_banner_of_B%C3%A9hanzin_of_Dahomey.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://en.wikipedia.org/wiki/Dahomey"
+},
 "Dante Alighieri": {
 "beeld": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Portrait_de_Dante.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
 "wiki": "https://nl.wikipedia.org/wiki/Dante_Alighieri"
+},
+"Darius de Grote": {
+"beeld": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Xerxes_I.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"wiki": "https://nl.wikipedia.org/wiki/Xerxes_I"
 },
 "Darwin en de evolutie": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Alfred-Russel-Wallace-c1895.jpg/500px-Alfred-Russel-Wallace-c1895.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -391,13 +515,81 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/David_Livingstone_by_Thomas_Annan.jpg/500px-David_Livingstone_by_Thomas_Annan.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/David_Livingstone"
 },
+"De 47 ronin": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Miyamoto_Musashi_Painting.jpg/500px-Miyamoto_Musashi_Painting.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Ronin_(samoerai)"
+},
+"De Abbasiden en het Huis der Wijsheid": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Abbasids850.png/500px-Abbasids850.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Kalifaat_van_de_Abbasiden"
+},
+"De Afsluitdijk": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Afsluitdijk_kaart_OSM.jpg/500px-Afsluitdijk_kaart_OSM.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Afsluitdijk"
+},
+"De Armory Show": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/69th-regiment-armory.JPG/500px-69th-regiment-armory.JPG?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Armory_Show"
+},
+"De Austronesische talen": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Taiwanese_aborigines.JPG/500px-Taiwanese_aborigines.JPG?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Austronesi%C3%ABrs"
+},
+"De Azteekse Drievoudige Alliantie": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Codex_Osuna_Triple_Alliance.JPG/500px-Codex_Osuna_Triple_Alliance.JPG?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Azteekse_Driebond"
+},
+"De Beemster valt droog": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Map_-_NL_-_Municipality_code_0370_%282014%29.png/500px-Map_-_NL_-_Municipality_code_0370_%282014%29.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Beemster"
+},
+"De Birma-spoorweg": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Death_Railway.png/500px-Death_Railway.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Birma-Siam-spoorweg"
+},
+"De Bokseropstand": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Boxer-tianjing-left.jpeg/500px-Boxer-tianjing-left.jpeg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Bokseropstand"
+},
+"De Congo-Vrijstaat": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Leopold_II%2C_King_of_the_Belgians.jpg/500px-Leopold_II%2C_King_of_the_Belgians.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Wandaden_in_Congo-Vrijstaat"
+},
 "De Cubacrisis": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Cubacrisis_17_Oct_1962.jpg/500px-Cubacrisis_17_Oct_1962.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Cubacrisis"
 },
+"De Culturele Revolutie": {
+"beeld": "https://upload.wikimedia.org/wikipedia/commons/8/85/Political_slogan_by_Red_Guards_on_the_campus_of_Fudan_University_1976.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"wiki": "https://nl.wikipedia.org/wiki/Culturele_Revolutie"
+},
+"De Diamantsoetra": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Jingangjing.jpg/500px-Jingangjing.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Diamantsoetra"
+},
+"De Dong Son-trommels": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/LBW-M1-bronze_drum.jpg/500px-LBW-M1-bronze_drum.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/%C4%90%C3%B4ng_S%C6%A1ncultuur"
+},
+"De Dravidische talen": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Word_Tamil.svg/500px-Word_Tamil.svg.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Tamil_(taal)"
+},
+"De Drieklovendam": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/ThreeGorgesDam-China2009.jpg/500px-ThreeGorgesDam-China2009.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Drieklovendam"
+},
+"De Dust Bowl": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Dust_Bowl_-_Dallas%2C_South_Dakota_1936.jpg/500px-Dust_Bowl_-_Dallas%2C_South_Dakota_1936.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Dust_Bowl"
+},
 "De Eerste Wereldoorlog": {
 "beeld": "https://upload.wikimedia.org/wikipedia/commons/3/3e/EDDY-CILONA.JPG?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
 "wiki": "https://nl.wikipedia.org/wiki/Eerste_Wereldoorlog"
+},
+"De Eiffeltoren": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Tour_Eiffel_Wikimedia_Commons.jpg/500px-Tour_Eiffel_Wikimedia_Commons.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Eiffeltoren"
 },
 "De Franse Revolutie": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Vallain-liberty.jpg/500px-Vallain-liberty.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -407,6 +599,14 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Great_famine.jpg/500px-Great_famine.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Grote_Hongersnood_van_1315-1317"
 },
+"De Grote Muur": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Great_Wall_of_China_July_2006.JPG/500px-Great_Wall_of_China_July_2006.JPG?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Chinese_Muur"
+},
+"De Hagia Sophia": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Istanbul_asv2020-02_img45_Hagia_Sophia.jpg/500px-Istanbul_asv2020-02_img45_Hagia_Sophia.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Hagia_Sophia"
+},
 "De Haïtiaanse Revolutie": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Prise_de_la_Ravine-%C3%A0-Couleuvres_%2823_f%C3%A9vrier_1802%29%2C_par_Karl_Girardet%2C_grav%C3%A9_par_Jean-Jacques_Outhwaite.jpg/500px-Prise_de_la_Ravine-%C3%A0-Couleuvres_%2823_f%C3%A9vrier_1802%29%2C_par_Karl_Girardet%2C_grav%C3%A9_par_Jean-Jacques_Outhwaite.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Ha%C3%AFtiaanse_Revolutie"
@@ -415,21 +615,125 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Irish_potato_famine_Bridget_O%27Donnel.jpg/500px-Irish_potato_famine_Bridget_O%27Donnel.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Ierse_hongersnood_(1845-1850)"
 },
+"De Inca-wegen": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Before_Machu_Picchu.jpg/500px-Before_Machu_Picchu.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Inca%27s"
+},
+"De Indonesische onafhankelijkheid": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/COLLECTIE_TROPENMUSEUM_Militaire_kolonne_tijdens_de_eerste_politionele_actie_TMnr_10029135.jpg/500px-COLLECTIE_TROPENMUSEUM_Militaire_kolonne_tijdens_de_eerste_politionele_actie_TMnr_10029135.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Indonesische_Onafhankelijkheidsoorlog"
+},
 "De Indusbeschaving": {
 "beeld": "https://upload.wikimedia.org/wikipedia/commons/b/be/Ghanghro_location_-_Mohenjo-daro.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
 "wiki": "https://nl.wikipedia.org/wiki/Mohenjodaro"
+},
+"De Java-oorlog": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Diponegoro.jpg/500px-Diponegoro.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Java-oorlog"
+},
+"De Kailasa-tempel in Ellora": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Kailasha_temple_at_ellora.JPG/500px-Kailasha_temple_at_ellora.JPG?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Kailasatempel"
+},
+"De Koreaanse Oorlog": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Lopez_scaling_seawall.jpg/500px-Lopez_scaling_seawall.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Koreaanse_Oorlog"
+},
+"De Lange Mars": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Map_of_the_Long_March_1934-1935-en.svg/500px-Map_of_the_Long_March_1934-1935-en.svg.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Lange_Mars"
+},
+"De Lapita-cultuur": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Carte_lapita.png/500px-Carte_lapita.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Lapitacultuur"
+},
+"De Manilla-galjoenen": {
+"beeld": "https://upload.wikimedia.org/wikipedia/commons/0/08/Spanish_Galleon.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"wiki": "https://nl.wikipedia.org/wiki/Manillagaljoen"
+},
+"De Mantsjoes veroveren China": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Flag_of_China_%281889%E2%80%931912%29.svg/500px-Flag_of_China_%281889%E2%80%931912%29.svg.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Qing-dynastie"
+},
+"De Mexicaanse Revolutie": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Monumento_a_la_Revoluci%C3%B3n_1.jpg/500px-Monumento_a_la_Revoluci%C3%B3n_1.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Monument_voor_de_Revolutie"
+},
+"De Mona Lisa": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/500px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Mona_Lisa"
 },
 "De Nachtwacht": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/La_ronda_de_noche%2C_por_Rembrandt_van_Rijn.jpg/500px-La_ronda_de_noche%2C_por_Rembrandt_van_Rijn.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/De_Nachtwacht"
 },
+"De Nazca-lijnen": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/NazcaMap.svg/500px-NazcaMap.svg.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Nazcacultuur"
+},
+"De Omajjaden": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Umayyad_Flag.svg/500px-Umayyad_Flag.svg.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Omajjaden"
+},
+"De Opiumoorlog": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Second_Opium_War-guangzhou.jpg/500px-Second_Opium_War-guangzhou.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Opiumoorlogen"
+},
+"De Rode Khmer": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Banner_of_the_Communist_Party_of_Kampuchea.svg/500px-Banner_of_the_Communist_Party_of_Kampuchea.svg.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Rode_Khmer"
+},
+"De Rotskoepel": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Jerusalem-2013%282%29-Temple_Mount-Dome_of_the_Rock_%28SE_exposure%29.jpg/500px-Jerusalem-2013%282%29-Temple_Mount-Dome_of_the_Rock_%28SE_exposure%29.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Rotskoepel"
+},
 "De Russische Revolutie": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Revoluci%C3%B3n-marzo-rusia--russianbolshevik00rossuoft.png/500px-Revoluci%C3%B3n-marzo-rusia--russianbolshevik00rossuoft.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Russische_Revolutie"
 },
+"De Salon des Refusés": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Whistler_James_Symphony_in_White_no_1_%28The_White_Girl%29_1862.jpg/500px-Whistler_James_Symphony_in_White_no_1_%28The_White_Girl%29_1862.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Salon_des_Refus%C3%A9s"
+},
+"De Sassaniden": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Justinian_Byzanz.png/500px-Justinian_Byzanz.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Sassanidische_Rijk"
+},
+"De Sint-Elisabethsvloed": {
+"beeld": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Vondeling_Sint_Elisabethsvloed_1421.jpeg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"wiki": "https://nl.wikipedia.org/wiki/Sint-Elisabethsvloed_(1421)"
+},
+"De Sogdiërs": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Pandzjakent.jpg/500px-Pandzjakent.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Pandzjakent"
+},
 "De Spaanse griep": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Spanish_flu_hospital.png/500px-Spanish_flu_hospital.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Spaanse_griep"
+},
+"De Statenbijbel": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Statenvertaling_title_page.jpg/500px-Statenvertaling_title_page.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Statenvertaling"
+},
+"De Taiping-opstand": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Taiping2.PNG/500px-Taiping2.PNG?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Taipingopstand"
+},
+"De Taj Mahal": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Taj_Mahal%2C_Agra%2C_India_edit3.jpg/500px-Taj_Mahal%2C_Agra%2C_India_edit3.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Taj_Mahal"
+},
+"De Tasmaanse tijger": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/%22Benjamin%22.jpg/500px-%22Benjamin%22.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Buidelwolf"
+},
+"De Thule en de Inuit": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Cambridge_Bay_Thule_Site_1998-06-28.jpg/500px-Cambridge_Bay_Thule_Site_1998-06-28.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Thulecultuur"
+},
+"De Trail of Tears": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Trail_of_tears_map_NPS.jpg/500px-Trail_of_tears_map_NPS.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Trail_of_Tears"
 },
 "De Tweede Wereldoorlog": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/WW2Montage.PNG/500px-WW2Montage.PNG?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -439,9 +743,25 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/VOC.svg/500px-VOC.svg.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Vereenigde_Oostindische_Compagnie"
 },
+"De Vietnamoorlog": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/VietnamMural.jpg/500px-VietnamMural.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Vietnamoorlog"
+},
 "De Vrede van Westfalen": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Westfaelischer_Friede_in_Muenster_%28Gerard_Terborch_1648%29.jpg/500px-Westfaelischer_Friede_in_Muenster_%28Gerard_Terborch_1648%29.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Vrede_van_Westfalen"
+},
+"De Wari": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Wari-Tiahuanaco.png/500px-Wari-Tiahuanaco.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Wari"
+},
+"De Wereldtentoonstelling van 1851": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Eiffel_Tower_from_Trocadero.jpg/500px-Eiffel_Tower_from_Trocadero.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Wereldtentoonstelling"
+},
+"De Zapatisten": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Flag_of_the_EZLN.jpg/500px-Flag_of_the_EZLN.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Zapatistisch_Nationaal_Bevrijdingsleger"
 },
 "De Zwarte Dood": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Bubonic_plague-en.svg/500px-Bubonic_plague-en.svg.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -455,9 +775,21 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Atomic_cloud_over_Hiroshima_-_NARA_542192_-_Edit.jpg/500px-Atomic_cloud_over_Hiroshima_-_NARA_542192_-_Edit.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Atoombommen_op_Hiroshima_en_Nagasaki"
 },
+"De blues en de jazz": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/B.B._King%2C_2006-06-26.jpg/500px-B.B._King%2C_2006-06-26.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Blues"
+},
 "De boekdrukkunst": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Gutenberg.jpg/500px-Gutenberg.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Johannes_Gutenberg"
+},
+"De ceders van de Libanon": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Cedrus_atlantica_mariemont.jpg/500px-Cedrus_atlantica_mariemont.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Ceder"
+},
+"De coelacant herontdekt": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Latimeria_Chalumnae_-_Coelacanth_-_NHMW.jpg/500px-Latimeria_Chalumnae_-_Coelacanth_-_NHMW.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Coelacanten"
 },
 "De deling van India": {
 "beeld": "https://upload.wikimedia.org/wikipedia/commons/2/26/Partition_of_India.PNG?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -467,17 +799,85 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/1099jerusalem.jpg/500px-1099jerusalem.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Eerste_Kruistocht"
 },
+"De gebroeders Gracchus": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Gaius_Gracchus_Tribune_of_the_People.jpg/500px-Gaius_Gracchus_Tribune_of_the_People.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Gracchus"
+},
+"De gebroeders Grimm": {
+"beeld": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Grimm%27s_Kinder-_und_Hausm%C3%A4rchen%2C_Erster_Theil_%281812%29.cover.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"wiki": "https://nl.wikipedia.org/wiki/Kinder-_und_Hausm%C3%A4rchen"
+},
+"De gebroeders Lumière": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Fratelli_Lumiere.jpg/500px-Fratelli_Lumiere.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Gebroeders_Lumi%C3%A8re"
+},
+"De genocide in Rwanda": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Nyamata_Memorial_Site_13.jpg/500px-Nyamata_Memorial_Site_13.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Rwandese_genocide"
+},
+"De genocide op de Herero": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Hererowars.jpg/500px-Hererowars.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Namibische_Genocide"
+},
+"De grafheuvels van Yamato": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Aerial_photo_of_Raijin-yama_kofun_tumulus_in_1975.jpg/500px-Aerial_photo_of_Raijin-yama_kofun_tumulus_in_1975.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Kofunperiode"
+},
 "De grote golf van Kanagawa": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Katsushika_Hokusai_-_Thirty-Six_Views_of_Mount_Fuji-_The_Great_Wave_Off_the_Coast_of_Kanagawa_-_Google_Art_Project.jpg/500px-Katsushika_Hokusai_-_Thirty-Six_Views_of_Mount_Fuji-_The_Great_Wave_Off_the_Coast_of_Kanagawa_-_Google_Art_Project.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/De_grote_golf_van_Kanagawa"
+},
+"De kathedraal van Chartres": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Westfassade_Chartres.jpg/500px-Westfassade_Chartres.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Kathedraal_van_Chartres"
 },
 "De maanlanding": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/NASA_AS-11-40-5875.jpg/500px-NASA_AS-11-40-5875.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Complottheorie%C3%ABn_rond_de_Apollo-maanlanding"
 },
+"De man van Tollund": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Tollundmanden_DO-10895_original.jpg/500px-Tollundmanden_DO-10895_original.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Man_van_Tollund"
+},
+"De moorden van 1965": {
+"beeld": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Suharto_at_funeral.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"wiki": "https://nl.wikipedia.org/wiki/Indonesische_massamoord_van_1965-66"
+},
+"De quipu": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Before_Machu_Picchu.jpg/500px-Before_Machu_Picchu.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Inca%27s"
+},
+"De revolutie van 1911": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Xinhai_Revolution_in_Shanghai.jpg/500px-Xinhai_Revolution_in_Shanghai.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Xinhairevolutie"
+},
+"De rijstterrassen": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Rice_Terraces_Banaue.jpg/500px-Rice_Terraces_Banaue.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Rijstterrassen_van_Banaue"
+},
+"De slachting van Nanjing": {
+"beeld": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Chinese_to_be_beheaded_in_Nanking_Massacre.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"wiki": "https://nl.wikipedia.org/wiki/Bloedbad_van_Nanking"
+},
+"De slag bij Adwa": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/COLLECTIE_TROPENMUSEUM_De_slag_bij_Adua_TMnr_5956-2.jpg/500px-COLLECTIE_TROPENMUSEUM_De_slag_bij_Adua_TMnr_5956-2.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Slag_bij_Adwa"
+},
+"De slag bij Isandlwana": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Isandlwana.jpg/500px-Isandlwana.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Slag_bij_Isandlwana"
+},
+"De slag bij Talas": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Transoxiana_8th_century.svg/500px-Transoxiana_8th_century.svg.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Slag_om_Talas"
+},
 "De sterrennacht": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/500px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://en.wikipedia.org/wiki/The_Starry_Night"
+},
+"De tsunami van 2004": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/2004_Indian_Ocean_earthquake_-_affected_countries.png/500px-2004_Indian_Ocean_earthquake_-_affected_countries.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Zeebeving_Indische_Oceaan_2004"
 },
 "De val van Bagdad": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Bagdad1258.jpg/500px-Bagdad1258.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -503,6 +903,10 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Bundesarchiv_Bild_183-1989-1023-022%2C_Leipzig%2C_Montagsdemonstration.jpg/500px-Bundesarchiv_Bild_183-1989-1023-022%2C_Leipzig%2C_Montagsdemonstration.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Die_Wende"
 },
+"De veertiende dalai lama": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Tenzin_Gyatso_-_Trento_2013_01.JPG/500px-Tenzin_Gyatso_-_Trento_2013_01.JPG?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Tenzin_Gyatso_(dalai_lama)"
+},
 "De wederdopers in Münster": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Muenster_Lamberti_Koerbe_6428.jpg/500px-Muenster_Lamberti_Koerbe_6428.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Anabaptistische_opstand_in_M%C3%BCnster"
@@ -510,6 +914,10 @@
 "De wedloop om Afrika": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Scramble-for-Africa-1880-1913.png/500px-Scramble-for-Africa-1880-1913.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Wedloop_om_Afrika"
+},
+"De wolf keert terug": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Klaasje_-_K3_Show.jpg/500px-Klaasje_-_K3_Show.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Klaasje_Meijer"
 },
 "Democratie in Athene": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Demokratie_in_Athen_%28CC_BY_4.0%29.webm/500px--Demokratie_in_Athen_%28CC_BY_4.0%29.webm.jpg",
@@ -523,6 +931,14 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Deng_Xiaoping.jpg/500px-Deng_Xiaoping.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Deng_Xiaoping"
 },
+"Deshima": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Plattegrond_van_Deshima.jpg/500px-Plattegrond_van_Deshima.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Dejima"
+},
+"Desmond Tutu": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Desmond_Tutu_2013-10-23_001.jpg/500px-Desmond_Tutu_2013-10-23_001.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Desmond_Tutu"
+},
 "Dimetrodon": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Dimetrodon_28-12-2007_14-41-47.jpg/500px-Dimetrodon_28-12-2007_14-41-47.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Dimetrodon"
@@ -530,6 +946,10 @@
 "Diocletianus": {
 "beeld": "https://upload.wikimedia.org/wikipedia/commons/4/48/DiocletianusFollis-transparent.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
 "wiki": "https://nl.wikipedia.org/wiki/Diocletianus"
+},
+"Diogenes": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Jean-L%C3%A9on_G%C3%A9r%C3%B4me_-_Diogenes_-_Walters_37131.jpg/500px-Jean-L%C3%A9on_G%C3%A9r%C3%B4me_-_Diogenes_-_Walters_37131.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Diogenes_van_Sinope"
 },
 "Dmitri Mendelejev": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Dmitri_Mendeleev.jpg/500px-Dmitri_Mendeleev.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -543,6 +963,14 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Doggerland.svg/500px-Doggerland.svg.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Doggerland"
 },
+"Dominicus": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/The_Perugia_Altarpiece%2C_Side_Panel_Depicting_St._Dominic.jpg/500px-The_Perugia_Altarpiece%2C_Side_Panel_Depicting_St._Dominic.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Dominicus_de_Guzm%C3%A1n"
+},
+"Du Fu": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Dufu.jpg/500px-Dufu.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Du_Fu"
+},
 "Dwight D. Eisenhower": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Dwight_D._Eisenhower%2C_official_photo_portrait%2C_May_29%2C_1959.jpg/500px-Dwight_D._Eisenhower%2C_official_photo_portrait%2C_May_29%2C_1959.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Dwight_D._Eisenhower"
@@ -550,6 +978,10 @@
 "Dzjengis Khan": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/YuanEmperorAlbumGenghisPortrait.jpg/500px-YuanEmperorAlbumGenghisPortrait.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Dzjengis_Khan"
+},
+"Edmund Hillary en Tenzing Norgay": {
+"beeld": "https://upload.wikimedia.org/wikipedia/commons/0/03/Edmundhillarycropped.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"wiki": "https://nl.wikipedia.org/wiki/Edmund_Hillary"
 },
 "El Cid": {
 "beeld": "https://upload.wikimedia.org/wikipedia/commons/8/85/Estatua_del_Cid_%28Burgos%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -567,6 +999,10 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Darnley_stage_3.jpg/500px-Darnley_stage_3.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Elizabeth_I_van_Engeland"
 },
+"Ellen Johnson Sirleaf": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Ellen_Johnson-Sirleaf%2C_April_2010.jpg/500px-Ellen_Johnson-Sirleaf%2C_April_2010.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Ellen_Johnson_Sirleaf"
+},
 "Elvis Presley": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/YoungElvisPresley.jpg/500px-YoungElvisPresley.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Elvis_Presley"
@@ -578,6 +1014,14 @@
 "Emmeline Pankhurst": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Emmeline_Pankhurst%2C_seated_%281913%29.jpg/500px-Emmeline_Pankhurst%2C_seated_%281913%29.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Emmeline_Pankhurst"
+},
+"Emmy Noether": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/EmmyNoether_MFO3096.jpg/500px-EmmyNoether_MFO3096.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Emmy_Noether"
+},
+"Enheduanna": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Enheduanna%2C_daughter_of_Sargon_of_Akkad.jpg/500px-Enheduanna%2C_daughter_of_Sargon_of_Akkad.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Enheduanna"
 },
 "Entartete Kunst": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Ausstellung_entartete_kunst_1937.jpg/500px-Ausstellung_entartete_kunst_1937.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -615,9 +1059,25 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Flag_of_Esperanto.svg/500px-Flag_of_Esperanto.svg.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Esperanto"
 },
+"Euclides": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Artgate_Fondazione_Cariplo_-_Cifrondi_Antonio%2C_Euclide.jpg/500px-Artgate_Fondazione_Cariplo_-_Cifrondi_Antonio%2C_Euclide.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Euclides_van_Alexandri%C3%AB"
+},
+"Eva Perón": {
+"beeld": "https://upload.wikimedia.org/wikipedia/commons/4/44/Evita_color.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"wiki": "https://nl.wikipedia.org/wiki/Eva_Per%C3%B3n"
+},
+"Evo Morales": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Evo_Morales_Ayma_%28cropped%29.jpg/500px-Evo_Morales_Ayma_%28cropped%29.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Evo_Morales"
+},
 "Faxian": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Faxian_statue_in_Maritime_Experiential_Museum_%26_Aquarium_Singapore.jpg/500px-Faxian_statue_in_Maritime_Experiential_Museum_%26_Aquarium_Singapore.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://en.wikipedia.org/wiki/Faxian"
+},
+"Fela Kuti": {
+"beeld": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Fela_Kuti.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"wiki": "https://nl.wikipedia.org/wiki/Fela_Kuti"
 },
 "Ferdinand Magellaan": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Ferdinand_Magellan.jpg/500px-Ferdinand_Magellan.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -646,6 +1106,10 @@
 "Florence Nightingale": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Florence_Nightingale_%28H_Hering_NPG_x82368%29.jpg/500px-Florence_Nightingale_%28H_Hering_NPG_x82368%29.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Florence_Nightingale"
+},
+"Fountain van Duchamp": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Marcel_Duchamp.jpg/500px-Marcel_Duchamp.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Fountain_(kunstwerk)"
 },
 "Francis Bacon": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Somer_Francis_Bacon.jpg/500px-Somer_Francis_Bacon.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -699,6 +1163,22 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Chopin%2C_by_Wodzinska.JPG/500px-Chopin%2C_by_Wodzinska.JPG?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Fr%C3%A9d%C3%A9ric_Chopin"
 },
+"Fu Hao": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Fu_Hao_Tomb_and_Statue%2C_c._1200_BC%2C_Reign_of_King_Wu_Ding%2C_Shang_Dynasty_%2810197821303%29.jpg/500px-Fu_Hao_Tomb_and_Statue%2C_c._1200_BC%2C_Reign_of_King_Wu_Ding%2C_Shang_Dynasty_%2810197821303%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://en.wikipedia.org/wiki/Fu_Hao"
+},
+"Funan": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Funan_Techo_Canal_Route.svg/500px-Funan_Techo_Canal_Route.svg.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Funan_Techokanaal"
+},
+"Gabriel García Márquez": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Gabriel_Garc%C3%ADa_M%C3%A1rquez_02_%28cropped%29.jpg/500px-Gabriel_Garc%C3%ADa_M%C3%A1rquez_02_%28cropped%29.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Gabriel_Garc%C3%ADa_M%C3%A1rquez"
+},
+"Gajah Mada": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Gajah_Mada_in_Relief_of_Indonesian_History%2C_Monas.JPG/500px-Gajah_Mada_in_Relief_of_Indonesian_History%2C_Monas.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://en.wikipedia.org/wiki/Gajah_Mada"
+},
 "Galenus": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Galen_detail.jpg/500px-Galen_detail.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Claudius_Galenus"
@@ -727,6 +1207,10 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Gilbert_Stuart_Williamstown_Portrait_of_George_Washington.jpg/500px-Gilbert_Stuart_Williamstown_Portrait_of_George_Washington.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/George_Washington"
 },
+"Georgi Zjoekov": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/RIAN_archive_2410_Marshal_Zhukov_speaking.jpg/500px-RIAN_archive_2410_Marshal_Zhukov_speaking.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Georgi_Zjoekov_(generaal)"
+},
 "Geronimo": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Geronimo_%28Goyathlay%29%2C_a_Chiricahua_Apache%2C_full-length%2C_kneeling_with_rifle%2C_1887_-_NARA_-_530880.jpg/500px-Geronimo_%28Goyathlay%29%2C_a_Chiricahua_Apache%2C_full-length%2C_kneeling_with_rifle%2C_1887_-_NARA_-_530880.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://en.wikipedia.org/wiki/Geronimo"
@@ -742,6 +1226,14 @@
 "Goethe": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Goethe_%28Stieler_1828%29.jpg/500px-Goethe_%28Stieler_1828%29.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Johann_Wolfgang_von_Goethe"
+},
+"Golda Meir": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Golda_Meir_%281964%29_%28cropped%29.jpg/500px-Golda_Meir_%281964%29_%28cropped%29.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Golda_Me%C3%AFr"
+},
+"Goryeo en het celadon": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Sam-Taeguk.svg/500px-Sam-Taeguk.svg.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Goryeo"
 },
 "Grace Hopper": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Commodore_Grace_M._Hopper%2C_USN_%28covered%29.jpg/500px-Commodore_Grace_M._Hopper%2C_USN_%28covered%29.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -779,9 +1271,17 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Bust_Hadrian_Musei_Capitolini_MC817_cropped.jpg/500px-Bust_Hadrian_Musei_Capitolini_MC817_cropped.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Hadrianus"
 },
+"Haile Selassie": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Haile_Selassie_in_full_dress_%28cropped%29.jpg/500px-Haile_Selassie_in_full_dress_%28cropped%29.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Haile_Selassie"
+},
 "Hangul": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Hangul_chosongul_fontembed.svg/500px-Hangul_chosongul_fontembed.svg.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Hangul"
+},
+"Hangzhou, hoofdstad van de Song": {
+"beeld": "https://upload.wikimedia.org/wikipedia/commons/9/9f/ZhaoShiDuanzong.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"wiki": "https://nl.wikipedia.org/wiki/Song_Duanzong"
 },
 "Hannah Arendt": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Hannah_Arendt_auf_dem_1._Kulturkritikerkongress%2C_Barbara_Niggl_Radloff%2C_FM-2019-1-5-9-16_%28cropped%29.jpg/500px-Hannah_Arendt_auf_dem_1._Kulturkritikerkongress%2C_Barbara_Niggl_Radloff%2C_FM-2019-1-5-9-16_%28cropped%29.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -790,6 +1290,10 @@
 "Hannibal": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Hannibal_Barca_bust_from_Capua_photo.jpg/500px-Hannibal_Barca_bust_from_Capua_photo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://en.wikipedia.org/wiki/Hannibal"
+},
+"Hannie Schaft": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/HannieSchaft3.jpg/500px-HannieSchaft3.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Hannie_Schaft"
 },
 "Haroen al-Rasjid": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Harun_Al-Rashid_and_the_World_of_the_Thousand_and_One_Nights.jpg/500px-Harun_Al-Rashid_and_the_World_of_the_Thousand_and_One_Nights.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -806,6 +1310,10 @@
 "Hendrik Lorentz": {
 "beeld": "https://upload.wikimedia.org/wikipedia/commons/3/33/Hendrik_Antoon_Lorentz.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
 "wiki": "https://nl.wikipedia.org/wiki/Hendrik_Lorentz"
+},
+"Hendrik VIII": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Hans_Holbein_d._J._049.jpg/500px-Hans_Holbein_d._J._049.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Hendrik_VIII_van_Engeland"
 },
 "Hendrik de Zeevaarder": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Henry_the_Navigator1.jpg/500px-Henry_the_Navigator1.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -835,9 +1343,37 @@
 "beeld": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Heron_von_Alexandria.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
 "wiki": "https://nl.wikipedia.org/wiki/Heron_van_Alexandri%C3%AB"
 },
+"Hertog van Wellington": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Francisco_Goya_-_Portrait_of_the_Duke_of_Wellington.jpg/500px-Francisco_Goya_-_Portrait_of_the_Duke_of_Wellington.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Arthur_Wellesley"
+},
+"Het Akkadisch": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Empire_akkad.svg/500px-Empire_akkad.svg.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Akkadische_Rijk"
+},
+"Het Bauhaus": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Bauhaus-Signet.svg/500px-Bauhaus-Signet.svg.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Bauhaus"
+},
+"Het Book of Kells": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/KellsFol292rIncipJohn.jpg/500px-KellsFol292rIncipJohn.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Book_of_Kells"
+},
+"Het Concertgebouw": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Concertgebouw_in_Amsterdam_April_2015.jpg/500px-Concertgebouw_in_Amsterdam_April_2015.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Koninklijk_Concertgebouw"
+},
+"Het Cultuurstelsel": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/COLLECTIE_TROPENMUSEUM_Handelskantoor_%28Nederlandsche_Handels_Maatschappij%29_te_Semarang_TMnr_10014765.jpg/500px-COLLECTIE_TROPENMUSEUM_Handelskantoor_%28Nederlandsche_Handels_Maatschappij%29_te_Semarang_TMnr_10014765.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Cultuurstelsel"
+},
 "Het Grote Schisma": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Western_schism_1378-1417.svg/500px-Western_schism_1378-1417.svg.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Westers_Schisma"
+},
+"Het Grote Spel": {
+"beeld": "https://upload.wikimedia.org/wikipedia/commons/6/66/Persia_afghanistan_1848.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"wiki": "https://nl.wikipedia.org/wiki/The_Great_Game"
 },
 "Het Lam Gods": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Ghent_Altarpiece_Google_Art_Project.jpg/500px-Ghent_Altarpiece_Google_Art_Project.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -847,13 +1383,73 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Mongol_Empire_%28greatest_extent%29.svg/500px-Mongol_Empire_%28greatest_extent%29.svg.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Mongoolse_Rijk"
 },
+"Het Panamakanaal": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Panama_Canal_Map_EN.png/500px-Panama_Canal_Map_EN.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Panamakanaal"
+},
+"Het Verdrag van Waitangi": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Treatyofwaitangi.jpg/500px-Treatyofwaitangi.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Verdrag_van_Waitangi"
+},
+"Het ijzer in Afrika": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/South_Africa_%28centered_orthographic_projection%29.svg/500px-South_Africa_%28centered_orthographic_projection%29.svg.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Zuid-Afrika"
+},
 "Het jaar van Afrika": {
 "beeld": "https://upload.wikimedia.org/wikipedia/commons/4/4a/African_nations_order_of_independence_1950-1993.gif?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
 "wiki": "https://nl.wikipedia.org/wiki/Dekolonisatie_van_Afrika"
 },
+"Het jaar zonder zomer": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/1816_summer.png/500px-1816_summer.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Jaar_zonder_zomer"
+},
+"Het kalifaat Sokoto": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Flag_of_the_Sokoto_Caliphate.svg/500px-Flag_of_the_Sokoto_Caliphate.svg.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Kalifaat_Sokoto"
+},
 "Het klimaatakkoord van Parijs": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/ParisAgreement.svg/500px-ParisAgreement.svg.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Akkoord_van_Parijs"
+},
+"Het koninkrijk Ayutthaya": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Flag_of_Thailand_%28Ayutthaya_period%29.svg/500px-Flag_of_Thailand_%28Ayutthaya_period%29.svg.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Koninkrijk_Ayutthaya"
+},
+"Het koninkrijk Kongo": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Flag_of_the_Kingdom_of_Kongo_according_to_Giovanni_Cavazzi_da_Montecuccolo.svg/500px-Flag_of_the_Kingdom_of_Kongo_according_to_Giovanni_Cavazzi_da_Montecuccolo.svg.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Koninkrijk_Kongo"
+},
+"Het meisje met de parel": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/1665_Girl_with_a_Pearl_Earring.jpg/500px-1665_Girl_with_a_Pearl_Earring.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Meisje_met_de_parel"
+},
+"Het moratorium op de walvisjacht": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Greenpeace_offices_world_map.svg/500px-Greenpeace_offices_world_map.svg.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Greenpeace"
+},
+"Het rijk Majapahit": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Naval_flag_of_Majapahit_Kingdom.svg/500px-Naval_flag_of_Majapahit_Kingdom.svg.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Majapahit"
+},
+"Het rund": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Cow_female_black_white.jpg/500px-Cow_female_black_white.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Koe_(rund)"
+},
+"Het shogunaat van Kamakura": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Sasa_Rindo.svg/500px-Sasa_Rindo.svg.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Kamakura-shogunaat"
+},
+"Het sultanaat Malakka": {
+"beeld": "https://upload.wikimedia.org/wikipedia/commons/5/5c/SultanateMalacca.GIF?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"wiki": "https://nl.wikipedia.org/wiki/Sultanaat_Malakka"
+},
+"Het terracottaleger": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Xian_guerreros_terracota_general.JPG/500px-Xian_guerreros_terracota_general.JPG?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Terracottaleger"
+},
+"Het verhaal van Genji": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Tosa_Mitsuoki%E2%80%94Portrait_of_Murasaki_Shikibu.jpg/500px-Tosa_Mitsuoki%E2%80%94Portrait_of_Murasaki_Shikibu.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Murasaki_Shikibu"
 },
 "Hildegard van Bingen": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Hildegard_von_Bingen._Line_engraving_by_W._Marshall_%283x4_cropped%29.jpg/500px-Hildegard_von_Bingen._Line_engraving_by_W._Marshall_%283x4_cropped%29.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -915,6 +1511,10 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Indira_Gandhi_1966%28cropped%29.jpg/500px-Indira_Gandhi_1966%28cropped%29.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Indira_Gandhi"
 },
+"Isabella van Castilië": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/IsabellaofCastile03.jpg/500px-IsabellaofCastile03.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Isabella_I_van_Castili%C3%AB"
+},
 "Isoroku Yamamoto": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Yamamoto-Isoroku.jpg/500px-Yamamoto-Isoroku.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Isoroku_Yamamoto"
@@ -943,6 +1543,10 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/CassandraAusten-JaneAusten%28c.1810%29_hires.jpg/500px-CassandraAusten-JaneAusten%28c.1810%29_hires.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Jane_Austen"
 },
+"Jane Goodall": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Jane_Goodall_2015.jpg/500px-Jane_Goodall_2015.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Jane_Goodall"
+},
 "Jawaharlal Nehru": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Nehru_in_the_Netherlands%2C_1957.jpg/500px-Nehru_in_the_Netherlands%2C_1957.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Jawaharlal_Nehru"
@@ -966,6 +1570,10 @@
 "Jheronimus Bosch": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Jheronimus_Bosch_%28cropped%29.jpg/500px-Jheronimus_Bosch_%28cropped%29.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Jheronimus_Bosch"
+},
+"Jikji": {
+"beeld": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Korean_book-Jikji-Selected_Teachings_of_Buddhist_Sages_and_Seon_Masters-1377.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"wiki": "https://nl.wikipedia.org/wiki/Jikji"
 },
 "Joeri Gagarin": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Yuri-Gagarin-1961-Helsinki-crop.jpg/500px-Yuri-Gagarin-1961-Helsinki-crop.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -1019,17 +1627,49 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Haydn_portrait_by_Thomas_Hardy_%28small%29.jpg/500px-Haydn_portrait_by_Thomas_Hardy_%28small%29.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Joseph_Haydn"
 },
+"Josephine Baker": {
+"beeld": "https://upload.wikimedia.org/wikipedia/commons/7/70/Josephine_Baker_1950.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"wiki": "https://nl.wikipedia.org/wiki/Josephine_Baker"
+},
 "Josquin des Prez": {
 "beeld": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Josquin_des_Prez.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
 "wiki": "https://nl.wikipedia.org/wiki/Josquin_des_Prez"
+},
+"José Martí": {
+"beeld": "https://upload.wikimedia.org/wikipedia/commons/7/79/MartiJohnManuel_K_TRestauration.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"wiki": "https://nl.wikipedia.org/wiki/Jos%C3%A9_Mart%C3%AD"
+},
+"José Rizal": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Jose_Rizal_full.jpg/500px-Jose_Rizal_full.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Jos%C3%A9_Rizal"
 },
 "Julius Caesar": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Retrato_de_Julio_C%C3%A9sar_%2826724093101%29.jpg/500px-Retrato_de_Julio_C%C3%A9sar_%2826724093101%29.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Julius_Caesar"
 },
+"Julius Nyerere": {
+"beeld": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Julius_Nyerere_%281965%29.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"wiki": "https://nl.wikipedia.org/wiki/Julius_Nyerere"
+},
+"Justinianus en Theodora": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Mosaic_of_Justinianus_I_-_Basilica_San_Vitale_%28Ravenna%29.jpg/500px-Mosaic_of_Justinianus_I_-_Basilica_San_Vitale_%28Ravenna%29.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Justinianus_I"
+},
+"Kamehameha de Grote": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Kamehameha_I%2C_portrait_by_James_Gay_Sawkins.jpg/500px-Kamehameha_I%2C_portrait_by_James_Gay_Sawkins.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Kamehameha_I"
+},
+"Kanem-Bornu": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Kanem%E2%80%93Bornu%2C_13th_century.png/500px-Kanem%E2%80%93Bornu%2C_13th_century.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://en.wikipedia.org/wiki/Kanem%E2%80%93Bornu_Empire"
+},
 "Kanishka": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/KanishkaCoin3.JPG/500px-KanishkaCoin3.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://en.wikipedia.org/wiki/Kanishka"
+},
+"Karakorum": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Erdene_Zuu_Monastery_05.jpg/500px-Erdene_Zuu_Monastery_05.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://en.wikipedia.org/wiki/Karakorum"
 },
 "Karel Martel": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Karl_Martell.JPG/500px-Karl_Martell.JPG?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -1059,17 +1699,49 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/COLLECTIE_TROPENMUSEUM_Portret_van_Raden_Ajeng_Kartini_TMnr_10018776.jpg/500px-COLLECTIE_TROPENMUSEUM_Portret_van_Raden_Ajeng_Kartini_TMnr_10018776.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Kartini"
 },
+"Katherine Johnson": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Katherine_Johnson_1983_%28cropped%29.jpg/500px-Katherine_Johnson_1983_%28cropped%29.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Katherine_Johnson"
+},
 "Katsushika Hokusai": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Hokusai_Katsushika%2C_Selfportrait_at_the_age_of_eighty-three_%28crop%29.png/500px-Hokusai_Katsushika%2C_Selfportrait_at_the_age_of_eighty-three_%28crop%29.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Katsushika_Hokusai"
+},
+"Keizer Hongwu": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/%E6%98%8E%E5%A4%AA%E7%A5%96%E7%94%BB%E5%83%8F.jpg/500px-%E6%98%8E%E5%A4%AA%E7%A5%96%E7%94%BB%E5%83%8F.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Hongwu"
+},
+"Keizer Kangxi": {
+"beeld": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Young_Kangxi.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"wiki": "https://nl.wikipedia.org/wiki/Kangxi"
 },
 "Keizer Meiji": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Meiji_Emperor.jpg/500px-Meiji_Emperor.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Meiji_(keizer)"
 },
+"Keizer Pedro II": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Pedro_II_of_Brazil_-_Brady-Handy.jpg/500px-Pedro_II_of_Brazil_-_Brady-Handy.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Peter_II_van_Brazili%C3%AB"
+},
+"Keizerin Suiko": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Empress_Suiko_2.jpg/500px-Empress_Suiko_2.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Suiko"
+},
+"Keizerin Wu Zetian": {
+"beeld": "https://upload.wikimedia.org/wikipedia/commons/a/aa/A_Tang_Dynasty_Empress_Wu_Zetian.JPG?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"wiki": "https://nl.wikipedia.org/wiki/Wu_Zetian"
+},
+"Keizerin-weduwe Cixi": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Empress_Dowager_Cixi_%28c._1890%29.jpg/500px-Empress_Dowager_Cixi_%28c._1890%29.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Cixi_(keizerin)"
+},
 "Kennewick Man": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Kennewick_Man.jpg/500px-Kennewick_Man.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://en.wikipedia.org/wiki/Kennewick_Man"
+},
+"Khadija": {
+"beeld": "https://upload.wikimedia.org/wikipedia/commons/0/08/Khadija_al-Kubra.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"wiki": "https://nl.wikipedia.org/wiki/Khadija"
 },
 "Khalid ibn al-Walid": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Khalid_ibn_al-Walid_Mosque.jpg/500px-Khalid_ibn_al-Walid_Mosque.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -1087,9 +1759,25 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/YuanEmperorAlbumKhubilaiPortrait.jpg/500px-YuanEmperorAlbumKhubilaiPortrait.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Koeblai_Khan"
 },
+"Koning Chulalongkorn": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/King_Chulalongkorn_of_Siam_%28PP-69-5-032%29.jpg/500px-King_Chulalongkorn_of_Siam_%28PP-69-5-032%29.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Rama_V"
+},
+"Koning Sejong": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/10000_won_banknote_%28cropped%29.jpg/500px-10000_won_banknote_%28cropped%29.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Sejong_de_Grote"
+},
+"Koning Willem I": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Willem_I_in_kroningsmantel.jpg/500px-Willem_I_in_kroningsmantel.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Willem_I_der_Nederlanden"
+},
 "Koningin Victoria": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Queen_Victoria_by_Bassano.jpg/500px-Queen_Victoria_by_Bassano.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Victoria_van_het_Verenigd_Koninkrijk"
+},
+"Koningin Wilhelmina": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Wilhelmina_der_NederlandenI71849.jpg/500px-Wilhelmina_der_NederlandenI71849.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Wilhelmina_der_Nederlanden"
 },
 "Krakatau": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Krakatoa_eruption_lithograph.jpg/500px-Krakatoa_eruption_lithograph.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -1103,9 +1791,21 @@
 "beeld": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Kwame_Nkrumah_%28JFKWHP-AR6409-A%29.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
 "wiki": "https://nl.wikipedia.org/wiki/Kwame_Nkrumah"
 },
+"Lakshmibai": {
+"beeld": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Rani_of_jhansi.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"wiki": "https://nl.wikipedia.org/wiki/Rani_Lakshmibai"
+},
+"Latijn": {
+"beeld": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Central_Italian_Ancient_Peoples.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"wiki": "https://nl.wikipedia.org/wiki/Latijnen"
+},
 "Lech Wałęsa": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Lech_Walesa_-_2009.jpg/500px-Lech_Walesa_-_2009.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Lech_Wa%C5%82%C4%99sa"
+},
+"Lee Kuan Yew": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Prime_Minister_Lee_Kuan_Yew_of_Singapore_Making_a_Toast_at_a_State_Dinner_Held_in_His_Honor%2C_1975.jpg/500px-Prime_Minister_Lee_Kuan_Yew_of_Singapore_Making_a_Toast_at_a_State_Dinner_Held_in_His_Honor%2C_1975.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Lee_Kuan_Yew"
 },
 "Leibniz": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Gottfried_Wilhelm_Leibniz%2C_Bernhard_Christoph_Francke.jpg/500px-Gottfried_Wilhelm_Leibniz%2C_Bernhard_Christoph_Francke.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -1143,6 +1843,14 @@
 "beeld": "https://upload.wikimedia.org/wikipedia/commons/4/4c/LiBai.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
 "wiki": "https://nl.wikipedia.org/wiki/Li_Bai"
 },
+"Liliuokalani": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Liliuokalani%2C_photograph_by_Prince%2C_of_Washington.jpg/500px-Liliuokalani%2C_photograph_by_Prince%2C_of_Washington.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Liliuokalani"
+},
+"Lise Meitner": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Lise_Meitner_%281878-1968%29%2C_lecturing_at_Catholic_University%2C_Washington%2C_D.C.%2C_1946.jpg/500px-Lise_Meitner_%281878-1968%29%2C_lecturing_at_Catholic_University%2C_Washington%2C_D.C.%2C_1946.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Lise_Meitner"
+},
 "Liu Bang": {
 "beeld": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Hangaozu.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
 "wiki": "https://nl.wikipedia.org/wiki/Han_Gaozu"
@@ -1175,6 +1883,14 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Reconstitui%C3%A7%C3%A3o_de_Luzia_MN_01.jpg/500px-Reconstitui%C3%A7%C3%A3o_de_Luzia_MN_01.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Luzia"
 },
+"Léopold Senghor": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Bundesarchiv_B_145_Bild-F011981-0003%2C_Frankfurt-Main%2C_Staatspr%C3%A4sident_von_Senegal.jpg/500px-Bundesarchiv_B_145_Bild-F011981-0003%2C_Frankfurt-Main%2C_Staatspr%C3%A4sident_von_Senegal.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/L%C3%A9opold_Senghor"
+},
+"M-Pesa": {
+"beeld": "https://upload.wikimedia.org/wikipedia/commons/0/0b/M-PESA.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"wiki": "https://en.wikipedia.org/wiki/M-PESA"
+},
 "Maarten Luther": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Lucas_Cranach_d.%C3%84._%28Werkst.%29_-_Portr%C3%A4t_des_Martin_Luther_%28Lutherhaus_Wittenberg%29.jpg/500px-Lucas_Cranach_d.%C3%84._%28Werkst.%29_-_Portr%C3%A4t_des_Martin_Luther_%28Lutherhaus_Wittenberg%29.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Maarten_Luther"
@@ -1182,6 +1898,10 @@
 "Machiavelli": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Portrait_of_Niccol%C3%B2_Machiavelli_by_Santi_di_Tito.jpg/500px-Portrait_of_Niccol%C3%B2_Machiavelli_by_Santi_di_Tito.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://en.wikipedia.org/wiki/Niccol%C3%B2_Machiavelli"
+},
+"Machu Picchu": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Machu_Picchu%2C_2023_%28012%29.jpg/500px-Machu_Picchu%2C_2023_%28012%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://en.wikipedia.org/wiki/Machu_Picchu"
 },
 "Magna Carta": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Magna_Carta_%28British_Library_Cotton_MS_Augustus_II.106%29.jpg/500px-Magna_Carta_%28British_Library_Cotton_MS_Augustus_II.106%29.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -1203,9 +1923,21 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Malcolm-x.jpg/500px-Malcolm-x.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Malcolm_X"
 },
+"Malinche": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Tlaxcala_-_Palacio_de_Gobierno_-_Malinche.jpg/500px-Tlaxcala_-_Palacio_de_Gobierno_-_Malinche.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/La_Malinche"
+},
+"Mani": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Mani%2C_the_prophet.jpg/500px-Mani%2C_the_prophet.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Mani_(profeet)"
+},
 "Mao Zedong": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Mao_Tse_Tung.jpg/500px-Mao_Tse_Tung.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Mao_Zedong"
+},
+"Mapungubwe": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/MapungubweHill.jpg/500px-MapungubweHill.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://en.wikipedia.org/wiki/Kingdom_of_Mapungubwe"
 },
 "Marco Polo": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Marco_Polo_-_costume_tartare.jpg/500px-Marco_Polo_-_costume_tartare.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -1219,9 +1951,17 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Margaret_Thatcher_stock_portrait_%282%29_%28cropped%29.jpg/500px-Margaret_Thatcher_stock_portrait_%282%29_%28cropped%29.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Margaret_Thatcher"
 },
+"Margaretha I van Denemarken": {
+"beeld": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Margrete_1.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"wiki": "https://nl.wikipedia.org/wiki/Margaretha_I_van_Denemarken"
+},
 "Margarine": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Margarine_BMK.jpg/500px-Margarine_BMK.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Margarine"
+},
+"Maria Montessori": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Maria_Montessori_%28portrait%29.jpg/500px-Maria_Montessori_%28portrait%29.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Maria_Montessori"
 },
 "Maria Sibylla Merian": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Bildnis_der_Maria_Sibylla_Merian%2C_1679.jpg/500px-Bildnis_der_Maria_Sibylla_Merian%2C_1679.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -1231,6 +1971,10 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Kaiserin_Maria_Theresia_%28HRR%29.jpg/500px-Kaiserin_Maria_Theresia_%28HRR%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://en.wikipedia.org/wiki/Maria_Theresa"
 },
+"Marie Antoinette": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Louise_Elisabeth_Vig%C3%A9e-Lebrun_-_Marie-Antoinette_dit_%C2%AB_%C3%A0_la_Rose_%C2%BB_-_Google_Art_Project.jpg/500px-Louise_Elisabeth_Vig%C3%A9e-Lebrun_-_Marie-Antoinette_dit_%C2%AB_%C3%A0_la_Rose_%C2%BB_-_Google_Art_Project.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://en.wikipedia.org/wiki/Marie_Antoinette"
+},
 "Marie Curie": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Marie_Curie_%28Nobel-Chem%29.jpg/500px-Marie_Curie_%28Nobel-Chem%29.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Marie_Curie"
@@ -1238,6 +1982,18 @@
 "Martin Luther King": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/The_Rev._Dr._Martin_Luther_King_Jr._Color_Portrait_%28high_quality%29.jpg/500px-The_Rev._Dr._Martin_Luther_King_Jr._Color_Portrait_%28high_quality%29.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Martin_Luther_King"
+},
+"Mary Anning": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Mary_Anning_painting.jpg/500px-Mary_Anning_painting.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Mary_Anning"
+},
+"Mary Seacole": {
+"beeld": "https://upload.wikimedia.org/wikipedia/commons/7/74/Mary_Jane_Seacole.jpeg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"wiki": "https://nl.wikipedia.org/wiki/Mary_Seacole"
+},
+"Mary Shelley": {
+"beeld": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Mary_Shelley.jpeg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"wiki": "https://nl.wikipedia.org/wiki/Mary_Shelley"
 },
 "Mary Wollstonecraft": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Mary_Wollstonecraft_by_John_Opie_%28c._1797%29.jpg/500px-Mary_Wollstonecraft_by_John_Opie_%28c._1797%29.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -1250,6 +2006,10 @@
 "Maurits van Oranje": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Michiel_Jansz_van_Mierevelt_-_Maurits_prins_van_Oranje.jpg/500px-Michiel_Jansz_van_Mierevelt_-_Maurits_prins_van_Oranje.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Maurits_van_Oranje"
+},
+"Maya Angelou": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Poet_Maya_Angelou_recites_a_poem_during_President_Clinton%27s_first_inauguration_-_DPLA_-_d4c2b0445361fbc3a46e1cf187041df9.jpg/500px-Poet_Maya_Angelou_recites_a_poem_during_President_Clinton%27s_first_inauguration_-_DPLA_-_d4c2b0445361fbc3a46e1cf187041df9.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Maya_Angelou"
 },
 "Megalodon": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Carcharodon_megalodon_size_compasison_with_man.png/500px-Carcharodon_megalodon_size_compasison_with_man.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -1266,6 +2026,10 @@
 "Mencius": {
 "beeld": "https://upload.wikimedia.org/wikipedia/commons/a/af/Mencius.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
 "wiki": "https://nl.wikipedia.org/wiki/Mencius"
+},
+"Menelik II": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Menelik_II_in_coronation_garb%2C_Emperor_of_Ethiopia.jpg/500px-Menelik_II_in_coronation_garb%2C_Emperor_of_Ethiopia.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Menelik_II"
 },
 "Menno Simons": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Menno_Simonsz.gif/500px-Menno_Simonsz.gif?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -1287,6 +2051,10 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Bol%2C_Michiel_de_Ruyter.jpg/500px-Bol%2C_Michiel_de_Ruyter.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Michiel_de_Ruyter"
 },
+"Miguel Hidalgo": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/General%C3%ADsimo_Miguel_Hidalgo_y_Costilla.png/500px-General%C3%ADsimo_Miguel_Hidalgo_y_Costilla.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Miguel_Hidalgo"
+},
 "Miguel de Cervantes": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Cervantes_J%C3%A1uregui.jpg/500px-Cervantes_J%C3%A1uregui.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Miguel_de_Cervantes"
@@ -1307,6 +2075,14 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Montaigne-Dumonstier.jpg/500px-Montaigne-Dumonstier.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Michel_de_Montaigne"
 },
+"Monte Albán": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Monte_Alb%C3%A1n_archeological_site%2C_Oaxaca.jpg/500px-Monte_Alb%C3%A1n_archeological_site%2C_Oaxaca.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Monte_Alb%C3%A1n"
+},
+"Monte Verde": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Monte_Verde_2012.jpg/500px-Monte_Verde_2012.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Monte_Verde"
+},
 "Montesquieu": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Montesquieu_1.png/500px-Montesquieu_1.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Montesquieu"
@@ -1314,6 +2090,10 @@
 "Montezuma II": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Moctezuma_Mendoza.jpg/500px-Moctezuma_Mendoza.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Motecuhzoma_II"
+},
+"Muhammad Ali Jinnah": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Jinnah1945c.jpg/500px-Jinnah1945c.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://en.wikipedia.org/wiki/Muhammad_Ali_Jinnah"
 },
 "Multatuli": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Portret_van_de_schrijver_Multatuli_%28cropped%29.jpg/500px-Portret_van_de_schrijver_Multatuli_%28cropped%29.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -1375,6 +2155,18 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/N.Tesla.JPG/500px-N.Tesla.JPG?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Nikola_Tesla"
 },
+"Nunavut": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Nunavut_in_Canada.svg/500px-Nunavut_in_Canada.svg.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Nunavut"
+},
+"Nur Jahan": {
+"beeld": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Nurjahan.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"wiki": "https://nl.wikipedia.org/wiki/Nur_Jahan"
+},
+"Nzinga van Ndongo": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Ann_Zingha%2C_queen_of_Matamba.jpg/500px-Ann_Zingha%2C_queen_of_Matamba.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Nzinga_Mbande"
+},
 "Oda Nobunaga": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Oda_Nobunaga_Portrait_Sanpoji_Yamagata.png/500px-Oda_Nobunaga_Portrait_Sanpoji_Yamagata.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Oda_Nobunaga"
@@ -1403,6 +2195,10 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Ovid_18th_century_engraving_%28cropped%29.jpg/500px-Ovid_18th_century_engraving_%28cropped%29.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Ovidius"
 },
+"Oyo": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/OyoEmpireExtent.png/500px-OyoEmpireExtent.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Oyo_(rijk)"
+},
 "Pablo Picasso": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Pablo_picasso_1.jpg/500px-Pablo_picasso_1.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Pablo_Picasso"
@@ -1415,9 +2211,17 @@
 "beeld": "https://upload.wikimedia.org/wikipedia/commons/a/a4/PacalII.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
 "wiki": "https://nl.wikipedia.org/wiki/Pacal_de_Grote"
 },
+"Palestrina": {
+"beeld": "https://upload.wikimedia.org/wikipedia/commons/1/18/Giovanni_Pierluigi_da_Palestrina.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"wiki": "https://nl.wikipedia.org/wiki/Giovanni_Pierluigi_da_Palestrina"
+},
 "Parmenides": {
 "beeld": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Parmenides.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
 "wiki": "https://nl.wikipedia.org/wiki/Parmenides"
+},
+"Patrice Lumumba": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/PatriceLumumba1960.jpg/500px-PatriceLumumba1960.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Patrice_Lumumba"
 },
 "Paus Alexander VI": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Pope_Alexander_Vi.jpg/500px-Pope_Alexander_Vi.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -1459,6 +2263,10 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Urbano_II_in_consacrazione_de_l%27altare_del_monastero_di_Cluny_%28detail%29.png/500px-Urbano_II_in_consacrazione_de_l%27altare_del_monastero_di_Cluny_%28detail%29.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Paus_Urbanus_II"
 },
+"Pelé": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Pele_by_John_Mathew_Smith.jpg/500px-Pele_by_John_Mathew_Smith.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Pel%C3%A9"
+},
 "Penicilline": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Penicillin_core.svg/500px-Penicillin_core.svg.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Penicilline"
@@ -1487,6 +2295,10 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Philip_II_of_Macedon_CdM.jpg/500px-Philip_II_of_Macedon_CdM.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Philippus_II_van_Macedoni%C3%AB"
 },
+"Piet Hein": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Piet_Hein.jpg/500px-Piet_Hein.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Piet_Hein_(zeevaarder)"
+},
 "Piet Mondriaan": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Piet_Mondrian_2.jpg/500px-Piet_Mondrian_2.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Piet_Mondriaan"
@@ -1511,9 +2323,21 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Plotinos.jpg/500px-Plotinos.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Plotinus"
 },
+"Polynesische zeevaarders": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Femmes_kanak2.jpg/500px-Femmes_kanak2.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Kanak"
+},
+"Poverty Point": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Louisiana_-_Poverty_Point_-_Karte_%28English_version%29.png/500px-Louisiana_-_Poverty_Point_-_Karte_%28English_version%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://en.wikipedia.org/wiki/Poverty_Point"
+},
 "Ptolemaeus": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Ptolemy_1476_with_armillary_sphere_model.jpg/500px-Ptolemy_1476_with_armillary_sphere_model.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://en.wikipedia.org/wiki/Ptolemy"
+},
+"Pyrrhus": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Pyrrhus_MAN_Napoli_Inv6150_n03.jpg/500px-Pyrrhus_MAN_Napoli_Inv6150_n03.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Pyrrhus_van_Epirus"
 },
 "Pythagoras": {
 "beeld": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Kapitolinischer_Pythagoras_adjusted.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -1531,6 +2355,18 @@
 "beeld": "https://upload.wikimedia.org/wikipedia/commons/4/45/Rabia_al-Adawiyya.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
 "wiki": "https://en.wikipedia.org/wiki/Rabia_Basri"
 },
+"Rabindranath Tagore": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Rabindranath_Tagore_in_1909.jpg/500px-Rabindranath_Tagore_in_1909.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Rabindranath_Tagore"
+},
+"Rachel Carson": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Rachel-Carson.jpg/500px-Rachel-Carson.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Rachel_Carson"
+},
+"Rafaël": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Raffaello_Sanzio.jpg/500px-Raffaello_Sanzio.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Rafa%C3%ABl_(kunstenaar)"
+},
 "Rajaraja Chola": {
 "beeld": "https://upload.wikimedia.org/wikipedia/commons/8/84/Raraja_detail.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
 "wiki": "https://en.wikipedia.org/wiki/Rajaraja_I"
@@ -1542,6 +2378,10 @@
 "Ravi Shankar": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Ravi_Shankar.jpg/500px-Ravi_Shankar.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://en.wikipedia.org/wiki/Ravi_Shankar"
+},
+"Razia Sultana": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Painting_of_Razia_Sultana_of_the_Delhi_Sultanate%2C_from_the_lacquer-binding_cover_of_a_manuscript_of_Tulsi_Das%27_%27Ramcharitmanas%27%2C_ca.1830%E2%80%9336.jpg/500px-Painting_of_Razia_Sultana_of_the_Delhi_Sultanate%2C_from_the_lacquer-binding_cover_of_a_manuscript_of_Tulsi_Das%27_%27Ramcharitmanas%27%2C_ca.1830%E2%80%9336.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://en.wikipedia.org/wiki/Razia_Sultan"
 },
 "Rembrandt van Rijn": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Rembrandt_Self-portrait_%28Kenwood%29.jpg/500px-Rembrandt_Self-portrait_%28Kenwood%29.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -1558,6 +2398,10 @@
 "Richard Wagner": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/RichardWagner.jpg/500px-RichardWagner.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Richard_Wagner"
+},
+"Rigoberta Menchú": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Rigoberta_Menchu.jpg/500px-Rigoberta_Menchu.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Rigoberta_Mench%C3%BA"
 },
 "Roald Amundsen": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Roald_Amundsen_LOC_07622u.jpg/500px-Roald_Amundsen_LOC_07622u.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -1603,6 +2447,14 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Folio_from_The_book_of_knowledge_of_ingenious_mechanical_devices_%281354_copy%29._Part_of_a_water_clock_%28detail%29.jpg/500px-Folio_from_The_book_of_knowledge_of_ingenious_mechanical_devices_%281354_copy%29._Part_of_a_water_clock_%28detail%29.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Saladin"
 },
+"Salvador Allende": {
+"beeld": "https://upload.wikimedia.org/wikipedia/commons/b/bd/S.Allende_7_dias_ilustrados.JPG?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"wiki": "https://nl.wikipedia.org/wiki/Salvador_Allende"
+},
+"Samori Touré": {
+"beeld": "https://upload.wikimedia.org/wikipedia/commons/7/79/Almamy_Samory_Tour%C3%A9.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"wiki": "https://en.wikipedia.org/wiki/Samori_Ture"
+},
 "Samuel Morse": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Samuel_Morse_%28cropped%29.jpg/500px-Samuel_Morse_%28cropped%29.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Samuel_Morse"
@@ -1623,6 +2475,14 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Scipione_africano%2C_dataz_incerta.JPG/500px-Scipione_africano%2C_dataz_incerta.JPG?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Publius_Cornelius_Scipio_Africanus_maior"
 },
+"Sen no Rikyu en de theeceremonie": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Sen_no_Rikyu_JPN.jpg/500px-Sen_no_Rikyu_JPN.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Sen_no_Rikyu"
+},
+"Sequoyah": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Sequoyah.jpg/500px-Sequoyah.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Sequoyah"
+},
 "Shaka Zoeloe": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/KingShaka.jpg/500px-KingShaka.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Shaka_Zoeloe"
@@ -1634,6 +2494,10 @@
 "Sigmund Freud": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Sigmund_freud_um_1905.jpg/500px-Sigmund_freud_um_1905.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Sigmund_Freud"
+},
+"Sima Qian": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Sima_Qian_%28painted_portrait%29.jpg/500px-Sima_Qian_%28painted_portrait%29.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Sima_Qian"
 },
 "Simon Stevin": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Simon-stevin_%28cropped%29.jpeg/500px-Simon-stevin_%28cropped%29.jpeg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -1655,6 +2519,10 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Sitting_Bull.jpg/500px-Sitting_Bull.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Sitting_Bull"
 },
+"Sjah Abbas de Grote": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Sultan_Abbas_I%2C_Chehel_Sotoun%2C_1647_painting.jpg/500px-Sultan_Abbas_I%2C_Chehel_Sotoun%2C_1647_painting.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Abbas_I_van_Perzi%C3%AB"
+},
 "Sjah Jahan": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/%22Shah_Jahan_on_Horseback%22%2C_Folio_from_the_Shah_Jahan_Album_MET_DP234074.jpg/500px-%22Shah_Jahan_on_Horseback%22%2C_Folio_from_the_Shah_Jahan_Album_MET_DP234074.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Shah_Jahan"
@@ -1667,13 +2535,37 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Presiden_Sukarno.jpg/500px-Presiden_Sukarno.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Soekarno"
 },
+"Sojourner Truth": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Carte_de_visite.jpg/500px-Carte_de_visite.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Sojourner_Truth"
+},
+"Songtsen Gampo": {
+"beeld": "https://upload.wikimedia.org/wikipedia/commons/3/35/Songstengampo.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"wiki": "https://nl.wikipedia.org/wiki/Songtsen_Gampo"
+},
+"Sophie Scholl": {
+"beeld": "https://upload.wikimedia.org/wikipedia/commons/2/29/Gestapo_photo_of_Sophie_Scholl_taken_after_her_capture_on_February_18%2C_1943-2.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"wiki": "https://nl.wikipedia.org/wiki/Sophie_Scholl"
+},
 "Sophocles": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Sophocles_pushkin.jpg/500px-Sophocles_pushkin.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://en.wikipedia.org/wiki/Sophocles"
 },
+"Sor Juana Inés de la Cruz": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Sor_Juana_by_Miguel_Cabrera.png/500px-Sor_Juana_by_Miguel_Cabrera.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Juana_In%C3%A9s_de_la_Cruz"
+},
+"Sorghaghtani Beki": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/TuluiWithQueenSorgaqtani.jpg/500px-TuluiWithQueenSorgaqtani.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Sorghaghtani_Beki"
+},
 "Spinoza": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Spinoza.jpg/500px-Spinoza.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Benedictus_de_Spinoza"
+},
+"Stadhouder-koning Willem III": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/King_William_III_of_England%2C_%281650-1702%29_%28lighter%29.jpg/500px-King_William_III_of_England%2C_%281650-1702%29_%28lighter%29.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Willem_III_van_Oranje"
 },
 "Stalin": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/CroppedStalin1943.jpg/500px-CroppedStalin1943.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -1707,13 +2599,37 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Sushi_platter.jpg/500px-Sushi_platter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://en.wikipedia.org/wiki/Sushi"
 },
+"Sykes-Picot": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/MPK1-426_Sykes_Picot_Agreement_Map_signed_8_May_1916.jpg/500px-MPK1-426_Sykes_Picot_Agreement_Map_signed_8_May_1916.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://en.wikipedia.org/wiki/Sykes%E2%80%93Picot_Agreement"
+},
 "Süleyman de Grote": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/EmperorSuleiman.jpg/500px-EmperorSuleiman.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/S%C3%BCleyman_I"
 },
+"Taizong van Tang": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/TangTaizong.jpg/500px-TangTaizong.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Tang_Taizong"
+},
+"Tamar van Georgië": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Tamar%2C_fresco_of_Vardzia.jpg/500px-Tamar%2C_fresco_of_Vardzia.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Tamar_van_Georgi%C3%AB"
+},
 "Tariq ibn Ziyad": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Tarik_ibn_Ziyad_-.jpg/500px-Tarik_ibn_Ziyad_-.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Tariq_ibn_Zijad"
+},
+"Tecumseh": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Tecumseh02_%28cropped%29.jpg/500px-Tecumseh02_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://en.wikipedia.org/wiki/Tecumseh"
+},
+"Teotihuacan": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/ZA77_Teotihuac%C3%A1n_edo_de_mex_Herberto_de_la_rosa.jpg/500px-ZA77_Teotihuac%C3%A1n_edo_de_mex_Herberto_de_la_rosa.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://en.wikipedia.org/wiki/Teotihuacan"
+},
+"Teresa van Ávila": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Peter_Paul_Rubens_138.jpg/500px-Peter_Paul_Rubens_138.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Theresia_van_%C3%81vila"
 },
 "Thales van Milete": {
 "beeld": "https://upload.wikimedia.org/wikipedia/commons/4/45/Thales.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -1751,6 +2667,10 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Portrait_of_Thomas_More_by_Hans_Holbein_d._J._in_the_Frick_Collection.jpg/500px-Portrait_of_Thomas_More_by_Hans_Holbein_d._J._in_the_Frick_Collection.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Thomas_More"
 },
+"Thomas Sankara": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Thomas_Sankara_in_Harlem_%281984%29.png/500px-Thomas_Sankara_in_Harlem_%281984%29.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Thomas_Sankara"
+},
 "Thomas a Kempis": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Portret_van_Thomas_%C3%A0_Kempis%2C_RP-P-OB-26.661.jpg/500px-Portret_van_Thomas_%C3%A0_Kempis%2C_RP-P-OB-26.661.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Thomas_a_Kempis"
@@ -1763,6 +2683,10 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Johan_Heinrich_Neuman_-_Johan_Rudolf_Thorbecke.jpg/500px-Johan_Heinrich_Neuman_-_Johan_Rudolf_Thorbecke.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Johan_Rudolph_Thorbecke"
 },
+"Tiananmen 1989": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Tiananmen_Square.jpg/500px-Tiananmen_Square.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Tiananmenprotest"
+},
 "Tiktaalik": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Tiktaalik_roseae_life_restor.jpg/500px-Tiktaalik_roseae_life_restor.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Tiktaalik"
@@ -1774,6 +2698,10 @@
 "Tokugawa Ieyasu": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Ka%C5%8D_of_Tokugawa_Ieyasu.svg/500px-Ka%C5%8D_of_Tokugawa_Ieyasu.svg.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Tokugawa_Ieyasu"
+},
+"Tomyris": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Preti%2C_Mattia_-_Queen_Tomyris_Receiving_the_Head_of_Cyrus%2C_King_of_Persia_-_1670-72.jpg/500px-Preti%2C_Mattia_-_Queen_Tomyris_Receiving_the_Head_of_Cyrus%2C_King_of_Persia_-_1670-72.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Tomyris"
 },
 "Toussaint Louverture": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Toussaint_Louverture_par_Montfayon.jpg/500px-Toussaint_Louverture_par_Montfayon.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -1803,9 +2731,21 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Tu_Youyou_5012-1-2015.jpg/500px-Tu_Youyou_5012-1-2015.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Youyou_Tu"
 },
+"Tula": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Portret_di_Tula_website_up_Wikimedia.JPG/500px-Portret_di_Tula_website_up_Wikimedia.JPG?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Tula_(verzetsstrijder)"
+},
 "Tycho Brahe": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Portr%C3%A4tt_av_Tycho_Brahe_-_Skoklosters_slott_-_90153.tif/lossy-page1-500px-Portr%C3%A4tt_av_Tycho_Brahe_-_Skoklosters_slott_-_90153.tif.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Tycho_Brahe"
+},
+"Túpac Amaru II": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Acuarela_de_T%C3%BApac_Amaru_II_crop.jpg/500px-Acuarela_de_T%C3%BApac_Amaru_II_crop.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/T%C3%BApac_Amaru_II"
+},
+"Ulug Bey": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Samarkand_observatoire_ulugh_beg.jpg/500px-Samarkand_observatoire_ulugh_beg.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Ulug_Bey"
 },
 "Ulysses S. Grant": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Ulysses_S._Grant_1870-1880.jpg/500px-Ulysses_S._Grant_1870-1880.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -1814,6 +2754,10 @@
 "Umm Kulthum": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Umm_Kulthum4.jpg/500px-Umm_Kulthum4.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Umm_Kulthum"
+},
+"Usman dan Fodio": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Sokoto_Sultanate_%28cropped%29.png/500px-Sokoto_Sultanate_%28cropped%29.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Usman_dan_Fodio"
 },
 "Valentina Teresjkova": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/RIAN_archive_612748_Valentina_Tereshkova.jpg/500px-RIAN_archive_612748_Valentina_Tereshkova.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -1847,6 +2791,10 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Vincent_van_Gogh_-_Self-Portrait_-_Google_Art_Project_%28454045%29.jpg/500px-Vincent_van_Gogh_-_Self-Portrait_-_Google_Art_Project_%28454045%29.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Vincent_van_Gogh"
 },
+"Virginia Woolf": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Woolf_by_Beresford_2.jpg/500px-Woolf_by_Beresford_2.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Virginia_Woolf"
+},
 "Vitus Bering": {
 "beeld": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Vitus_Bering-2.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
 "wiki": "https://nl.wikipedia.org/wiki/Vitus_Bering"
@@ -1854,6 +2802,10 @@
 "Voltaire": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Atelier_de_Nicolas_de_Largilli%C3%A8re%2C_portrait_de_Voltaire%2C_d%C3%A9tail_%28mus%C3%A9e_Carnavalet%29_-002.jpg/500px-Atelier_de_Nicolas_de_Largilli%C3%A8re%2C_portrait_de_Voltaire%2C_d%C3%A9tail_%28mus%C3%A9e_Carnavalet%29_-002.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Voltaire"
+},
+"Vrouwenkiesrecht in Nieuw-Zeeland": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Tribute_to_the_Suffragettes%2C_Christchurch%2C_NZ.jpg/500px-Tribute_to_the_Suffragettes%2C_Christchurch%2C_NZ.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Vrouwenkiesrecht_in_Nieuw-Zeeland"
 },
 "Vuur": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Fire02.jpg/500px-Fire02.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -1931,6 +2883,10 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Sir_Winston_Churchill.jpg/500px-Sir_Winston_Churchill.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Winston_Churchill"
 },
+"Wole Soyinka": {
+"beeld": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Soyinka%2C_Wole_%281934%29.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"wiki": "https://nl.wikipedia.org/wiki/Wole_Soyinka"
+},
 "Wolfgang Amadeus Mozart": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Wolfgang-amadeus-mozart_1.jpg/500px-Wolfgang-amadeus-mozart_1.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Wolfgang_Amadeus_Mozart"
@@ -1939,13 +2895,25 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Woodstock_poster.jpg/500px-Woodstock_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://en.wikipedia.org/wiki/Woodstock"
 },
+"Xerxes": {
+"beeld": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Xerxes_I.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"wiki": "https://nl.wikipedia.org/wiki/Xerxes_I"
+},
 "Xuanzang": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Xuan_Zang.jpg/500px-Xuan_Zang.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Xuanzang"
 },
+"Yaa Asantewaa": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Ejisu_Roundabout.jpg/500px-Ejisu_Roundabout.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://en.wikipedia.org/wiki/Yaa_Asantewaa"
+},
 "Yi Sun-sin": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Bust_of_Yi_Sun-sin_01.jpg/500px-Bust_of_Yi_Sun-sin_01.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Yi_Sun-sin"
+},
+"Zara Yaqob": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Zara_Yacob.png/500px-Zara_Yacob.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://en.wikipedia.org/wiki/Zara_Yaqob"
 },
 "Zeno van Citium": {
 "beeld": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Zeno_of_Citium.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -1962,5 +2930,13 @@
 "Zhu Xi": {
 "beeld": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Zhu_xi.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
 "wiki": "https://nl.wikipedia.org/wiki/Zhu_Xi"
+},
+"Zhuangzi": {
+"beeld": "https://upload.wikimedia.org/wikipedia/commons/6/64/Zhuangzi.gif?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"wiki": "https://nl.wikipedia.org/wiki/Zhuang_Zi"
+},
+"Zumbi en Palmares": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Zumbidospalmares.jpg/500px-Zumbidospalmares.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Zumbi"
 }
 }

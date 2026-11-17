@@ -242,32 +242,32 @@ button { font: inherit; color: inherit; }
 #bol.mini:not(.groot) .b-doos { width: 196px; }
 #bol.mini:not(.groot) .b-doos > canvas:first-of-type { display: none; }
 #bol.mini:not(.groot) canvas.b-mini {
-  display: block; width: 196px; height: 104px; margin-bottom: 6px; cursor: pointer; image-rendering: pixelated;
-  border: 2px solid rgba(255, 255, 255, .22); box-shadow: 3px 3px 0 rgba(0, 0, 0, .45);
+  display: block; width: 196px; height: 104px; margin-bottom: 6px; cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, .18); border-radius: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, .4);
 }
-#bol.groot.plat .b-plat { display: block; position: relative; width: 100%; height: 100%; min-height: 0; border-radius: 14px; overflow: hidden; cursor: grab; touch-action: none; background: #0c2444; }
+#bol.groot.plat .b-plat { display: block; position: relative; width: 100%; height: 100%; min-height: 0; border-radius: 14px; overflow: hidden; background: #0c2444; }
 #bol.groot.plat .b-doos > canvas { display: none; }
-#bol.groot canvas.b-kaart { display: block; width: 100%; height: 100%; border-radius: 0; }
-#bol canvas.b-tekstlaag { position: absolute; inset: 0; width: 100% !important; height: 100% !important; pointer-events: none; border-radius: 0; display: block; }
-#bol .b-spelden { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+#bol .b-map { position: absolute; inset: 0; font-family: var(--sans); }
+#bol .maplibregl-marker.speld { left: 0; top: 0; }
+#bol .maplibregl-ctrl-attrib { font-size: 10px; }
 #bol .speld:hover::after {
   content: attr(data-n); position: absolute; left: calc(100% + 6px); top: 50%; transform: translateY(-50%); white-space: nowrap; z-index: 5;
-  font: 600 11px var(--sans); color: var(--tekst); background: #161929; border: 1px solid var(--k); padding: 3px 7px; pointer-events: none;
+  font: 600 11px var(--sans); color: var(--tekst); background: rgba(22, 25, 42, .96); border: 1px solid var(--k); border-radius: 8px; padding: 3px 8px; pointer-events: none;
 }
 #bol .b-toon { display: none; }
 #bol.groot.plat .b-toon { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin: 2px 0 10px; }
-#bol .b-toon button { padding: 3px 9px; border-radius: 4px; border: 1px solid var(--lijn); background: none; color: rgba(236, 234, 244, .45); font-size: 11px; cursor: pointer; }
+#bol .b-toon button { padding: 3px 10px; border-radius: 99px; border: 1px solid var(--lijn); background: none; color: rgba(236, 234, 244, .45); font-size: 11px; cursor: pointer; }
 #bol .b-toon button.aan { color: var(--tekst); border-color: rgba(255, 255, 255, .4); }
 #bol .b-toon button::before { content: "○ "; }
 #bol .b-toon button.aan::before { content: "● "; }
 #bol .speld {
   position: absolute; left: -13px; top: -13px; width: 26px; height: 26px; padding: 0; pointer-events: auto; cursor: pointer;
   display: grid; place-items: center; font-size: 14px; line-height: 1;
-  background: #161929; border: 2px solid var(--k); border-radius: 0; box-shadow: 2px 2px 0 rgba(0, 0, 0, .55);
+  background: rgba(22, 25, 42, .94); border: 1.5px solid var(--k); border-radius: 9px; box-shadow: 0 3px 10px rgba(0, 0, 0, .45);
 }
-#bol .speld.anker { width: 32px; height: 32px; left: -16px; top: -16px; font-size: 18px; border-width: 3px; z-index: 1; }
+#bol .speld.anker { width: 32px; height: 32px; left: -16px; top: -16px; font-size: 18px; border-width: 2px; border-radius: 11px; z-index: 1; }
 #bol .speld:hover { background: var(--k); z-index: 2; }
-#bol .b-spelden.klein .speld, #bol .b-spelden.klein .speld.anker { width: 10px; height: 10px; left: -5px; top: -5px; font-size: 0; border-width: 2px; background: var(--k); }
+#bol .speld.klein, #bol .speld.klein.anker { width: 10px; height: 10px; left: -5px; top: -5px; font-size: 0; border: 1.5px solid rgba(12, 24, 46, .9); border-radius: 50%; background: var(--k); }
 #bol.groot .b-doos {
   position: relative; width: calc(100vw - 32px); height: calc(100dvh - 32px); max-height: none; padding: 20px 28px 18px;
   display: grid; grid-template-columns: 1fr 350px; grid-template-rows: 1fr auto; column-gap: 36px; row-gap: 14px; align-items: center;

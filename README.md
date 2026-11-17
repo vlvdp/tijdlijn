@@ -5,7 +5,7 @@ Interactieve tijdlijn van de wereldgeschiedenis. Inhoud en instrument staan los 
 | Wat | Waar |
 |---|---|
 | Inhoud (tekst, jaartallen, iconen, kleuren, tags, cijfers) | `content/` (tijdperken, `personen/`, `themas/`, `regio/`, `wereld/`) |
-| Instrument (tekenen, zoomen, zoeken, animatie) | `index.html`, `style.css`, `app.js`, `wereldbol.js` |
+| Instrument (tekenen, zoomen, zoeken, animatie) | `index.html`, `style.css`, `app.js`, `kaart.js`, `wereldbol.js`, `lib/` |
 
 ## Starten
 
@@ -72,12 +72,12 @@ Een kaart met de tag `personen` is een persoonskaart: ronde afbeelding, gestippe
 
 ### Beelden
 
-`tools/beelden.py` zoekt bij elke kaart de Wikipedia-pagina met dezelfde titel en bewaart de afbeelding en de link in `content/beelden.json`. Een treffer telt alleen als de inleiding van de pagina een jaartal uit `wanneer` bevat, zodat een naamgenoot niet meetelt. De afbeelding staat rond op de kaart en groot in het verhaal, met een link naar Wikipedia. Een eigen `- beeld:` in de Markdown gaat altijd voor. De afbeeldingen worden rechtstreeks van Wikimedia geladen; zonder internet zie je de emoji.
+`tools/beelden.py` zoekt bij elke kaart de Wikipedia-pagina met dezelfde titel en bewaart de afbeelding en de link in `content/beelden.json`. Een treffer telt alleen als de inleiding van de pagina een jaartal uit `wanneer` bevat, zodat een naamgenoot niet meetelt. De afbeelding staat rond op de kaart en groot in het verhaal, met een link naar Wikipedia. Een eigen `- beeld:` in de Markdown gaat altijd voor, en `- beeld: geen` houdt een verkeerde treffer tegen. De afbeeldingen worden rechtstreeks van Wikimedia geladen; zonder internet zie je de emoji.
 
 ### Controleren en testen
 
 - `python3 tools/controleer.py` loopt alle kaarten na op kapotte `[[links]]`, dubbele titels, onbekende tags en onleesbare jaartallen. Draai het na elke bewerking van de inhoud.
-- `node tools/rooktest.mjs` bestuurt een onzichtbare Chrome en loopt 31 handelingen na: kaart openen, pijltjes, zoeken, filteren, slepen, zoomen, de wereldkaart met spelden, lagen en tijdbalk, en de telefoonweergave. De site moet draaien (`./start.sh`). Draai het na elke wijziging aan het instrument.
+- `node tools/rooktest.mjs` bestuurt een onzichtbare Chrome en loopt 33 handelingen na: kaart openen, pijltjes, zoeken, filteren, slepen, zoomen, de wereldkaart met spelden, lagen en tijdbalk, en de telefoonweergave. De site moet draaien (`./start.sh`). Draai het na elke wijziging aan het instrument.
 
 ### Wiki-links
 
@@ -93,28 +93,31 @@ Bovenaan het bestand: `titel`, `eenheid`, en naar wens `schaal: log`, `decimalen
 
 ### De wereldkaart
 
-De knop **Kaart** bovenin (of een klik op het kaartje rechtsboven) opent de grote weergave. Voor de laatste zes miljoen jaar is dat een platte kaart in pixelstijl waarop je sleept en zoomt. De tijdbalk onderin heeft dezelfde tijdvakken als de tijdlijn; sluit je de kaart, dan springt de tijdlijn naar het moment waar de kaart op stond.
+De knop **Kaart** bovenin (of een klik op het kaartje rechtsboven) opent de grote weergave. De kaart wordt getekend door MapLibre GL uit OpenStreetMap-gegevens, met een thema van OpenFreeMap. Je sleept en zoomt zoals in elke kaart-app, tot op straatniveau. Alles van de tijdlijn ligt er als laag overheen. De tijdbalk onderin heeft dezelfde tijdvakken als de tijdlijn; sluit je de kaart, dan springt de tijdlijn naar het moment waar de kaart op stond.
 
-Wat er op de kaart staat, en waar het vandaan komt:
+**De ondergrond is de wereld van nu.** Wegen, steden, grenzen en namen van vandaag staan daarom standaard uit; de knop *Wereld van nu* zet ze aan. Met *Thema* wissel je tussen kleur, licht en donker. De kaart heeft internet nodig.
+
+Wat er als laag overheen ligt, en waar het vandaan komt:
 
 | Onderdeel | Bestand | Bron |
 |---|---|---|
 | Kaarten als spelden | de `- bol: 41.9, 12.5`-regel van elke kaart | uit het hoofd, stadsniveau |
 | Plaatsnamen, streken en zeeën door de tijd | `content/wereld/plaatsen.md` | uit het hoofd |
 | Routes en tochten | `content/wereld/routes.md` | uit het hoofd |
-| Rivieren en meren | `content/wereld/water.json` | Natural Earth 1:50m |
-| Rijken en staten (kaartlaag) | `content/wereld/rijken/` | historical-basemaps (A. Ourednik), licentie GPL-3.0 |
+| Rijken en staten | `content/wereld/rijken/` | historical-basemaps (A. Ourednik), licentie GPL-3.0 |
+| Begroeiing, temperatuur, neerslag, landgebruik, bevolking, wegen | `content/wereld/<laag>/` | zie de tabel bij *De wereldbol* |
 
 - Een kaart komt op de wereldkaart als hij een regel `- bol: 41.9, 12.5` heeft (breedte, lengte in graden; zuid en west negatief). Zonder die regel staat hij alleen op de tijdlijn. Uit dezelfde regel wordt het werelddeel afgeleid waarop je in het menu *Thema's* kunt filteren.
 - `plaatsen.md` is een tabel `naam | breedte | lengte | van | tot | gewicht | soort`. Een naam is alleen zichtbaar tussen `van` en `tot` (Byzantion, dan Constantinopel, dan Istanbul). Gewicht 1 is altijd zichtbaar, 2 en 3 pas bij inzoomen.
 - `routes.md` heeft per route een `## Naam`, `- wanneer:`, `- kleur:` en `- punten:` (tussenstops als `breedte,lengte; breedte,lengte; ...`).
-- Knoppen rechtsboven: stijl (pixel, Game Boy in vier groentinten, of glad), wisselen tussen kaart en bol, zoomen, volledig scherm, sluiten. Onder de lagen zet je kaarten, namen, rivieren en routes los aan en uit.
-- Vóór zes miljoen jaar geleden lagen de continenten elders en schakelt de weergave vanzelf over op de bol.
-- De rijkenlaag is grof: de bron noemt zichzelf werk in uitvoering, en vóór ongeveer 1650 zijn alle grenzen een benadering. De GPL-licentie van die data geldt voor de bestanden in `content/wereld/rijken/`; houd daar rekening mee als je het project verspreidt.
+- Onder de lagen zet je kaarten, namen, rivieren en routes los aan en uit.
+- **Vóór ongeveer 10.000 v.Chr.** lag de kust anders (ijstijd, lagere zeespiegel) en nog eerder lagen de continenten elders. OpenStreetMap kan dat niet tonen; de weergave schakelt dan vanzelf over op de bol.
+- De rijkenlaag is grof: de bron noemt zichzelf werk in uitvoering, en vóór ongeveer 1650 zijn alle grenzen een benadering. De GPL-licentie van die data geldt voor de bestanden in `content/wereld/rijken/`.
+- De kaartcode staat in `kaart.js`; de bibliotheek MapLibre GL (BSD-licentie) staat in `lib/`.
 
 ### De wereldbol
 
-Rechtsboven draait een aardbol die meeverandert met het moment in het midden van het beeld. Klik erop voor de grote versie met tijdschuif, afspeelknop en kaartlagen. Sleep om te draaien en te kantelen.
+De bol is er voor de tijd waarin de wereld er anders uitzag dan nu: de ijstijden (lagere zeespiegel, ijskappen) en de diepe tijd (verschuivende continenten). In de grote weergave wissel je met de knop rechtsboven tussen kaart en bol. Sleep om te draaien en te kantelen.
 
 - **Ouder dan 6 miljoen jaar:** gereconstrueerde kustlijnen op 28 tijdstippen (`content/wereld/kustlijnen.json`, GPlates Web Service, model Merdith e.a. 2021). Tussen twee tijdstippen vloeit het beeld over.
 - **Jonger:** de huidige hoogte- en dieptekaart (`content/wereld/relief.png`, ETOPO5 van NOAA) met een zeespiegel die meebeweegt. Zo vallen Doggerland, Beringia en de bodem van de Middellandse Zee droog.
@@ -128,7 +131,7 @@ Rechtsboven draait een aardbol die meeverandert met het moment in het midden van
 
 - `content/wereld.md` bevat de titels en teksten per periode (tabel `van | tot | titel | tekst`, in miljoenen jaren geleden).
 - Een kaart kan de bol sturen met `- bol: 36, 15` (breedte, lengte in graden; zuid en west negatief): bij aanklikken draait de bol naar die plek.
-- De scripts waarmee de lagen zijn gemaakt staan in `tools/` (`relief.py`, `klimaat.py`, `hyde.py`, `wegen.py`), met de bron-URL's bovenaan. Ze hebben Python met numpy, pillow, netCDF4 en pyshp nodig; de ruwe downloads staan niet in het project.
+- De scripts waarmee de lagen zijn gemaakt staan in `tools/` (`relief.py`, `klimaat.py`, `hyde.py`, `wegen.py`, `rijken.py`, `beelden.py`), met de bron-URL's bovenaan. Ze hebben Python met numpy, pillow, netCDF4 en pyshp nodig; de ruwe downloads staan niet in het project.
 
 Wat schematisch is: de ijskappen (cirkels in `wereldbol.js`), de zeespiegel vóór 140.000 jaar geleden, en de diepte waarop de Middellandse Zee opdroogt. Het reliëf is steeds dat van nu; rivieren, delta's en kusten die sindsdien verschoven zijn, zie je dus niet.
 
