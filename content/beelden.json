@@ -391,6 +391,14 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/David_Livingstone_by_Thomas_Annan.jpg/500px-David_Livingstone_by_Thomas_Annan.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/David_Livingstone"
 },
+"De Cubacrisis": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Cubacrisis_17_Oct_1962.jpg/500px-Cubacrisis_17_Oct_1962.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Cubacrisis"
+},
+"De Eerste Wereldoorlog": {
+"beeld": "https://upload.wikimedia.org/wikipedia/commons/3/3e/EDDY-CILONA.JPG?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"wiki": "https://nl.wikipedia.org/wiki/Eerste_Wereldoorlog"
+},
 "De Franse Revolutie": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Vallain-liberty.jpg/500px-Vallain-liberty.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Franse_Revolutie"
@@ -403,6 +411,10 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Prise_de_la_Ravine-%C3%A0-Couleuvres_%2823_f%C3%A9vrier_1802%29%2C_par_Karl_Girardet%2C_grav%C3%A9_par_Jean-Jacques_Outhwaite.jpg/500px-Prise_de_la_Ravine-%C3%A0-Couleuvres_%2823_f%C3%A9vrier_1802%29%2C_par_Karl_Girardet%2C_grav%C3%A9_par_Jean-Jacques_Outhwaite.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Ha%C3%AFtiaanse_Revolutie"
 },
+"De Ierse hongersnood": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Irish_potato_famine_Bridget_O%27Donnel.jpg/500px-Irish_potato_famine_Bridget_O%27Donnel.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Ierse_hongersnood_(1845-1850)"
+},
 "De Indusbeschaving": {
 "beeld": "https://upload.wikimedia.org/wikipedia/commons/b/be/Ghanghro_location_-_Mohenjo-daro.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
 "wiki": "https://nl.wikipedia.org/wiki/Mohenjodaro"
@@ -410,6 +422,18 @@
 "De Nachtwacht": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/La_ronda_de_noche%2C_por_Rembrandt_van_Rijn.jpg/500px-La_ronda_de_noche%2C_por_Rembrandt_van_Rijn.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/De_Nachtwacht"
+},
+"De Russische Revolutie": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Revoluci%C3%B3n-marzo-rusia--russianbolshevik00rossuoft.png/500px-Revoluci%C3%B3n-marzo-rusia--russianbolshevik00rossuoft.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Russische_Revolutie"
+},
+"De Spaanse griep": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Spanish_flu_hospital.png/500px-Spanish_flu_hospital.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Spaanse_griep"
+},
+"De Tweede Wereldoorlog": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/WW2Montage.PNG/500px-WW2Montage.PNG?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Tweede_Wereldoorlog"
 },
 "De VOC": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/VOC.svg/500px-VOC.svg.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -423,9 +447,21 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Bubonic_plague-en.svg/500px-Bubonic_plague-en.svg.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Zwarte_Dood"
 },
+"De afschaffing van de slavernij": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Tropenmuseum_Royal_Tropical_Institute_Objectnumber_3348-17_De_plantages_%27Nijd_en_Spijt%27_en_%27Alkmaar%27_%28cropped%29.jpg/500px-Tropenmuseum_Royal_Tropical_Institute_Objectnumber_3348-17_De_plantages_%27Nijd_en_Spijt%27_en_%27Alkmaar%27_%28cropped%29.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Afschaffing_van_de_slavernij_in_Suriname"
+},
+"De atoombom": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Atomic_cloud_over_Hiroshima_-_NARA_542192_-_Edit.jpg/500px-Atomic_cloud_over_Hiroshima_-_NARA_542192_-_Edit.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Atoombommen_op_Hiroshima_en_Nagasaki"
+},
 "De boekdrukkunst": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Gutenberg.jpg/500px-Gutenberg.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Johannes_Gutenberg"
+},
+"De deling van India": {
+"beeld": "https://upload.wikimedia.org/wikipedia/commons/2/26/Partition_of_India.PNG?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"wiki": "https://nl.wikipedia.org/wiki/Deling_van_Brits-Indi%C3%AB"
 },
 "De eerste kruistocht": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/1099jerusalem.jpg/500px-1099jerusalem.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -434,6 +470,10 @@
 "De grote golf van Kanagawa": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Katsushika_Hokusai_-_Thirty-Six_Views_of_Mount_Fuji-_The_Great_Wave_Off_the_Coast_of_Kanagawa_-_Google_Art_Project.jpg/500px-Katsushika_Hokusai_-_Thirty-Six_Views_of_Mount_Fuji-_The_Great_Wave_Off_the_Coast_of_Kanagawa_-_Google_Art_Project.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/De_grote_golf_van_Kanagawa"
+},
+"De maanlanding": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/NASA_AS-11-40-5875.jpg/500px-NASA_AS-11-40-5875.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Complottheorie%C3%ABn_rond_de_Apollo-maanlanding"
 },
 "De sterrennacht": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/500px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -459,9 +499,17 @@
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Han_map.jpg/500px-Han_map.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Han-dynastie"
 },
+"De val van de Muur": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Bundesarchiv_Bild_183-1989-1023-022%2C_Leipzig%2C_Montagsdemonstration.jpg/500px-Bundesarchiv_Bild_183-1989-1023-022%2C_Leipzig%2C_Montagsdemonstration.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Die_Wende"
+},
 "De wederdopers in Münster": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Muenster_Lamberti_Koerbe_6428.jpg/500px-Muenster_Lamberti_Koerbe_6428.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Anabaptistische_opstand_in_M%C3%BCnster"
+},
+"De wedloop om Afrika": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Scramble-for-Africa-1880-1913.png/500px-Scramble-for-Africa-1880-1913.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Wedloop_om_Afrika"
 },
 "Democratie in Athene": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Demokratie_in_Athen_%28CC_BY_4.0%29.webm/500px--Demokratie_in_Athen_%28CC_BY_4.0%29.webm.jpg",
@@ -798,6 +846,14 @@
 "Het Mongoolse Rijk": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Mongol_Empire_%28greatest_extent%29.svg/500px-Mongol_Empire_%28greatest_extent%29.svg.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "wiki": "https://nl.wikipedia.org/wiki/Mongoolse_Rijk"
+},
+"Het jaar van Afrika": {
+"beeld": "https://upload.wikimedia.org/wikipedia/commons/4/4a/African_nations_order_of_independence_1950-1993.gif?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"wiki": "https://nl.wikipedia.org/wiki/Dekolonisatie_van_Afrika"
+},
+"Het klimaatakkoord van Parijs": {
+"beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/ParisAgreement.svg/500px-ParisAgreement.svg.png?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"wiki": "https://nl.wikipedia.org/wiki/Akkoord_van_Parijs"
 },
 "Hildegard van Bingen": {
 "beeld": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Hildegard_von_Bingen._Line_engraving_by_W._Marshall_%283x4_cropped%29.jpg/500px-Hildegard_von_Bingen._Line_engraving_by_W._Marshall_%283x4_cropped%29.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",

@@ -197,16 +197,17 @@
   // werelddeel afleiden uit de coördinaten; wordt een tag als index.md hem onder Tags noemt
   const regioVan = (lat, lon) => {
     if (lat < -60) return '';
-    if ((lat < -8 && lon > 110) || (lon > 155 && lat < 25) || (lon < -120 && lat < 25) || (lon < -100 && lat < 0)) return 'oceanie';
+    if ((lat < -10.5 && lon > 110) || (lon >= 130 && lon <= 155 && lat < -1) || (lon > 155 && lat < 25) || (lon < -120 && lat < 25) || (lon < -100 && lat < 0)) return 'oceanie';
     if (lon < -30) return lat < 24.5 ? 'latijns-amerika' : 'noord-amerika';
     if (lon >= -20 && lon <= 52) {
-      const noord = lon < -1 ? 35.9 : lon < 11.5 ? 37.4 : 35.0;
-      if ((lon < 32.5 && lat < noord) || lat < 12 || (lat < 18 && lon >= 32.5 && lon < 43)) return 'afrika';
+      const noord = lon < -1 ? 35.9 : lon < 11.5 ? 37.4 : 35.0;                 // zuidkust van de Middellandse Zee
+      const rodeZee = 33.5 + (30 - lat) * 0.42;                                  // middellijn van de Rode Zee
+      if ((lon < 32.5 && lat < noord) || lat < 12 || (lat < 30 && lon < rodeZee)) return 'afrika';
     }
-    if (lat > 35 && lon > -25 && lon < 60 && !(lon > 26 && lat < 41.2) && !(lon > 45 && lat < 50)) return 'europa';
+    if (lat > 35 && lon > -25 && lon < 60 && !(lon > 26.6 && lat < 40.9) && !(lon > 45 && lat < 50)) return 'europa';
     if (lon >= 26 && lon < 61 && lat >= 12 && lat < 42) return 'midden-oosten';
     if (lon >= 61 && lon < 92.5 && lat < 36 && !(lat > 28.5 && lon > 80)) return 'zuid-azie';
-    if (lon >= 92.5 && lon <= 141 && lat >= -11 && lat < (lon > 105 ? 21.5 : 28)) return 'zuidoost-azie';
+    if (lon >= 92.5 && lon <= 141 && lat >= -11 && lat < (lon > 105 ? 21.5 : lon > 97.5 ? 23.5 : 28)) return 'zuidoost-azie';
     if (lon >= 73 && lon <= 146 && lat >= 18 && lat < 54) return 'oost-azie';
     return 'centraal-azie';
   };
@@ -314,7 +315,7 @@
     ev.el = document.createElement('div');
     ev.el.className = 'ev stip' + (ev.anker ? ' anker' : '') + (ev.pers ? ' persoon' : '');
     ev.el.style.setProperty('--k', ev.era.kleur);
-    ev.el.style.setProperty('--d', (ev.idx * 0.025) + 's');
+    ev.el.style.setProperty('--d', (ev.idx / alle.length * 1.1).toFixed(2) + 's');   // van links naar rechts verschijnen, samen ruim een seconde
     ev.el.innerHTML = `<i class="steel"></i><i class="punt" title="${esc(ev.titel)} — ${esc(ev.wanneer)}"></i>
       <button class="kaart"><span class="ico">${esc(ev.icoon)}${ev.beeld ? `<img loading="lazy" alt="" src="${esc(klein(pad(ev.beeld)))}" onerror="this.remove()">` : ''}</span>
       <span class="txt"><b>${esc(ev.titel)}</b><small>${esc(ev.wanneer)}</small></span></button>`;

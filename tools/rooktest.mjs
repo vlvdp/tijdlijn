@@ -94,6 +94,7 @@ try {
   await laad();
   console.log('Tijdlijn');
   await test('laadt alle kaarten', async () => { const n = await js(`document.querySelectorAll('.ev').length`); eis(n > 300, 'maar ' + n + ' kaarten'); return n + ' kaarten'; });
+  await foto('tijdlijn-overzicht');
   await test('kaart aanklikken opent het verhaal', async () => {
     await klikOp('.ev:not(.stip) .kaart'); await wacht(1500);
     const t = await paneelTitel(); eis(t, 'paneel bleef dicht'); return t;
