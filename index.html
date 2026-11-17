@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Tijdlijn</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="kop">
+    <div class="merk"><span class="logo">◷</span><b id="siteTitel">Tijdlijn</b></div>
+    <div class="zoek">
+      <input id="zoek" type="search" placeholder="Zoeken…" autocomplete="off" spellcheck="false" aria-label="Zoeken">
+      <div id="zoekRes"></div>
+    </div>
+    <div class="acties">
+      <div class="menu">
+        <button id="mTijd" title="Spring naar een tijdvak"><i>◴</i><span>Tijdvakken</span></button>
+        <nav id="chips" class="uitklap" aria-label="Tijdvakken"></nav>
+      </div>
+      <div class="menu">
+        <button id="mTags" title="Kies welke kaarten je ziet"><i>#</i><span>Thema's</span></button>
+        <nav id="themas" class="uitklap" aria-label="Thema's"></nav>
+      </div>
+      <button id="kaartknop" title="Open de wereldkaart">🗺 Kaart</button>
+      <button id="reis" title="Reis langs alle ankerpunten">▶ Reis</button>
+      <button id="alles" title="Toon de hele tijdlijn">Overzicht</button>
+      <button id="vol" title="Volledig scherm (f)">⛶</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <canvas id="sterren"></canvas>
+    <svg id="grafiek" aria-hidden="true"><path id="gVlak"/><path id="gLijn"/><path id="gBogen"/></svg>
+    <section id="hero"></section>
+    <div id="eras"></div>
+    <div id="as"></div>
+    <div id="duur"></div>
+    <div id="ticks"></div>
+    <div id="evs"></div>
+    <div id="teller"></div>
+    <div id="hint">Sleep om te reizen · scroll om te zoomen · klik op een moment</div>
+  </main>
+
+  <footer id="mini" title="Klik of sleep om te springen">
+    <div id="miniEras"></div>
+    <div id="miniVenster"></div>
+  </footer>
+
+  <aside id="paneel" aria-live="polite"></aside>
+
+  <script src="wereldbol.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

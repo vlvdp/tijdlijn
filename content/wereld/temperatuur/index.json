@@ -1,0 +1,326 @@
+{
+  "id": "temperatuur",
+  "titel": "Temperatuur",
+  "toelichting": "Jaargemiddelde temperatuur boven land, met dezelfde kleurschaal voor alle tijdstappen. Een modelreconstructie per 1000 tot 2000 jaar, geen meting; Antarctica ontbreekt in de dataset.",
+  "bron": "Beyer, Krapp & Manica (2020), High-resolution terrestrial climate, bioclimate and vegetation for the last 120,000 years, Scientific Data 7:236, https://doi.org/10.1038/s41597-020-0552-1 (data: https://doi.org/10.6084/m9.figshare.12293345, CC BY 4.0)",
+  "legenda": [
+    {
+      "kleur": "#2a2c8c",
+      "label": "−40 °C"
+    },
+    {
+      "kleur": "#3d6cc2",
+      "label": "−25 °C"
+    },
+    {
+      "kleur": "#7db5e0",
+      "label": "−10 °C"
+    },
+    {
+      "kleur": "#e9eef0",
+      "label": "0 °C"
+    },
+    {
+      "kleur": "#f5d47c",
+      "label": "10 °C"
+    },
+    {
+      "kleur": "#ee8a45",
+      "label": "20 °C"
+    },
+    {
+      "kleur": "#c22f2a",
+      "label": "30 °C"
+    }
+  ],
+  "stappen": [
+    {
+      "jaar": -118050,
+      "bestand": "-118050.png"
+    },
+    {
+      "jaar": -116050,
+      "bestand": "-116050.png"
+    },
+    {
+      "jaar": -114050,
+      "bestand": "-114050.png"
+    },
+    {
+      "jaar": -112050,
+      "bestand": "-112050.png"
+    },
+    {
+      "jaar": -110050,
+      "bestand": "-110050.png"
+    },
+    {
+      "jaar": -108050,
+      "bestand": "-108050.png"
+    },
+    {
+      "jaar": -106050,
+      "bestand": "-106050.png"
+    },
+    {
+      "jaar": -104050,
+      "bestand": "-104050.png"
+    },
+    {
+      "jaar": -102050,
+      "bestand": "-102050.png"
+    },
+    {
+      "jaar": -100050,
+      "bestand": "-100050.png"
+    },
+    {
+      "jaar": -98050,
+      "bestand": "-98050.png"
+    },
+    {
+      "jaar": -96050,
+      "bestand": "-96050.png"
+    },
+    {
+      "jaar": -94050,
+      "bestand": "-94050.png"
+    },
+    {
+      "jaar": -92050,
+      "bestand": "-92050.png"
+    },
+    {
+      "jaar": -90050,
+      "bestand": "-90050.png"
+    },
+    {
+      "jaar": -88050,
+      "bestand": "-88050.png"
+    },
+    {
+      "jaar": -86050,
+      "bestand": "-86050.png"
+    },
+    {
+      "jaar": -84050,
+      "bestand": "-84050.png"
+    },
+    {
+      "jaar": -82050,
+      "bestand": "-82050.png"
+    },
+    {
+      "jaar": -80050,
+      "bestand": "-80050.png"
+    },
+    {
+      "jaar": -78050,
+      "bestand": "-78050.png"
+    },
+    {
+      "jaar": -76050,
+      "bestand": "-76050.png"
+    },
+    {
+      "jaar": -74050,
+      "bestand": "-74050.png"
+    },
+    {
+      "jaar": -72050,
+      "bestand": "-72050.png"
+    },
+    {
+      "jaar": -70050,
+      "bestand": "-70050.png"
+    },
+    {
+      "jaar": -68050,
+      "bestand": "-68050.png"
+    },
+    {
+      "jaar": -66050,
+      "bestand": "-66050.png"
+    },
+    {
+      "jaar": -64050,
+      "bestand": "-64050.png"
+    },
+    {
+      "jaar": -62050,
+      "bestand": "-62050.png"
+    },
+    {
+      "jaar": -60050,
+      "bestand": "-60050.png"
+    },
+    {
+      "jaar": -58050,
+      "bestand": "-58050.png"
+    },
+    {
+      "jaar": -56050,
+      "bestand": "-56050.png"
+    },
+    {
+      "jaar": -54050,
+      "bestand": "-54050.png"
+    },
+    {
+      "jaar": -52050,
+      "bestand": "-52050.png"
+    },
+    {
+      "jaar": -50050,
+      "bestand": "-50050.png"
+    },
+    {
+      "jaar": -48050,
+      "bestand": "-48050.png"
+    },
+    {
+      "jaar": -46050,
+      "bestand": "-46050.png"
+    },
+    {
+      "jaar": -44050,
+      "bestand": "-44050.png"
+    },
+    {
+      "jaar": -42050,
+      "bestand": "-42050.png"
+    },
+    {
+      "jaar": -40050,
+      "bestand": "-40050.png"
+    },
+    {
+      "jaar": -38050,
+      "bestand": "-38050.png"
+    },
+    {
+      "jaar": -36050,
+      "bestand": "-36050.png"
+    },
+    {
+      "jaar": -34050,
+      "bestand": "-34050.png"
+    },
+    {
+      "jaar": -32050,
+      "bestand": "-32050.png"
+    },
+    {
+      "jaar": -30050,
+      "bestand": "-30050.png"
+    },
+    {
+      "jaar": -28050,
+      "bestand": "-28050.png"
+    },
+    {
+      "jaar": -26050,
+      "bestand": "-26050.png"
+    },
+    {
+      "jaar": -24050,
+      "bestand": "-24050.png"
+    },
+    {
+      "jaar": -22050,
+      "bestand": "-22050.png"
+    },
+    {
+      "jaar": -20050,
+      "bestand": "-20050.png"
+    },
+    {
+      "jaar": -19050,
+      "bestand": "-19050.png"
+    },
+    {
+      "jaar": -18050,
+      "bestand": "-18050.png"
+    },
+    {
+      "jaar": -17050,
+      "bestand": "-17050.png"
+    },
+    {
+      "jaar": -16050,
+      "bestand": "-16050.png"
+    },
+    {
+      "jaar": -15050,
+      "bestand": "-15050.png"
+    },
+    {
+      "jaar": -14050,
+      "bestand": "-14050.png"
+    },
+    {
+      "jaar": -13050,
+      "bestand": "-13050.png"
+    },
+    {
+      "jaar": -12050,
+      "bestand": "-12050.png"
+    },
+    {
+      "jaar": -11050,
+      "bestand": "-11050.png"
+    },
+    {
+      "jaar": -10050,
+      "bestand": "-10050.png"
+    },
+    {
+      "jaar": -9050,
+      "bestand": "-9050.png"
+    },
+    {
+      "jaar": -8050,
+      "bestand": "-8050.png"
+    },
+    {
+      "jaar": -7050,
+      "bestand": "-7050.png"
+    },
+    {
+      "jaar": -6050,
+      "bestand": "-6050.png"
+    },
+    {
+      "jaar": -5050,
+      "bestand": "-5050.png"
+    },
+    {
+      "jaar": -4050,
+      "bestand": "-4050.png"
+    },
+    {
+      "jaar": -3050,
+      "bestand": "-3050.png"
+    },
+    {
+      "jaar": -2050,
+      "bestand": "-2050.png"
+    },
+    {
+      "jaar": -1050,
+      "bestand": "-1050.png"
+    },
+    {
+      "jaar": -50,
+      "bestand": "-50.png"
+    },
+    {
+      "jaar": 950,
+      "bestand": "950.png"
+    },
+    {
+      "jaar": 1950,
+      "bestand": "1950.png"
+    }
+  ]
+}

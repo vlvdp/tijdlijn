@@ -1,0 +1,202 @@
+{
+ "id": "landgebruik",
+ "titel": "Akkers en weiden",
+ "toelichting": "Aandeel van het land dat als akker (geel tot oranje) of als graasland (lichtgroen tot olijf) in gebruik is; per cel wint het grootste aandeel. Een modelreconstructie (HYDE 3.2): vóór 1960 teruggerekend uit bevolkingsschattingen, hoe verder terug hoe onzekerder.",
+ "bron": "Klein Goldewijk, Beusen, Doelman & Stehfest (2017), Anthropogenic land-use estimates for the Holocene; HYDE 3.2 (versie 3.2.1, baseline), Earth System Science Data 9, 927-953; data: DANS, https://doi.org/10.17026/dans-25g-gez3",
+ "legenda": [
+  {
+   "kleur": "#f7c948",
+   "label": "Akkers 15%"
+  },
+  {
+   "kleur": "#f29a2e",
+   "label": "Akkers 40%"
+  },
+  {
+   "kleur": "#e06a1b",
+   "label": "Akkers 70%"
+  },
+  {
+   "kleur": "#b2cf72",
+   "label": "Graasland 15%"
+  },
+  {
+   "kleur": "#8fae4a",
+   "label": "Graasland 40%"
+  },
+  {
+   "kleur": "#74892f",
+   "label": "Graasland 70%"
+  }
+ ],
+ "stappen": [
+  {
+   "jaar": -10000,
+   "bestand": "-10000.png"
+  },
+  {
+   "jaar": -8000,
+   "bestand": "-8000.png"
+  },
+  {
+   "jaar": -6000,
+   "bestand": "-6000.png"
+  },
+  {
+   "jaar": -5000,
+   "bestand": "-5000.png"
+  },
+  {
+   "jaar": -4000,
+   "bestand": "-4000.png"
+  },
+  {
+   "jaar": -3000,
+   "bestand": "-3000.png"
+  },
+  {
+   "jaar": -2000,
+   "bestand": "-2000.png"
+  },
+  {
+   "jaar": -1000,
+   "bestand": "-1000.png"
+  },
+  {
+   "jaar": 0,
+   "bestand": "0.png"
+  },
+  {
+   "jaar": 100,
+   "bestand": "100.png"
+  },
+  {
+   "jaar": 200,
+   "bestand": "200.png"
+  },
+  {
+   "jaar": 300,
+   "bestand": "300.png"
+  },
+  {
+   "jaar": 400,
+   "bestand": "400.png"
+  },
+  {
+   "jaar": 500,
+   "bestand": "500.png"
+  },
+  {
+   "jaar": 600,
+   "bestand": "600.png"
+  },
+  {
+   "jaar": 700,
+   "bestand": "700.png"
+  },
+  {
+   "jaar": 800,
+   "bestand": "800.png"
+  },
+  {
+   "jaar": 900,
+   "bestand": "900.png"
+  },
+  {
+   "jaar": 1000,
+   "bestand": "1000.png"
+  },
+  {
+   "jaar": 1100,
+   "bestand": "1100.png"
+  },
+  {
+   "jaar": 1200,
+   "bestand": "1200.png"
+  },
+  {
+   "jaar": 1300,
+   "bestand": "1300.png"
+  },
+  {
+   "jaar": 1400,
+   "bestand": "1400.png"
+  },
+  {
+   "jaar": 1500,
+   "bestand": "1500.png"
+  },
+  {
+   "jaar": 1600,
+   "bestand": "1600.png"
+  },
+  {
+   "jaar": 1700,
+   "bestand": "1700.png"
+  },
+  {
+   "jaar": 1750,
+   "bestand": "1750.png"
+  },
+  {
+   "jaar": 1800,
+   "bestand": "1800.png"
+  },
+  {
+   "jaar": 1850,
+   "bestand": "1850.png"
+  },
+  {
+   "jaar": 1900,
+   "bestand": "1900.png"
+  },
+  {
+   "jaar": 1910,
+   "bestand": "1910.png"
+  },
+  {
+   "jaar": 1920,
+   "bestand": "1920.png"
+  },
+  {
+   "jaar": 1930,
+   "bestand": "1930.png"
+  },
+  {
+   "jaar": 1940,
+   "bestand": "1940.png"
+  },
+  {
+   "jaar": 1950,
+   "bestand": "1950.png"
+  },
+  {
+   "jaar": 1960,
+   "bestand": "1960.png"
+  },
+  {
+   "jaar": 1970,
+   "bestand": "1970.png"
+  },
+  {
+   "jaar": 1980,
+   "bestand": "1980.png"
+  },
+  {
+   "jaar": 1990,
+   "bestand": "1990.png"
+  },
+  {
+   "jaar": 2000,
+   "bestand": "2000.png"
+  },
+  {
+   "jaar": 2010,
+   "bestand": "2010.png"
+  },
+  {
+   "jaar": 2017,
+   "bestand": "2017.png"
+  }
+ ]
+}

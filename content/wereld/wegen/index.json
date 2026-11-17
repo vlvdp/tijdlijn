@@ -1,0 +1,22 @@
+{
+  "id": "wegen",
+  "titel": "Wegen",
+  "toelichting": "Het wegennet van het Romeinse Rijk op zijn grootst (rond 150 n.Chr.), naast de hoofdwegen van nu. Van de Romeinse wegen is het precieze tracé vaak een reconstructie: slechts een klein deel is in het veld teruggevonden.",
+  "bron": "Romeins: de Soto, P., Pažout, A., Brughmans, T. e.a. (2025), A High-Resolution Dataset of Roads of the Roman Empire: Itiner-e static version 2024, Zenodo, https://doi.org/10.5281/zenodo.17122148 (hoofd- en secundaire wegen). Nu: Natural Earth (2021), 1:10m Roads v5.0.0, wegen van de hoogste rang (scalerank 3-4, zonder veerverbindingen), https://www.naturalearthdata.com/",
+  "stappen": [
+    {
+      "van": -300,
+      "tot": 500,
+      "bestand": "romeins.json",
+      "titel": "Romeinse wegen",
+      "kleur": "#ffcf6b"
+    },
+    {
+      "van": 1950,
+      "tot": 2100,
+      "bestand": "nu.json",
+      "titel": "Hoofdwegen van nu",
+      "kleur": "#ff8a5c"
+    }
+  ]
+}
